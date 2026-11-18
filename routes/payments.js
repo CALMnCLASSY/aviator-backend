@@ -149,7 +149,7 @@ async function fulfillVerifiedPayment(dbClient, reference, flwData = {}) {
           user_id: profileId,
           amount: flwData.amount || 75,
           currency: flwData.currency || 'USD',
-          method: flwData.payment_type || 'Flutterwave',
+          method: flwData.payment_type || 'Crypto',
           status: 'verified',
           reference: reference,
           created_at: new Date().toISOString()
@@ -242,12 +242,12 @@ async function fulfillVerifiedPayment(dbClient, reference, flwData = {}) {
       email: userEmail || 'Unknown',
       amount: payment.amount,
       currency: payment.currency || 'USD',
-      method: payment.method || 'Flutterwave',
+      method: payment.method || 'Crypto',
       plan: payment.package || '24H Code',
-      flutterwaveRef: payment.reference
+      reference: payment.reference
     });
 
-    journeyAgent.logEvent(userEmail || reference, 'PAYMENT_VERIFIED', { ref: reference, method: 'Flutterwave' });
+    journeyAgent.logEvent(userEmail || reference, 'PAYMENT_VERIFIED', { ref: reference, method: 'Crypto' });
 
     console.log(`✅ Payment ${reference} successfully verified & fulfilled!`);
     return payment;
@@ -256,47 +256,6 @@ async function fulfillVerifiedPayment(dbClient, reference, flwData = {}) {
     return null;
   }
 }
-
-/**
- * FLUTTERWAVE WEBHOOK HANDLER
- * Handles charge.completed events from Flutterwave IPNs
- */
-const handleFlutterwaveWebhook = async (req, res) => {
-  try {
-    const secretHash = process.env.FLUTTERWAVE_SECRET_HASH;
-    const signature = req.headers['verif-hash'] || req.headers['Verif-Hash'] || req.headers['x-verif-hash'];
-
-    if (secretHash && signature && signature !== secretHash) {
-      console.warn(`⚠️ Flutterwave Webhook signature mismatch: got ${signature}, expected ${secretHash}`);
-      return res.status(401).json({ success: false, message: 'Invalid webhook signature' });
-    }
-
-    const payload = req.body || {};
-    const event = payload.event;
-    const data = payload.data || payload;
-    const isSuccessful = (event === 'charge.completed' || data.status === 'successful');
-    const reference = data.tx_ref || data.reference;
-
-    console.log(`📩 Flutterwave Webhook Received - Event: ${event || 'N/A'}, Status: ${data.status || 'N/A'}, Ref: ${reference || 'N/A'}`);
-
-    if (isSuccessful && reference) {
-      const dbClient = req.supabaseAdmin || req.supabase;
-      await fulfillVerifiedPayment(dbClient, reference, data);
-    } else {
-      console.log(`ℹ️ Webhook ignored - Event: ${event}, status: ${data.status}`);
-    }
-
-    res.status(200).json({ success: true, message: 'Webhook processed' });
-  } catch (err) {
-    console.error('❌ Flutterwave Webhook Error:', err.message);
-    res.status(200).json({ success: false, error: err.message });
-  }
-};
-
-router.post('/webhooks/flutterwave', handleFlutterwaveWebhook);
-router.post('/webhook/flutterwave', handleFlutterwaveWebhook);
-router.post('/flutterwave/webhook', handleFlutterwaveWebhook);
-router.post('/flutterwave', handleFlutterwaveWebhook);
 
 /**
  * TODAY'S FREE TRIAL SITE
@@ -335,27 +294,6 @@ router.get('/status/:reference', async (req, res) => {
 
     if (error && !data) {
       return res.json({ success: true, status: 'pending', message: 'Payment in progress' });
-    }
-
-    if (data && data.status === 'pending' && process.env.FLUTTERWAVE_SECRET_KEY) {
-      try {
-        const flwRes = await axios.get(
-          `https://api.flutterwave.com/v3/transactions/verify_by_reference?tx_ref=${encodeURIComponent(reference)}`,
-          {
-            headers: { Authorization: `Bearer ${process.env.FLUTTERWAVE_SECRET_KEY}` },
-            timeout: 7000
-          }
-        );
-        if (flwRes.data && flwRes.data.status === 'success' && flwRes.data.data) {
-          const txData = flwRes.data.data;
-          if (txData.status === 'successful') {
-            const fulfilled = await fulfillVerifiedPayment(dbClient, reference, txData);
-            if (fulfilled) data.status = 'verified';
-          }
-        }
-      } catch (flwErr) {
-        console.warn(`⚠️ Flutterwave status check fallback warning for ${reference}:`, flwErr.message);
-      }
     }
 
     res.json({ success: true, status: data?.status || 'pending', payment: data });
@@ -407,32 +345,6 @@ router.get('/bot/status/:reference', async (req, res) => {
       const memStatus = global.botPayments[reference].status;
       if (memStatus === 'verified' || memStatus === 'rejected') {
         data.status = memStatus;
-      }
-    }
-
-    // ACTIVE FALLBACK VERIFICATION IF STILL PENDING
-    if (data.status === 'pending' && process.env.FLUTTERWAVE_SECRET_KEY) {
-      try {
-        const flwRes = await axios.get(
-          `https://api.flutterwave.com/v3/transactions/verify_by_reference?tx_ref=${encodeURIComponent(reference)}`,
-          {
-            headers: { Authorization: `Bearer ${process.env.FLUTTERWAVE_SECRET_KEY}` },
-            timeout: 7000
-          }
-        );
-
-        if (flwRes.data && flwRes.data.status === 'success' && flwRes.data.data) {
-          const txData = flwRes.data.data;
-          if (txData.status === 'successful') {
-            console.log(`⚡ Active polling verified Flutterwave tx_ref: ${reference}`);
-            const fulfilled = await fulfillVerifiedPayment(dbClient, reference, txData);
-            if (fulfilled) {
-              data.status = 'verified';
-            }
-          }
-        }
-      } catch (flwErr) {
-        console.warn(`⚠️ Flutterwave status check fallback warning for ${reference}:`, flwErr.message);
       }
     }
 
@@ -585,7 +497,7 @@ const handleAdminVerify = async (req, res) => {
             currency: payment.currency || 'USD',
             method: payment.method || 'Manual Admin',
             plan: payment.package || '24H Code',
-            flutterwaveRef: payment.reference
+            reference: payment.reference
         });
     } else {
         discordAgent.sendPaymentEvent(isVerified ? 'PAYMENT_VERIFIED' : 'PAYMENT_REJECTED', { 
@@ -610,7 +522,7 @@ router.post('/verify/:reference', handleAdminVerify);
 
 /**
  * CREATE BOT PAYMENT RECORD
- * Insert a pending record to track the start of a Flutterwave transaction
+ * Insert a pending record to track the start of a crypto (USDT/BTC) payment
  */
 router.post('/bot/create-payment/:reference', async (req, res) => {
   try {
@@ -627,12 +539,15 @@ router.post('/bot/create-payment/:reference', async (req, res) => {
 
     // Track in memory
     global.botPayments = global.botPayments || {};
+    const paymentMethod = ['USDT', 'BTC'].includes(customerInfo.method) ? customerInfo.method : 'Crypto';
+
     global.botPayments[reference] = {
       contact,
       email: customerInfo.email || (contact.includes('@') ? contact : null),
       packageName: customerInfo.packageName || 'Daily Activation',
       amount: customerInfo.amount || 75,
       site: customerInfo.bettingSite || 'Unknown',
+      method: paymentMethod,
       status: 'pending',
       created_at: new Date().toISOString()
     };
@@ -649,7 +564,7 @@ router.post('/bot/create-payment/:reference', async (req, res) => {
             user_id: profileId,
             amount: customerInfo.amount || 75,
             currency: 'USD',
-            method: 'Flutterwave',
+            method: paymentMethod,
             status: 'pending',
             reference: reference,
             created_at: new Date().toISOString()
@@ -666,10 +581,11 @@ router.post('/bot/create-payment/:reference', async (req, res) => {
     }
 
     // Discord Alert
-    discordAgent.sendPaymentEvent('FLUTTERWAVE_INITIATED', {
+    discordAgent.sendPaymentEvent('CRYPTO_INITIATED', {
       user: customerInfo.contact,
       package: customerInfo.packageName || 'Daily Activation',
       site: customerInfo.bettingSite || 'Unknown',
+      method: paymentMethod,
       ref: reference
     });
     journeyAgent.logEvent(contact, 'PAYMENT_STARTED', { pkg: customerInfo.packageName || 'Daily Activation' });

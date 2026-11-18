@@ -199,8 +199,8 @@ async function fetchMetrics() {
     const weekPaymentRows = val(paymentsThisWeek).data ?? [];
     const todayRevenue = todayPaymentRows.reduce((s, p) => s + Number(p.amount ?? 0), 0);
     const weekRevenue = weekPaymentRows.reduce((s, p) => s + Number(p.amount ?? 0), 0);
-    const mpesaPayments = todayPaymentRows.filter(p => p.method === 'mobile_money').length;
-    const cardPayments = todayPaymentRows.filter(p => p.method === 'card').length;
+    const usdtPayments = todayPaymentRows.filter(p => String(p.method || '').toUpperCase().includes('USDT')).length;
+    const btcPayments = todayPaymentRows.filter(p => String(p.method || '').toUpperCase().includes('BTC')).length;
 
     // ── Process activations ──────────────────────────────────
     const activationsRows = val(activeSubscriptions).data ?? [];
@@ -236,8 +236,8 @@ async function fetchMetrics() {
         todayRevenue,
         weekRevenue,
         paymentsTodayCount,
-        mpesaPayments,
-        cardPayments,
+        usdtPayments,
+        btcPayments,
         activeSubscriptions: activationsRows.length,
         planBreakdown,
         expiringSoon: val(expiringSoon).count ?? 0,

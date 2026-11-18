@@ -41,7 +41,7 @@ const VIDEOS = {
     },
     free_trial: {
         file: 'freetrialvid.mp4',
-        caption: '🎮 How to get your FREE 60-minute trial code and start using the bot right now — no payment needed!'
+        caption: '🎮 How to get your FREE trial code on any site and start using the bot right now — no payment needed!'
     },
     get_free_code: {
         file: 'getfreecode.mp4',
@@ -125,9 +125,9 @@ const IMAGES = {
     home_page: { file: 'avisignalsmainhome.jpg', caption: '🏠 AviSignals — AI-powered Aviator predictions: avisignals.com' },
     bot_summary: { file: 'botsummary.jpg', caption: '📊 How the AviSignals prediction system works.' },
     select_site: { file: 'selectbettingsite.jpg', caption: '🎮 Choose your betting site — we support ALL major platforms worldwide.' },
-    payment_methods: { file: 'paymentmethods.jpg', caption: '💳 Payment methods: Mobile Money, Card (Visa/Mastercard), and Crypto (USDT).' },
+    payment_methods: { file: 'paymentmethods.jpg', caption: '💳 Payment methods: Crypto only — USDT (TRC20) or Bitcoin (BTC).' },
     enter_code: { file: 'entercode.jpg', caption: '🔑 Enter your activation code here to start the bot.' },
-    free_trial_ui: { file: 'getfreetrial.jpg', caption: '🆓 Click "Free Trial" to get your 60-minute trial code — no payment!' },
+    free_trial_ui: { file: 'getfreetrial.jpg', caption: '🆓 Click "Free Trial", pick any site, and get your free trial code — no payment!' },
     daily_predictions: { file: 'dailypredictions.jpg', caption: '📡 Daily prediction accuracy — our AI tracks every round.' },
     agent_program: { file: 'agentprogram.jpg', caption: '💼 Earn 30% commission as an AviSignals Agent — share and earn!' },
     email_example: { file: 'emailexample.jpg', caption: '📧 This is how your activation code email looks — it lands in your inbox instantly after payment (check spam/junk too).' },

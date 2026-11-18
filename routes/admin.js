@@ -161,6 +161,7 @@ router.get('/pending-verifications', async (req, res) => {
                 user: p.profiles?.email || 'Unknown',
                 phone: p.profiles?.phone || 'N/A',
                 amount: `${p.amount} ${p.currency || 'USD'}`,
+                method: p.method || 'Crypto',
                 timestamp: p.created_at,
                 status: p.status,
                 raw: p

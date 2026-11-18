@@ -25,6 +25,7 @@ if (!supabase) {
 }
 
 const USDT_WALLET_ADDRESS = process.env.USDT_WALLET_ADDRESS || 'TCRwpXHYvcXY3y4FJThLHCc9hHbs9H4ExH';
+const BTC_WALLET_ADDRESS = process.env.BTC_WALLET_ADDRESS || '135ox27LP9wG27iduyuf3KxkgNrLZWQptn';
 
 const VERIFIED_STATUSES = ['verified', 'success', 'completed'];
 const TERMINAL_BAD_STATUSES = ['rejected', 'failed', 'cancelled'];
@@ -170,4 +171,5 @@ module.exports = {
     isVerifiedStatus,
     isPendingStatus,
     USDT_WALLET_ADDRESS,
+    BTC_WALLET_ADDRESS,
 };

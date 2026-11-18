@@ -18,6 +18,7 @@ const SITE_URL = 'https://avisignals.com';
 const BOT_URL = `${SITE_URL}/bot`;
 const FREE_CHANNEL = 'https://t.me/avisignalspremium';
 const USDT_ADDRESS = process.env.USDT_WALLET_ADDRESS || 'TCRwpXHYvcXY3y4FJThLHCc9hHbs9H4ExH';
+const BTC_ADDRESS = process.env.BTC_WALLET_ADDRESS || '135ox27LP9wG27iduyuf3KxkgNrLZWQptn';
 
 const SCRIPTS = {
 
@@ -48,13 +49,12 @@ Your opening message should:
 
 1. Go to ${BOT_URL}
 2. Register with email and password (takes 30 seconds)
-3. Log in and click **Free Trial (Test Bot)**
-4. Spin the carousel — it assigns today's trial site (like ClassyBet, JetBet, etc.)
-5. Get the free 60-minute activation code
-6. Open the assigned trial site, deposit a small amount (via the Deposit tab on the dashboard/profile using Card, Mobile Money, Crypto, or Apps), and start playing
-7. The bot will show predictions for each round — follow them and cash out!
+3. Log in and click **Free Trial**
+4. Pick ANY betting site they want to test — the free 1-minute trial code is generated instantly
+5. Open the site, activate the code, and watch the bot predict live rounds
+6. BONUS: after the quick trial, they can grab a free 60-minute code on Today's Free Site (JetBet or ClassyBet — rotates daily), deposit crypto there, and play for real
 
-KEY: Push them to ACTUALLY deposit and play on the trial site. The experience of winning live is what converts them to buying a code for their own site.
+KEY: Push them to ACTUALLY try it and then deposit and play on the free site. The experience of winning live is what converts them to buying a code for their own site.
 
 After explaining, say: "Once you try it and see the bot working live, you can get a code for YOUR preferred site — SportyBet, 1Win, Betway, whatever you play on."`,
         media: { type: 'video', key: 'free_trial' }
@@ -68,12 +68,8 @@ Walk them through the steps clearly:
 
 1. Open the betting site dashboard or their betting profile
 2. Click on the **Deposit** / **Cashier** tab
-3. Select their preferred payment method:
-   - **Card** (Visa / Mastercard)
-   - **Mobile Money** (M-Pesa, Airtel, MTN, etc.)
-   - **Crypto** (USDT, BTC, etc.)
-   - **Payment Apps** / e-wallets
-4. Enter the amount they want to deposit and confirm on their phone/app
+3. Select the **Crypto** option — JetBet and ClassyBet are crypto-only (USDT / BTC)
+4. Enter the amount they want to deposit, send the crypto, and confirm
 5. Once funded, launch Aviator and use the bot's live predictions to start winning!
 
 Encourage them that once they win on the trial site, they can buy a dedicated code for their main personal betting platform.`,
@@ -108,16 +104,16 @@ HOW TO BUY:
 2. Click **Buy Code**
 3. Select their betting site (SportyBet, 1Win, Betway, Stake, etc.)
 4. Choose their plan (Daily/Weekly/Monthly)
-5. **CRITICAL PAYMENT MODAL TIP**: Most people have issues with payment because they don't select their currency! Remind them: "Make sure you **SELECT YOUR COUNTRY'S LOCAL CURRENCY FIRST** on the payment modal before picking the payment method!"
-6. Pay via Mobile Money (M-Pesa, MTN, Airtel), Card (Visa/Mastercard via Flutterwave), or Crypto (USDT TRC20).
-7. Activation code is delivered instantly after payment — it arrives by EMAIL ("Your AviSignals Activation Code" — check spam/junk too).
+5. Pay via **Crypto only — USDT (TRC20) or Bitcoin (BTC)** — the payment modal shows both addresses with QR codes.
+6. After sending, they confirm the payment — an admin verifies the transaction and the activation code is delivered by EMAIL ("Your AviSignals Activation Code" — check spam/junk too).
 
 KEY: Most users prefer the Daily $75 plan — it's what most people can afford. LEAD with the $75 daily as the popular pick; only mention Weekly/Monthly as upgrades if they want more time.
 Ask which site they play on so you can personalise the response.
 
-AFTER presenting plans — ALWAYS ask which payment method they normally use (card, mobile money, or crypto), then guide them through THEIR method:
-- Card / Mobile Money: ${BOT_URL} → Buy Code → site & plan → on the payment modal SELECT COUNTRY'S LOCAL CURRENCY FIRST → enter card details or phone number → pay → code arrives by EMAIL.
-- Crypto (USDT TRC20): use a crypto app like Binance, OKX, or Trust Wallet → buy USDT → send on the TRC20 (Tron) network to ${USDT_ADDRESS} → share the tx hash/screenshot → verified → code arrives by EMAIL. ⚠️ Must be TRC20 — other networks lose funds.
+AFTER presenting plans — ALWAYS ask which crypto they prefer (USDT or BTC), then guide them through THEIR method:
+- USDT (TRC20): use a crypto app like Binance, OKX, or Trust Wallet → buy USDT → send on the TRC20 (Tron) network to ${USDT_ADDRESS} → share the tx hash/screenshot → verified → code arrives by EMAIL. ⚠️ Must be TRC20 — other networks lose funds.
+- Bitcoin (BTC): send the BTC equivalent of the plan price to ${BTC_ADDRESS} on the standard Bitcoin network → share the tx hash → verified → code arrives by EMAIL.
+- If they've never used crypto: reassure them it takes ~10 min — sign up on Binance/OKX, buy USDT with local currency, send TRC20.
 
 IMPORTANT: Code purchases have NO extra fees — they only pay the plan price. Never mention "fees" to a code buyer (that only applies to betting-site withdrawal holds).`,
         media: { type: 'video', key: 'buy_code' }
@@ -126,28 +122,28 @@ IMPORTANT: Code purchases have NO extra fees — they only pay the plan price. N
     // ─── Payment Help ────────────────────────────────────────
     payment_help: {
         triggers: ['payment', 'mpesa', 'm-pesa', 'mobile money', 'usdt', 'crypto', 'card', 'visa', 'mastercard', 'flutterwave', 'how to pay', 'payment method', 'can i pay with', 'bank transfer', 'currency'],
-        context: `The user needs payment help for AviSignals code purchase. We accept 3 methods:
+        context: `The user needs payment help for AviSignals code purchase. We accept CRYPTO ONLY — no card or mobile money anymore:
 
-1. **Crypto (USDT TRC20)** — RECOMMENDED & ALWAYS LIVE 24/7! Never blocked by local banks, zero network downtime, instant activation.
-2. **Mobile Money** (M-Pesa, MTN, Airtel, etc.) — via Flutterwave.
-3. **Card** (Visa/Mastercard) — via Flutterwave. Standard card payment, secure and instant.
+1. **USDT (TRC20)** — RECOMMENDED & easiest! Buy it in minutes on Binance, OKX, or any exchange.
+2. **Bitcoin (BTC)** — send the BTC equivalent on the standard Bitcoin network.
 
-FIRST: Ask which payment method they normally use — "How do you usually pay for things online: card, mobile money, or crypto?" Then walk them through THEIR method step by step:
+FIRST: Ask which crypto they'd rather use — "Do you prefer USDT or Bitcoin?" Then walk them through THEIR method step by step:
 
-CARD / MOBILE MONEY:
-1. Go to ${BOT_URL} → Click **Buy Code** → select site & plan
-2. On the payment modal: **SELECT YOUR COUNTRY'S CURRENCY FIRST** (KES, NGN, GHS, ZAR, USD, etc.) — skipping this is the #1 cause of failed payments
-3. Choose Card → enter card details, OR Mobile Money → enter phone number → approve the prompt on their phone
-4. Pay → activation code arrives by EMAIL automatically (check spam/junk too)
-
-CRYPTO (USDT TRC20) — step by step:
+USDT (TRC20) — step by step:
 1. They need a crypto app — Binance, OKX, Trust Wallet, or any exchange that supports USDT
 2. Buy/load USDT inside the app
 3. Send the plan amount ($75 / $250 / $800) on the **TRC20 (Tron) network** to our wallet: ${USDT_ADDRESS}
    ⚠️ It MUST be TRC20 — sending via ERC20/BEP20/other networks loses the funds permanently
-4. After sending, they share the transaction hash or a screenshot — the payment is verified and the code is sent to their email
+4. After sending, they share the transaction hash or a screenshot — an admin verifies it and the code is sent to their email
 
-If they ever hit an error on card/mobile money, switch them to crypto — it's always live and confirms instantly.`,
+BITCOIN (BTC):
+1. Any wallet or exchange that sends BTC works
+2. Send the BTC equivalent of the plan price to: ${BTC_ADDRESS}
+   ⚠️ Standard Bitcoin network only — don't send other coins to this address
+3. Share the tx hash/screenshot → verified → code by email
+
+If they've NEVER used crypto → reassure them it's easy: sign up on Binance or OKX (~5 min), buy USDT with their local currency, send on TRC20. Offer to walk them through it.`,
+
         media: { type: 'image', key: 'payment_methods' }
     },
 
@@ -157,18 +153,22 @@ If they ever hit an error on card/mobile money, switch them to crypto — it's a
         context: `The user is having an issue making a payment for their code! This is an URGENT HOT LEAD who wants to buy but is blocked.
 
 IMMEDIATE RESOLUTION STEPS TO ADVISE:
-1. **RECOMMEND CRYPTO (USDT TRC20) — ALWAYS LIVE**:
-   Tell them: "If your card or mobile money is failing, use our **Crypto (USDT TRC20)** payment option! It is ALWAYS LIVE 24/7, never blocked by local banks or network limits, and confirms instantly."
-2. **SELECT LOCAL CURRENCY FIRST**:
-   If they still prefer Card or Mobile Money: "Make sure you **SELECT YOUR COUNTRY'S LOCAL CURRENCY FIRST** in the currency dropdown on the payment modal before choosing your payment method. Skipping currency selection causes local payments to fail or get declined."
+1. **WE ARE CRYPTO-ONLY — NO CARD OR MOBILE MONEY**:
+   Tell them: "We've moved to crypto-only payments — **USDT (TRC20)** or **Bitcoin (BTC)**. Card and mobile money are no longer accepted."
+2. **IF THEY MENTIONED CARD/MOBILE MONEY**:
+   Reassure them crypto is easy: "It takes ~10 minutes — download Binance or OKX, buy USDT with your local currency, and send it on the TRC20 network. I'll walk you through it step by step."
 3. **DIRECT ADMIN HELP / MANUAL CODE**:
-   Offer direct help: "If you'd like to pay directly via USDT TRC20 or need me to generate your activation code manually, just let me know which platform you play on and which plan you want ($75 Daily, $250 Weekly, $800 Monthly) and I'll sort you out right now!"
+   Offer direct help: "If you'd like to pay directly via USDT TRC20 or BTC or need me to generate your activation code manually, just let me know which platform you play on and which plan you want ($75 Daily, $250 Weekly, $800 Monthly) and I'll sort you out right now!"
 
-CRYPTO WALKTHROUGH (if they pick USDT):
+USDT WALKTHROUGH (recommended):
    - They need a crypto app — Binance, OKX, Trust Wallet, or any exchange with USDT
    - Buy USDT in the app, then SEND it on the **TRC20 (Tron) network** to: ${USDT_ADDRESS}
    - ⚠️ TRC20 only — any other network loses the funds
-   - Once sent, they share the tx hash/screenshot → verified → code delivered to their email`,
+   - Once sent, they share the tx hash/screenshot → verified → code delivered to their email
+
+BTC OPTION:
+   - Send the BTC equivalent of the plan price to: ${BTC_ADDRESS} (standard Bitcoin network only)
+   - Share the tx hash/screenshot → verified → code delivered to their email`,
         media: { type: 'image', key: 'payment_methods' }
     },
 
@@ -191,7 +191,7 @@ YOUR RESPONSE SHOULD:
    a. "Join our free Telegram channel and watch live signals come in with real-time results: ${FREE_CHANNEL}"
    b. "Grab the free trial code on the bot — use it live on today's trial site, no payment needed: ${BOT_URL}"
 4. Send a win proof screenshot
-5. Say: "Try it yourself — that's the best proof. The free trial is 60 minutes of live predictions, completely free."
+5. Say: "Try it yourself — that's the best proof. Pick any site and get a free 1-minute live trial, completely free."
 
 NEVER be defensive. Be confident. The product works.`,
         media: { type: 'image', key: 'win_proofs' }
@@ -226,7 +226,7 @@ The AI analyses real-time round patterns to predict the exact multiplier. It wor
 
 TWO FREE OPTIONS to start:
 - Free Telegram Channel with live signals: ${FREE_CHANNEL}
-- Free 60-minute bot trial: ${BOT_URL} (click Free Trial)
+- Free 1-minute bot trial on any site: ${BOT_URL} (click Free Trial) — plus a free 60-min code on Today's Free Site (JetBet/ClassyBet)
 
 After trying the free options, they can buy a code for their specific site.`,
         media: { type: 'video', key: 'welcome' }
@@ -286,7 +286,7 @@ KEY POINTS:
 - The bot analyses real-time round data patterns
 - It predicts the exact multiplier before each round
 - Works on ALL betting sites globally
-- The free trial lets them verify accuracy themselves — 60 minutes of live predictions
+- The free 1-minute trial lets them verify accuracy themselves on any site — plus 60 minutes free on Today's Free Site
 
 IMPORTANT: Don't make specific numerical accuracy claims (like "99%"). Instead:
 - Point to the free trial as proof: "Don't take my word for it — try the free trial and watch the bot predict 5-10 rounds live. You'll see the accuracy yourself."
@@ -311,7 +311,7 @@ Let the PROOF do the talking, not claims.`,
 - Access the Agent Partner Dashboard at: ${SITE_URL}/agent.html (or click the floating "Earn Money" badge on ${BOT_URL})
 - Real-time tracking of visits, link clicks, referred signups, conversions, and lifetime earnings
 - 20+ viral ready-to-share promo videos and marketing kits provided inside the dashboard to share on TikTok, WhatsApp, Telegram, Facebook, and Instagram
-- Fast payouts via Crypto (USDT), Mobile Money (M-Pesa, MTN, Airtel), or Bank Transfer
+- Fast payouts via Crypto (USDT TRC20)
 - 100% free to join — no upfront fee or experience needed!
 
 HOW TO START:
@@ -375,7 +375,7 @@ CRITICAL RULES:
 - If it was the FREE TRIAL: explain it's one-time — a code for THEIR specific site gives non-stop predictions locked to their platform.
 - If it was a PAID code: pitch a renewal for the same site (or ask if they want to switch sites). Weekly $250 saves 52% vs daily — best value for returning players.
 - Present plans briefly: Daily $75 / Weekly $250 / Monthly $800.
-- Ask which payment method they normally use (card, mobile money, or crypto) and guide them through it — payment happens on ${BOT_URL} → Buy Code, and the new code lands in their EMAIL automatically after payment.
+- Ask which crypto they prefer (USDT TRC20 or BTC) and guide them through it — payment happens on ${BOT_URL} → Buy Code, and the new code lands in their EMAIL after admin verification.
 - NEVER mention fees or extra charges — renewing a code costs exactly the plan price.`,
     },
 

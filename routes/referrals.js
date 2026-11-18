@@ -143,12 +143,12 @@ const VIDEO_META = {
     'howitworks.mp4':      { title: 'Full System Walkthrough', category: 'Tutorial', desc: 'Step-by-step guide on how the AI Predictor works' },
     'botrunning.mp4':      { title: 'Live Bot Prediction Engine', category: 'Live Demo', desc: 'Live demonstration of high odds prediction in real time' },
     'premiumchannel.mp4':  { title: 'VIP Premium Channel Signals', category: 'Live Demo', desc: 'Live video showing continuous VIP signal delivery' },
-    'getfreecode.mp4':     { title: 'How to Get Free Trial Code', category: 'Tutorial', desc: 'Walkthrough on claiming 60-min free access' },
+    'getfreecode.mp4':     { title: 'How to Get Free Trial Code', category: 'Tutorial', desc: 'Walkthrough on claiming free trial access' },
     '1winworks.mp4':       { title: '1Win Platform Walkthrough', category: 'Platform Tutorial', desc: 'Live test and cashout tutorial for 1Win Aviator' },
     'stakeworks.mp4':      { title: 'Stake Platform Walkthrough', category: 'Platform Tutorial', desc: 'Connecting to Stake Aviator with live predictions' },
     'sportybetworks.mp4':  { title: 'SportyBet Walkthrough', category: 'Platform Tutorial', desc: 'Live signal delivery on SportyBet Aviator' },
     'fulltutorial.mp4':    { title: 'Full Setup Tutorial', category: 'Tutorial', desc: 'Complete setup guide from signup to first prediction' },
-    'freetrialvid.mp4':    { title: 'Free Trial Promo', category: 'Free Trial Hook', desc: 'Short promo explaining the 60-min free trial' },
+    'freetrialvid.mp4':    { title: 'Free Trial Promo', category: 'Free Trial Hook', desc: 'Short promo explaining the free trial' },
     'botworking.mp4':      { title: 'Bot Working Live', category: 'Live Demo', desc: 'Real-time prediction demo' },
     'botworking2.mp4':     { title: 'Bot Working Live #2', category: 'Live Demo', desc: 'Real-time prediction demo' },
     'buycode.mp4':         { title: 'How to Buy a Code', category: 'Tutorial', desc: 'Purchase walkthrough for platform codes' },
@@ -248,12 +248,12 @@ router.get('/marketing-tools', (req, res) => {
         {
             title: "💬 WhatsApp / Telegram Status Broadcast",
             channel: "WhatsApp & Telegram Groups",
-            text: "Guys, if you play Aviator, you NEED to try this AI Predictor bot. 🎯 It tells you exact multipliers and cashout seconds. 📈\n\nThey offer a 60-Minute 100% Free Trial so you can verify the accuracy yourself!\n\n👉 Grab your free trial code here:\n{{LINK}}"
+            text: "Guys, if you play Aviator, you NEED to try this AI Predictor bot. 🎯 It tells you exact multipliers and cashout seconds. 📈\n\nThey offer a 100% Free Trial on ANY site you pick so you can verify the accuracy yourself!\n\n👉 Grab your free trial code here:\n{{LINK}}"
         },
         {
             title: "🚀 Direct Message to Gamblers & Friends",
             channel: "Direct Chat",
-            text: "Bro, check out this Aviator bot: {{LINK}}\nIt predicts when the plane crashes with crazy accuracy. You can test it for free with their 60-min trial code before paying anything. Let me know what multiplier you hit! 💸"
+            text: "Bro, check out this Aviator bot: {{LINK}}\nIt predicts when the plane crashes with crazy accuracy. You can test it free on any site you pick before paying anything. Let me know what multiplier you hit! 💸"
         }
     ];
 

@@ -81,11 +81,11 @@ function pickRandom(arr) {
 }
 
 const SALES_PITCH_POOL = [
-    `📡 *Get FREE Aviator predictions right now.*\n\nYou have 2 FREE options:\n1️⃣ Join our Telegram Signals Channel: https://t.me/avisignalspremium (Live signals 24/7)\n2️⃣ Try our 60-Min Bot Trial: ${BOT_URL} (Test live on today's trial site!)\n\n🔑 Want predictions for YOUR specific site? Get a Premium Code at ${BOT_URL}`,
-    `🎯 *Your edge in Aviator starts here.*\n\n3,200+ members are winning daily. Start for FREE:\n🟢 Free Signals Channel: https://t.me/avisignalspremium\n⚡ Free 60-Min Bot Trial: ${BOT_URL}\n\n💎 Want dedicated non-stop signals for YOUR platform? Buy a code at ${BOT_URL}`,
-    `⚡ *Free predictions. Real results.*\n\nTest our accuracy 100% free before spending a dime!\n📡 Telegram Channel: https://t.me/avisignalspremium\n🎮 Free Bot Trial on assigned trial site: ${BOT_URL}\n\n🔑 For platform-specific predictions on your favourite site: ${BOT_URL}`,
-    `🔥 *Stop guessing. Start winning on Aviator.*\n\nGet free signals on Telegram or test the bot live with a 60-minute Free Trial!\n\n🎁 Join Free Channel: https://t.me/avisignalspremium\n🚀 Start Free Trial: ${BOT_URL}\n💡 Want dedicated signals for SportyBet, 1Win or Betway? Get a code: ${BOT_URL}`,
-    `💡 *What if you got Aviator predictions for free?*\n\nTry both of our free options right now:\n1️⃣ Free Telegram Channel: https://t.me/avisignalspremium\n2️⃣ Free Bot Trial on today's trial site: ${BOT_URL}\n\n🎮 Ready for non-stop predictions on YOUR betting site? Get a Premium Code!`,
+    `📡 *Get FREE Aviator predictions right now.*\n\nYou have 2 FREE options:\n1️⃣ Join our Telegram Signals Channel: https://t.me/avisignalspremium (Live signals 24/7)\n2️⃣ Try our 1-Min Bot Trial: ${BOT_URL} (Pick ANY site and test live!)\n\n🔑 Want predictions for YOUR specific site? Get a Premium Code at ${BOT_URL}`,
+    `🎯 *Your edge in Aviator starts here.*\n\n3,200+ members are winning daily. Start for FREE:\n🟢 Free Signals Channel: https://t.me/avisignalspremium\n⚡ Free 1-Min Bot Trial (any site you pick): ${BOT_URL}\n\n💎 Want dedicated non-stop signals for YOUR platform? Buy a code at ${BOT_URL}`,
+    `⚡ *Free predictions. Real results.*\n\nTest our accuracy 100% free before spending a dime!\n📡 Telegram Channel: https://t.me/avisignalspremium\n🎮 Free 1-Min Bot Trial — pick your site: ${BOT_URL}\n\n🔑 For platform-specific predictions on your favourite site: ${BOT_URL}`,
+    `🔥 *Stop guessing. Start winning on Aviator.*\n\nGet free signals on Telegram or test the bot live with a 1-minute Free Trial on any site you pick!\n\n🎁 Join Free Channel: https://t.me/avisignalspremium\n🚀 Start Free Trial: ${BOT_URL}\n💡 Want dedicated signals for SportyBet, 1Win or Betway? Get a code: ${BOT_URL}`,
+    `💡 *What if you got Aviator predictions for free?*\n\nTry our free options right now:\n1️⃣ Free Telegram Channel: https://t.me/avisignalspremium\n2️⃣ Free 1-Min Bot Trial — pick any site: ${BOT_URL}\n3️⃣ Free 60-Min Code on Today's Free Site (JetBet/ClassyBet)\n\n🎮 Ready for non-stop predictions on YOUR betting site? Get a Premium Code!`,
 ];
 
 const SUCCESS_STORIES = [
@@ -121,16 +121,16 @@ function generateSignalTease() {
 function generateUrgencyPost() {
     const hour = new Date().getHours();
     const session = hour < 12 ? 'morning session' : hour < 18 ? 'afternoon session' : "tonight's session";
-    const text = `⏰ *The ${session} is LIVE right now.*\n\nMembers are winning on today's trial site and Telegram channel.\n\n🟢 Free Telegram Channel: https://t.me/avisignalspremium\n⚡ Free Bot Trial (Assigned Site): ${BOT_URL}\n🔑 Want signals for YOUR specific platform? Get a Premium Code at ${BOT_URL}`;
+    const text = `⏰ *The ${session} is LIVE right now.*\n\nMembers are winning on today's free site and Telegram channel.\n\n🟢 Free Telegram Channel: https://t.me/avisignalspremium\n⚡ Free 1-Min Bot Trial (pick any site): ${BOT_URL}\n🔑 Want signals for YOUR specific platform? Get a Premium Code at ${BOT_URL}`;
     return { choices: [{ message: { content: text } }] };
 }
 
 function generateEducationalPost() {
     const tips = [
         `📌 *Pro Tip: Cash out early on high-volatility rounds.*\n\nWhen the AviSignals bot shows a low confidence score, take your profit at 1.5x or 2x instead of pushing for 10x. Consistency beats luck.\n\n📡 Free channel: https://t.me/avisignalspremium | ⚡ Free Trial: ${BOT_URL}`,
-        `📌 *Free Trial vs Free Channel vs Premium Code — what's the difference?*\n\n🟢 Free Channel: Live Telegram signals rotating across all sites.\n⚡ Free Trial: 60-min bot access on today's assigned trial site.\n🔑 Premium Code: Non-stop predictions locked to YOUR specific betting site!\n\nTry the free options first, then get your code! ${BOT_URL}`,
+        `📌 *Free Trial vs Free Channel vs Premium Code — what's the difference?*\n\n🟢 Free Channel: Live Telegram signals rotating across all sites.\n⚡ Free Trial: 1-min bot access on ANY site you pick.\n🎁 Free Site: 60-min code on Today's Free Site (JetBet/ClassyBet).\n🔑 Premium Code: Non-stop predictions locked to YOUR specific betting site!\n\nTry the free options first, then get your code! ${BOT_URL}`,
         `📌 *Timing your bet matters more than bet size.*\n\nA $10 bet at the right moment beats a $100 bet at the wrong one. AviSignals tells you exactly when to enter and cash out.\n\n📡 Free channel: https://t.me/avisignalspremium | 🚀 Free Trial: ${BOT_URL}`,
-        `💡 *How to test AviSignals 100% free:*\n\n1. Join our free Telegram channel: https://t.me/avisignalspremium\n2. Grab a free 60-min trial code on ${BOT_URL}\n3. Play rounds on the assigned trial site and watch your wins grow!\n4. Ready for your own site? Buy a Premium Code!`,
+        `💡 *How to test AviSignals 100% free:*\n\n1. Join our free Telegram channel: https://t.me/avisignalspremium\n2. Grab a free 1-min trial code on ${BOT_URL} — pick ANY site\n3. Watch the bot call live rounds, then grab a 60-min code on Today's Free Site!\n4. Ready for your own site? Buy a Premium Code!`,
         `📌 *The most common mistake new Aviator players make:*\n\nWaiting too long. The game tests your nerves. Our signals remove the guesswork.\n\n🟢 Free predictions channel: https://t.me/avisignalspremium\n⚡ Free bot trial: ${BOT_URL}`,
     ];
     return { choices: [{ message: { content: pickRandom(tips) } }] };
@@ -138,8 +138,8 @@ function generateEducationalPost() {
 
 function generateTestimonialPost() {
     const testimonials = [
-        { text: "I started with the free trial code on the assigned site. Made profit in 30 minutes! Then bought a code for SportyBet.", name: "Kevin R.", city: "Nairobi" },
-        { text: "Joined the free Telegram channel and tested the 60-minute trial code. Called 4 rounds straight. Got my platform code right after.", name: "Aisha M.", city: "Dubai" },
+        { text: "I started with the free trial code on my site. Saw it call live rounds! Then bought a code for SportyBet.", name: "Kevin R.", city: "Nairobi" },
+        { text: "Joined the free Telegram channel and tested the 1-minute trial code. Called rounds straight. Got my platform code right after.", name: "Aisha M.", city: "Dubai" },
         { text: "Free predictions are real. Used the free trial first to confirm accuracy, then bought a 7-day code for my site.", name: "Chidi O.", city: "Lagos" },
         { text: "Best $75 spent. Tested on the free trial site first, saw it work live, then bought a code for my main site.", name: "Tom K.", city: "Madrid" },
         { text: "I've tried other Aviator bots. AviSignals is the only one that actually predicts rounds correctly. The free trial proved it.", name: "James M.", city: "Sydney" },
@@ -151,7 +151,7 @@ function generateTestimonialPost() {
 
 function generateAgentOpportunity() {
     const promoVariations = [
-        `💼 *Earn Passive Income with AviSignals Partner Program!* 💰💸\n\nInvite your friends or share your prediction results on social media and earn a *30% instant commission* every time someone activates their code!\n\n⚡ *Why become an AviSignals Partner?*\n✅ 30% Lifetime Commission per sale\n✅ Real-time Agent Dashboard to track your referred players\n✅ Free Marketing Videos & Banners provided in the Agent Tools\n✅ Instant payouts via Crypto (USDT) or Mobile Money\n\n👉 *Get your unique Referral Link in 30s:* ${SITE_URL}/agent.html\n💬 Support & Help: https://t.me/avisignalshelp_bot`,
+        `💼 *Earn Passive Income with AviSignals Partner Program!* 💰💸\n\nInvite your friends or share your prediction results on social media and earn a *30% instant commission* every time someone activates their code!\n\n⚡ *Why become an AviSignals Partner?*\n✅ 30% Lifetime Commission per sale\n✅ Real-time Agent Dashboard to track your referred players\n✅ Free Marketing Videos & Banners provided in the Agent Tools\n✅ Instant payouts via Crypto (USDT)\n\n👉 *Get your unique Referral Link in 30s:* ${SITE_URL}/agent.html\n💬 Support & Help: https://t.me/avisignalshelp_bot`,
         `🚀 *Turn Your Aviator Network into Daily Cash!* 📈💵\n\nDid you know you can earn 30% on every code bought by players you refer? No upfront fee. No experience needed.\n\n👑 *Get your custom Agent Link & download promo videos now:*\n👉 https://avisignals.com/agent.html\n\n💸 Track clicks, sales and profits live on your dashboard!`,
         `💎 *AviSignals Referral Agent Program is LIVE!* 🤝\n\nEarn 30% commission per activation code. We provide all the viral TikTok/Telegram videos, images, and captions so you can start making money today.\n\n🔗 *Start here:* https://avisignals.com/agent.html`
     ];
@@ -444,7 +444,7 @@ async function sendGiveawayPoll() {
                 messageId: res.result.message_id,
                 question,
                 topic: 'giveaway',
-                cta: `Missed it? Free codes land here daily — and the 60-min bot trial is always open: ${BOT_URL}?ref=telegram`,
+                cta: `Missed it? Free codes land here daily — and the 1-min bot trial (any site) is always open: ${BOT_URL}?ref=telegram`,
                 sentAt: new Date().toISOString()
             }
         });
@@ -546,9 +546,9 @@ const ADMIN_SYSTEM_PROMPT = `You are ARIA, the AviSignals AI Business Assistant 
 
 BUSINESS OVERVIEW:
 - AviSignals: AI-powered Aviator game prediction platform
-- Free tier: Free Trial code (60-min session, ClassyBet/JetBet only)
+- Free tier: 1-min Free Trial code on any site the user picks + a separate 60-min free code on Today's Free Site (JetBet/ClassyBet, rotates daily)
 - Paid tier: $75 = 24-hour continuous access code (weekly $250, monthly $800)
-- Payments: (card/Mobile money), USDT
+- Payments: Crypto only — USDT (TRC20) or Bitcoin (BTC); admin verifies manually, code is emailed
 - Target market: Global — Africa, Europe, Asia, Americas
 - Key channels: Telegram channel, website (avisignals.com)
 - Telegram channel posts 2x/hour (content broadcast) + 3 daily marketing events

@@ -18,7 +18,7 @@ const COUNTRY_TAGS = [
 const BOT_URL = 'https://avisignals.com/bot';
 const PROMO_CTAS = [
     `🔑 Want non-stop predictions for YOUR site? Get a code: ${BOT_URL}?ref=telegram`,
-    `🆓 New here? Start the 60-minute FREE bot trial: ${BOT_URL}?ref=telegram`,
+    `🆓 New here? Start the 1-minute FREE bot trial on any site: ${BOT_URL}?ref=telegram`,
     `💎 Premium codes from $75 — 24h access on YOUR platform: ${BOT_URL}?ref=telegram`,
     `🌍 Playing on a different site? There's a code for it: ${BOT_URL}?ref=telegram`,
 ];
@@ -53,7 +53,7 @@ class TelegramMarketingBot {
             `🎰 *PLAY AVIATOR? WE SUPPORT YOUR FAVORITE SITE!* 🎰\n\nOur bot connects to the exact game environment of your betting platform to give you precise cash-out signals.\n\n✅ *Works Perfectly On:*\n🔸 Betano • Stake • 1xBet • SportyBet\n🔸 Unibet • LeoVegas • 888casino\n🔸 Pin-Up • Melbet • Betway • Roobet\n🔸 MozzartBet • Betika • BetWinner\n🔸 ...and over 30+ other global platforms!\n\nDon't bet blind. Let our AI do the heavy lifting. Pick your site, enter your activation code, and wait for the signal! 📈💸\n\n👉 *Choose your site & start winning:* avisignals.com\n🔥 Join thousands of profitable players today.\n\n#AviatorSignals #AviatorPredictor #StakeAviator #1WinAviator #CrashGame`,
 
             // Template 3: Proof of Win / Urgency
-            `💥 *BOOM!* Another massive 75x multiplier accurately predicted! 🎯\n\nUsers who activated their bot today are already swimming in profits. What are you waiting for?\n\n✅ Global Support (Europe, Middle East, Africa, Americas)\n✅ Works on Stake, Betano, 1xBet, Unibet & more!\n✅ Pay easily with Crypto (USDT), Card, or Mobile Money\n\nStop guessing. Start predicting.\n👉 *Activate your bot here:* avisignals.com\n\n#AviatorSignals #AviatorPredictor #WinBig #CrashGame`
+            `💥 *BOOM!* Another massive 75x multiplier accurately predicted! 🎯\n\nUsers who activated their bot today are already swimming in profits. What are you waiting for?\n\n✅ Global Support (Europe, Middle East, Africa, Americas)\n✅ Works on Stake, Betano, 1xBet, Unibet & more!\n✅ Pay easily with Crypto — USDT (TRC20) or Bitcoin\n\nStop guessing. Start predicting.\n👉 *Activate your bot here:* avisignals.com\n\n#AviatorSignals #AviatorPredictor #WinBig #CrashGame`
         ];
 
         // Image and video queues for fair rotation (no repeats until all used)
@@ -1056,7 +1056,7 @@ class TelegramMarketingBot {
                 `💵 *30% Lifetime Commission* on every single activation code purchase!\n` +
                 `📊 *Live Promoter Dashboard* — Track clicks, registrations, sales & earnings in real-time\n` +
                 `⚡ *Free Marketing Tools* — Get 20+ viral videos, promo banners & ready-made scripts\n` +
-                `💳 *Instant Payouts* directly to your Crypto, Bank, or Mobile Money!\n\n` +
+                `💳 *Instant Payouts* directly to your Crypto wallet (USDT TRC20)!\n\n` +
                 `🚀 *How to Start in 60 Seconds:*\n` +
                 `1️⃣ Go to: https://avisignals.com/agent.html\n` +
                 `2️⃣ Choose your custom Referral Name / Code\n` +

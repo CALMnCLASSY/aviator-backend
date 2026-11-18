@@ -299,7 +299,7 @@ async function sendWelcomeEmail(to, firstName = '') {
       </p>
     </div>
 
-    <p style="color:#ccc;">When you're ready for unlimited 24/7 access, our <strong style="color:#fff;">24-Hour Code</strong> is just <strong style="color:${BRAND_GOLD};">$75</strong> and activates instantly via Mobile money or card.</p>
+    <p style="color:#ccc;">When you're ready for unlimited 24/7 access, our <strong style="color:#fff;">24-Hour Code</strong> is just <strong style="color:${BRAND_GOLD};">$75</strong> — pay with USDT (TRC20) or Bitcoin and your code is emailed once verified.</p>
     <p style="color:#ccc;">We'll be in touch. Good luck out there. 🎯</p>`;
 
     const html = wrapInTemplate({
@@ -333,7 +333,7 @@ async function sendDay1Email(to, firstName = '') {
       <p style="margin:0;color:#ccc;font-size:14px;">
         🔥 Want unlimited access? Our <strong style="color:#fff;">24-Hour Code</strong> is 
         <strong style="color:${BRAND_GOLD};">$75</strong> — one payment, 24 hours of continuous predictions on any site.
-        Pay instantly via <strong>Mobile or card</strong>.
+        Pay via <strong>USDT (TRC20) or Bitcoin</strong> — code emailed after verification.
       </p>
     </div>
 
@@ -488,7 +488,7 @@ async function sendRenewalWarningEmail(to, firstName = '', expiresAt) {
       </p>
     </div>
 
-    <p style="color:#ccc;">One click, instant reactivation. Pay with M-Pesa or card — takes under 2 minutes.</p>`;
+    <p style="color:#ccc;">Quick reactivation — pay with USDT (TRC20) or BTC and your new code is emailed once verified.</p>`;
 
     const html = wrapInTemplate({
         previewText: 'Your AviSignals access expires in 24 hours — renew now to stay active',
@@ -513,8 +513,8 @@ async function sendHotLeadEmail(to, firstName = '') {
     <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0;">
       ${[
         ['💰', 'Price', '$75 USD (one-time for 24 hours)'],
-        ['⚡', 'Activation', 'Instant — works immediately after payment'],
-        ['📱', 'Payment', 'Mobile money or Card via Flutterwave (safe & secure)'],
+        ['⚡', 'Activation', 'Fast — code emailed once your payment is verified'],
+        ['🪙', 'Payment', 'Crypto only — USDT (TRC20) or Bitcoin (BTC)'],
         ['🎯', 'What you get', 'Unlimited predictions for 24 hours on any betting site'],
         ['🔄', 'Reset', 'Each new purchase gives you a fresh 24-hour window'],
       ].map(([icon, label, val]) => `

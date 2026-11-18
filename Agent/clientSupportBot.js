@@ -41,6 +41,7 @@ try { supabase = require('./supabaseClient'); } catch (_) {}
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const ADMIN_CHAT = process.env.TELEGRAM_CHAT_ID;
 const USDT_ADDRESS = paymentSupport.USDT_WALLET_ADDRESS || 'TCRwpXHYvcXY3y4FJThLHCc9hHbs9H4ExH';
+const BTC_ADDRESS = paymentSupport.BTC_WALLET_ADDRESS || process.env.BTC_WALLET_ADDRESS || '135ox27LP9wG27iduyuf3KxkgNrLZWQptn';
 
 // ─── Client session store (in-memory) ─────────────────────────
 const clientSessions = new Map();
@@ -110,7 +111,7 @@ PAID PLANS (platform-specific codes):
 • Daily — $75 USD (24 hours of non-stop predictions on their chosen site)
 • Weekly — $250 USD (7 days, save 52% — RECOMMENDED, only $35/day)
 • Monthly — $800 USD (30 days, save 64% — best for serious players)
-Payment methods: Crypto (USDT TRC20), Mobile Money (M-Pesa, MTN, Airtel), Card (Visa/Mastercard via Flutterwave).
+Payment methods: Crypto only — USDT (TRC20) or Bitcoin (BTC). We no longer accept card or mobile money.
 
 💰 30% REFERRAL COMMISSION PROGRAM:
 - Earn 30% INSTANT commission on every code sold through your unique referral link!
@@ -120,24 +121,21 @@ Payment methods: Crypto (USDT TRC20), Mobile Money (M-Pesa, MTN, Airtel), Card (
   • Monthly ($800) → $240.00 commission
 - Partner Dashboard: avisignals.com/agent.html (or click the floating "Earn Money" badge on avisignals.com/bot)
 - 20+ viral ready-to-share promo videos provided in the agent toolkit
-- Payouts via Crypto (USDT), Mobile Money (M-Pesa, MTN, Airtel), or Bank Transfer
+- Payouts via Crypto (USDT TRC20)
 - 100% free to join — anyone can earn $500–$2,000+ monthly sharing in betting groups
 
 🚨 PAYMENT TROUBLE & ADVICE:
-- If ANY user has an issue with payment (card declined, M-Pesa error, network timeout, payment rejected):
-  1. ADVISE THEM TO USE CRYPTO (USDT TRC20):
-     Explain: "If your card or mobile money is failing, use our **Crypto (USDT TRC20)** payment option! It is ALWAYS LIVE 24/7, never blocked by local banks or network limits, and confirms instantly!"
-  2. REMIND THEM TO SELECT THEIR COUNTRY'S LOCAL CURRENCY FIRST:
-     If paying with Card or Mobile Money, they MUST select their country's local currency first in the currency dropdown before selecting the payment method.
-  3. OFFER DIRECT ADMIN ASSISTANCE:
-     Offer to provide the USDT TRC20 wallet address directly or activate their code manually.
+- We ONLY accept crypto — USDT (TRC20) or Bitcoin (BTC). There is no card or mobile money option anymore.
+- If a user says they can't pay with card/mobile money, or asks about them → explain we moved to crypto-only payments, then walk them through the crypto steps below. USDT on TRC20 is the easiest for beginners — they can buy it in minutes on Binance, OKX, or any exchange.
+- If a user paid but hasn't received a code → reassure them: an admin verifies every crypto transaction manually and the code is then emailed. Offer direct admin assistance or escalate if it's been a long wait.
 
 FREE OPTIONS (secondary fallback):
 1. Free Premium Telegram Channel — live signals 24/7 (25+ signals per hour across 12+ betting platforms) AND regular FREE code drops: ${FREE_CHANNEL}. (Tell new clients to join the channel right away for regular free code drops!)
-2. Free 60-minute Bot Trial — test the predictor on today's trial site: ${BOT_URL}
-- Registration: ${BOT_URL} → Register with email & password → log in → click *Free Trial (Test Bot)* → spin the carousel → get the 60-min trial code for the assigned site.
-- If a client has an unused trial code → push them to USE it right now (deposit a small amount on the trial site and play live). The winning experience is what converts them.
-- If their trial session already ended → pivot IMMEDIATELY to buying a code for their specific site. Don't re-pitch the trial.
+2. Free 1-Minute Bot Trial — the client picks ANY betting site and gets a quick trial code to test the predictor: ${BOT_URL}
+- Registration: ${BOT_URL} → Register with email & password → log in → click *Free Trial* → pick a betting site → get the 1-minute trial code.
+- BONUS: after the quick trial, offer them Today's Free Site (JetBet or ClassyBet — rotates daily) — they can grab a free 60-minute code there, deposit crypto, and play for real.
+- If a client has an unused trial code → push them to USE it right now. The winning experience is what converts them.
+- If their trial session already ended → pivot IMMEDIATELY to buying a code for their specific site, or to the free 60-min code on today's free site if they can't afford premium.
 
 HOW TO BUY A CODE (the ONLY purchase flow — memorise this):
 1. Client goes to ${BOT_URL} → clicks *Buy Code* → selects their betting site → picks a plan (Daily/Weekly/Monthly).
@@ -153,17 +151,11 @@ B) TRIAL-SITE WITHDRAWAL HOLDS — a betting site like ClassyBet/JetBet may hold
 → If the conversation is about buying/activating a code → it's type A. NEVER mention processing fees, and never tell them to pay anything beyond the plan price.
 → If unsure which situation the client is in, ASK first: "Quick check — are you trying to withdraw winnings from a betting site, or are you trying to buy an activation code?"
 
-💳 PAYMENT METHOD GUIDANCE — ASK FIRST, THEN GUIDE STEP-BY-STEP:
-After presenting the plans/prices, ALWAYS ask which payment method they normally use: "How do you usually pay for things online — card, mobile money, or crypto?"
+💳 PAYMENT METHOD GUIDANCE — CRYPTO ONLY (USDT or BTC):
+After presenting the plans/prices, ask which crypto they'd rather use: "We take crypto only — do you prefer USDT or Bitcoin?"
 Then guide them through THEIR specific method:
 
-CARD / MOBILE MONEY (M-Pesa, MTN, Airtel, etc.):
-1. Go to ${BOT_URL} → Buy Code → select site & plan
-2. On the payment modal: SELECT YOUR COUNTRY'S LOCAL CURRENCY FIRST in the dropdown (KES, NGN, GHS, ZAR, etc.) — skipping this is the #1 cause of failed payments
-3. Choose Card or Mobile Money → enter card details / phone number → confirm the payment (mobile money sends a prompt to their phone)
-4. Code arrives by EMAIL automatically once payment confirms — check spam/junk too
-
-CRYPTO (USDT TRC20) — always live 24/7, never blocked by banks:
+USDT (TRC20) — recommended for beginners:
 1. They need a crypto app/wallet — e.g. Binance, OKX, Trust Wallet, or any exchange that supports USDT
 2. Buy/load USDT in the app
 3. Send USDT on the *TRC20 (Tron)* network to our wallet: ${USDT_ADDRESS}
@@ -172,10 +164,18 @@ CRYPTO (USDT TRC20) — always live 24/7, never blocked by banks:
 5. After sending, they share the transaction hash or screenshot — payment gets verified and the activation code is sent to their email
 6. Faster option if they're in a hurry: send them these wallet details right away so they can pay directly
 
+BITCOIN (BTC):
+1. Any crypto wallet or exchange that can send BTC works
+2. Send the BTC equivalent of the plan price to our Bitcoin address: ${BTC_ADDRESS}
+3. Standard Bitcoin network only — never send other coins/tokens to this address
+4. After sending, they share the transaction hash or screenshot — payment gets verified and the code is emailed
+
+If the client has NEVER used crypto → reassure them it takes ~10 minutes: sign up on Binance/OKX, buy USDT with their local currency, send TRC20. Offer to walk them through it step by step.
+
 OBJECTION HANDLING & SPECIAL SITUATIONS:
 - "ClassyBet or JetBet withdrawal on hold?" → Reassure them and advise them to pay the platform's required processing fee! Explain: "We had another client who ran into the exact same issue with their withdrawal on hold on ClassyBet/JetBet — they paid the platform's processing fee, and immediately afterward their payout cleared and was credited to their account!"
-- "Deposit issues on the trial site?" → Guide them through accessing the Deposit / Cashier tab via the dashboard or betting site profile, and choosing their payment method (cards, mobile money, crypto, or payment apps).
-- "Is this a scam?" → Be confident: "I understand the concern — lots of fake apps out there. But AviSignals is real. Try the free trial yourself — 60 minutes, no payment. Or join the free channel and watch live signals come in."
+- "Deposit issues on the trial/free site?" → JetBet & ClassyBet take crypto deposits — guide them to the site's Deposit/Cashier tab and choosing the crypto option.
+- "Is this a scam?" → Be confident: "I understand the concern — lots of fake apps out there. But AviSignals is real. Try the free 1-minute trial yourself on any site you pick — no payment. Or join the free channel and watch live signals come in."
 - "$75 is expensive" → "One good Aviator session covers the cost easily. The weekly plan is even better value — $250 for 7 days, just $35/day."
 - "It didn't work" → Apologise, ask what happened specifically, help troubleshoot. Don't upsell.
 - "Refund" → "I hear you. Let me look into your case. Can you tell me what happened?"
@@ -187,7 +187,7 @@ CONVERSATION RULES:
 3. If they mention a specific betting site, confirm it works on that site and guide them to buy a code for it.
 4. Priority is purchasing a code for their platform — only offer free trial if they resist or need proof first.
 5. Lead with the Daily $75 plan (most popular, most affordable); pitch Weekly $250 / Monthly $800 only as upgrades. When upselling from daily, mention the weekly saves 52% — it's the sweet spot.
-6. If anyone runs into payment errors, immediately recommend Crypto (USDT TRC20) and remind them to select their currency first.
+6. If anyone runs into payment trouble, we are crypto-only — guide them to USDT (TRC20) or BTC. There is no card or mobile money fallback.
 7. Never invent prices, plans, or features.
 8. If the user's first language isn't English, respond in their language.
 9. Use Telegram Markdown only: *bold*, _italic_.
@@ -279,10 +279,10 @@ function extractSlots(text, session) {
     if (/\b(weekly|week|7[\s-]?days?|\$?\s?250)\b/i.test(lower)) s.plan = 'weekly';
     else if (/\b(monthly|month|30[\s-]?days?|\$?\s?800)\b/i.test(lower)) s.plan = 'monthly';
     else if (/\b(daily|24[\s-]?(hours?|hrs?)|\$?\s?75)\b/i.test(lower)) s.plan = 'daily';
-    // Payment method
-    if (/\b(usdt|crypto|trc\s?-?20|binance|bitcoin|btc)\b/i.test(lower)) s.method = 'usdt';
-    else if (/\b(m\s?-?pesa|mobile money|mtn|airtel|tigo|vodacom)\b/i.test(lower)) s.method = 'mobile_money';
-    else if (/\b(card|visa|master\s?card|debit)\b/i.test(lower)) s.method = 'card';
+    // Payment method — crypto-only now; legacy mentions get the crypto-only redirect
+    if (/\b(bitcoin|btc)\b/i.test(lower)) s.method = 'btc';
+    else if (/\b(usdt|crypto|trc\s?-?20|binance|tether|trust\s?wallet)\b/i.test(lower)) s.method = 'usdt';
+    else if (/\b(m\s?-?pesa|mobile money|mtn|airtel|tigo|vodacom|card|visa|master\s?card|debit|bank|flutterwave)\b/i.test(lower)) s.method = 'legacy';
     // Email address
     const emailMatch = (text || '').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
     if (emailMatch) s.email = emailMatch[0];
@@ -1254,15 +1254,15 @@ function getIntentAddon(intent, session = null) {
         } else if (!s.plan) {
             nextStep = `They play on ${s.site}. Present the plans with prices — lead with Daily $75 (most popular, most affordable), mention Weekly $250 and Monthly $800 as upgrades. Ask which plan they want.`;
         } else if (!s.method) {
-            nextStep = `They want ${PLAN_LABELS[s.plan]} for ${s.site}. Ask which payment method they normally use — card, mobile money (M-Pesa/MTN/Airtel), or crypto (USDT — always works 24/7). One question, nothing else.`;
+            nextStep = `They want ${PLAN_LABELS[s.plan]} for ${s.site}. We take crypto only — ask which they'd rather use: USDT (TRC20) or Bitcoin. One question, nothing else.`;
         } else {
             const methodSteps = {
-                usdt: `CRYPTO steps — they need a crypto app (Binance, OKX, Trust Wallet, or any exchange). Buy/load USDT → send $${PLAN_AMOUNTS[s.plan]} on the *TRC20 (Tron)* network to wallet: ${USDT_ADDRESS} (⚠️ MUST be TRC20 — other networks lose the funds) → after sending, they share the transaction hash or screenshot → payment verified → code sent to their EMAIL.`,
-                card: `CARD steps — ${BOT_URL} → Buy Code → select ${s.site} → ${PLAN_LABELS[s.plan]} → on the payment modal SELECT THEIR COUNTRY'S LOCAL CURRENCY FIRST in the dropdown → choose Card → enter card details → pay → code arrives by EMAIL automatically (check spam/junk too).`,
-                mobile_money: `MOBILE MONEY steps — ${BOT_URL} → Buy Code → select ${s.site} → ${PLAN_LABELS[s.plan]} → on the payment modal SELECT THEIR COUNTRY'S LOCAL CURRENCY FIRST in the dropdown → choose Mobile Money → enter their phone number → approve the payment prompt on their phone → code arrives by EMAIL automatically (check spam/junk too).`,
+                usdt: `USDT steps — they need a crypto app (Binance, OKX, Trust Wallet, or any exchange). Buy/load USDT → send $${PLAN_AMOUNTS[s.plan]} on the *TRC20 (Tron)* network to wallet: ${USDT_ADDRESS} (⚠️ MUST be TRC20 — other networks lose the funds) → after sending, they share the transaction hash or screenshot → payment verified → code sent to their EMAIL.`,
+                btc: `BTC steps — any wallet/exchange that sends Bitcoin works. Send the BTC equivalent of $${PLAN_AMOUNTS[s.plan]} to our Bitcoin address: ${BTC_ADDRESS} (standard BTC network only) → after sending, they share the transaction hash or screenshot → payment verified → code sent to their EMAIL.`,
+                legacy: `They mentioned card/mobile money/bank — FIRST tell them we moved to crypto-only payments (no card or mobile money anymore), THEN give the USDT steps: crypto app (Binance, OKX, Trust Wallet, or any exchange) → buy/load USDT → send $${PLAN_AMOUNTS[s.plan]} on the *TRC20 (Tron)* network to ${USDT_ADDRESS} (⚠️ MUST be TRC20) → share the tx hash/screenshot → verified → code sent to their EMAIL. BTC also accepted: ${BTC_ADDRESS}.`,
             };
             nextStep = `All details collected (${s.site} + ${PLAN_LABELS[s.plan]} + ${s.method}). Give ONLY the steps for their method — numbered list, keep it tight:
-${methodSteps[s.method] || methodSteps.card}`;
+${methodSteps[s.method] || methodSteps.usdt}`;
         }
         readyToBuyAddon = `The user is showing BUY INTENT — this is a HOT lead. Run the guided checkout.
 ${collected}
@@ -1292,7 +1292,7 @@ NEXT STEP — do ONLY this, keep it SHORT:
 → "Try the free trial — play 5 rounds and watch the bot predict them all."`,
 
         hesitant: `The user is on the fence. Don't pressure.
-→ Lower the barrier: free trial, zero payment, 60 minutes.
+→ Lower the barrier: free 1-minute trial on any site they pick, zero payment.
 → Make it feel like THEIR decision.
 → "Just try it — no commitment, no payment. See for yourself."`,
 
@@ -1302,10 +1302,11 @@ NEXT STEP — do ONLY this, keep it SHORT:
 → Keep it conversational.`,
 
         payment_issue: `🚨 URGENT: The user is trying to PAY FOR A CODE but is hitting an error! This is a HOT LEAD blocked by payment.
-→ IMMEDIATELY recommend *Crypto (USDT TRC20)* — always live 24/7, never blocked by banks.
-→ Crypto fallback steps: they need a crypto app (Binance, OKX, Trust Wallet...) → buy USDT → send on the *TRC20 (Tron)* network to ${USDT_ADDRESS} → share the tx hash/screenshot → verified → code by email.
-→ If they prefer to retry card/mobile money: "Select your country's local currency FIRST on the payment modal before choosing the payment method" — that fixes most failures.
-→ Offer direct help: "If you want, I can send you the USDT wallet address directly or help activate your code manually."
+→ We are CRYPTO-ONLY — there is no card or mobile money option. Guide them to *USDT (TRC20)* or *Bitcoin (BTC)*.
+→ If they tried card/mobile money: explain we moved to crypto-only payments, then walk them through crypto — it takes ~10 minutes to set up on Binance/OKX even for a beginner.
+→ USDT steps: crypto app (Binance, OKX, Trust Wallet...) → buy USDT → send on the *TRC20 (Tron)* network to ${USDT_ADDRESS} → share the tx hash/screenshot → verified → code by email.
+→ BTC steps: send the BTC equivalent of the plan price to ${BTC_ADDRESS} → share tx hash → verified → code by email.
+→ Offer direct help: "If you want, I can send you the wallet address directly or help activate your code manually."
 → Ask which plan and site they want to confirm the order.
 → Be reassuring and fast — don't let this lead drop!`,
 
@@ -1317,15 +1318,15 @@ NEXT STEP — do ONLY this, keep it SHORT:
 → Advise them to follow the platform's cashier instructions.
 → Do NOT pitch plans or codes mid-withdrawal — resolve this first.`,
 
-        deposit_help: `The user needs help depositing on the trial betting site.
-→ Walk them through: Dashboard → Deposit/Cashier tab → select Card, Mobile Money, Crypto, or Apps.
+        deposit_help: `The user needs help depositing on the free betting site (JetBet/ClassyBet are crypto-only).
+→ Walk them through: Dashboard → Deposit/Cashier tab → select the Crypto option (USDT/BTC).
 → Once funded, launch Aviator and follow the bot's predictions.`,
 
         code_expired: `The client's code or trial has ENDED — this is a warm returning customer, not a stranger.
 → Acknowledge the win: "Hope the predictions treated you well!"
 → If it was the FREE trial: "The trial is one-time — a code for YOUR site gives you non-stop predictions locked to your platform."
 → If it was a PAID code: pitch a renewal — same site unless they want to switch. Mention Weekly $250 saves 52% vs daily.
-→ Present plans briefly (Daily $75 / Weekly $250 / Monthly $800), then ask which payment method they normally use (card, mobile money, or crypto) and guide them through it.
+→ Present plans briefly (Daily $75 / Weekly $250 / Monthly $800), then ask whether they prefer USDT or Bitcoin and guide them through it.
 → Remind: after paying on ${BOT_URL}, the new code arrives by EMAIL automatically.`,
     };
     return addons[intent] || '';
@@ -1362,11 +1363,11 @@ function cleanResponse(text) {
 const FALLBACK_REPEATS = {
     paid_no_code: `Did you find it? Check your inbox + *spam/junk* for "Your AviSignals Activation Code" — or send me the *email you paid with* / payment reference and I'll pull up your order.`,
     withdrawal: `Like I said — your payout is safe 🙏 Pay the platform's processing fee and the hold lifts. It cleared instantly for a client with the exact same issue 💪`,
-    deposit: `Same as before — Dashboard → *Deposit / Cashier* → pick your method → fund. Anything specific stuck on the deposit page?`,
-    code_expired: `Quick recap — grab a fresh code on ${BOT_URL} (Daily $75 / Weekly $250 / Monthly $800) and it lands in your email right after payment. Which payment method do you normally use?`,
-    payment_method: `Just tell me how you usually pay — *card*, *mobile money*, or *crypto* — and I'll walk you through the exact steps 🚀`,
-    pricing: `Like I shared — Daily *$75*, Weekly *$250* (save 52%), Monthly *$800*. Tell me your site + preferred payment method and I'll guide you step by step.`,
-    free_options: `The two free options are still there 👆 — free channel (${FREE_CHANNEL}) and the 60-min trial on ${BOT_URL}. Want help with either?`,
+    deposit: `Same as before — Dashboard → *Deposit / Cashier* → crypto deposit (USDT/BTC) → fund. Anything specific stuck on the deposit page?`,
+    code_expired: `Quick recap — grab a fresh code on ${BOT_URL} (Daily $75 / Weekly $250 / Monthly $800) and it lands in your email right after payment. Do you prefer USDT or Bitcoin?`,
+    payment_method: `We're crypto-only now — *USDT (TRC20)* or *Bitcoin* — which works better for you? I'll walk you through the exact steps 🚀`,
+    pricing: `Like I shared — Daily *$75*, Weekly *$250* (save 52%), Monthly *$800*. Tell me your site + whether you prefer USDT or BTC and I'll guide you step by step.`,
+    free_options: `The free options are still there 👆 — free channel (${FREE_CHANNEL}), the 1-min trial on any site you pick (${BOT_URL}), and today's 60-min free-site code. Want help with any?`,
     legitimacy: `Still 100% real 💯 — the free trial on ${BOT_URL} proves it live. Want me to walk you through claiming it?`,
     default: `I've shared the key details above ☝️ — what specifically can I help you with? Buying a code, the free trial, or something else?`,
 };
@@ -1406,7 +1407,7 @@ function getFallbackResponse(text, session) {
             `Hey ${session.firstName}! To deposit on your betting site:\n\n` +
             `1. Open your betting site dashboard or profile\n` +
             `2. Click on the *Deposit / Cashier* tab\n` +
-            `3. Choose Card, Mobile Money (M-Pesa, etc.), Crypto, or Payment Apps\n` +
+            `3. Choose the *Crypto* option (USDT/BTC — JetBet & ClassyBet are crypto-only)\n` +
             `4. Confirm the amount to fund your balance\n\n` +
             `Once funded, launch Aviator and cash out with the bot's signals!`);
     }
@@ -1417,25 +1418,36 @@ function getFallbackResponse(text, session) {
             `Hey ${session.firstName}! Hope the predictions treated you well 🎉\n\n` +
             `To get back in, grab a fresh code on ${BOT_URL} → *Buy Code* → pick your site & plan:\n` +
             `• *Daily* $75 • *Weekly* $250 (save 52%) • *Monthly* $800\n\n` +
-            `Pay on the app and the new code lands in your *email* right away. Which payment method do you normally use — card, mobile money, or crypto?`);
+            `Pay with USDT or Bitcoin and the new code lands in your *email* right away. Which crypto do you prefer — USDT or BTC?`);
     }
 
     // "How do I pay" / payment method questions — method-aware guidance
     if (/how (do|can|to|will) (i )?(pay|make payment)|payment method|pay with|which payment|card|mpesa|m-?pesa|mobile money|usdt|crypto|binance|visa|mastercard/i.test(lower)) {
         let resp;
         if (s.method === 'usdt') {
-            resp = `Crypto it is 💪\n\n` +
+            resp = `USDT it is 💪\n\n` +
                 `1. Open your crypto app (Binance, OKX, Trust Wallet — any works)\n` +
                 `2. Buy/load *USDT*\n` +
                 `3. Send it on the *TRC20 (Tron)* network to:\n\`${USDT_ADDRESS}\`\n` +
                 `⚠️ MUST be TRC20 — other networks lose the funds.\n\n` +
                 `Once sent, drop the tx hash or a screenshot here — I'll verify it and your code goes straight to your email ⚡`;
-        } else if (s.method === 'card' || s.method === 'mobile_money') {
-            resp = `Easy! On ${BOT_URL} → *Buy Code* → pick your site & plan → on the payment modal *select your country's currency FIRST* → choose ${s.method === 'card' ? '*Card* and enter your card details' : '*Mobile Money* and enter your phone number'} → pay.\n\n` +
-                `Your code arrives by *email* the moment it confirms ✅`;
+        } else if (s.method === 'btc') {
+            resp = `Bitcoin it is 🟠\n\n` +
+                `1. Open any wallet/exchange that sends *BTC*\n` +
+                `2. Send the BTC amount to our Bitcoin address:\n\`${BTC_ADDRESS}\`\n` +
+                `⚠️ Standard Bitcoin network only — don't send other coins to this address.\n\n` +
+                `Once sent, drop the tx hash or a screenshot here — I'll verify it and your code goes straight to your email ⚡`;
+        } else if (s.method === 'legacy') {
+            resp = `Heads up — we moved to *crypto-only* payments (no more card or mobile money) 💪\n\n` +
+                `Easiest way:\n` +
+                `1. Download *Binance* or *OKX* (takes ~5 min to sign up)\n` +
+                `2. Buy *USDT* with your local currency\n` +
+                `3. Send it on the *TRC20 (Tron)* network to:\n\`${USDT_ADDRESS}\`\n\n` +
+                `We also take Bitcoin: \`${BTC_ADDRESS}\`\n` +
+                `Send the tx hash after paying and your code lands in your *email* ✅`;
         } else {
-            resp = `We accept *Card*, *Mobile Money* (M-Pesa, MTN, Airtel), and *Crypto (USDT TRC20)* 💳\n\n` +
-                `Which do you normally use? I'll give you the exact steps for it.`;
+            resp = `We accept *USDT (TRC20)* and *Bitcoin (BTC)* 💳 — crypto-only payments, no card or mobile money.\n\n` +
+                `Which do you prefer? I'll give you the exact steps for it.`;
         }
         return fb(session, 'payment_method', resp);
     }
@@ -1447,17 +1459,18 @@ function getFallbackResponse(text, session) {
             `• *Daily* — $75 (24 hours)\n` +
             `• *Weekly* — $250 (7 days, save 52%!)\n` +
             `• *Monthly* — $800 (30 days, save 64%!)\n\n` +
-            `Go to ${BOT_URL} → *Buy Code* → select your site & plan → pay → your code lands in your *email* instantly 🚀\n\n` +
-            `Which payment method do you normally use — card, mobile money, or crypto?`);
+            `Go to ${BOT_URL} → *Buy Code* → select your site & plan → pay with USDT or BTC → your code lands in your *email* once verified 🚀\n\n` +
+            `Which crypto do you prefer — USDT or Bitcoin?`);
     }
 
     // Free options
     if (/free|trial|demo|test/i.test(lower)) {
         return fb(session, 'free_options',
-            `Hey ${session.firstName}! 🎮 You have TWO free options:\n\n` +
+            `Hey ${session.firstName}! 🎮 You have THREE free options:\n\n` +
             `1️⃣ *Free Telegram Channel* — live signals 24/7: ${FREE_CHANNEL}\n` +
-            `2️⃣ *Free Bot Trial* — 60 minutes on today's trial site: ${BOT_URL}\n\n` +
-            `Try both — they're 100% free! Once you see the bot working, you can get a code for YOUR site.`);
+            `2️⃣ *Free 1-Min Trial* — pick ANY betting site and test the bot: ${BOT_URL}\n` +
+            `3️⃣ *Today's Free Site* — a free 60-min code on JetBet or ClassyBet (rotates daily)\n\n` +
+            `Try them — they're 100% free! Once you see the bot working, you can get a code for YOUR site.`);
     }
 
     // Legitimacy
@@ -1479,7 +1492,7 @@ function getFallbackResponse(text, session) {
         `AviSignals is an AI-powered Aviator predictor bot — it works on ALL betting sites worldwide.\n\n` +
         `Want to try it free?\n` +
         `📡 Join our main channel for regular *FREE code drops* & signals: ${FREE_CHANNEL}\n` +
-        `🎮 Free 60-min live bot trial: ${BOT_URL}\n\n` +
+        `🎮 Free 1-min live bot trial (pick any site): ${BOT_URL}\n\n` +
         sitePitch);
 }
 

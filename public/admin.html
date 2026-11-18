@@ -605,7 +605,7 @@
                         </div>
                         <div class="table-wrap">
                             <table>
-                                <thead><tr><th>Time</th><th>User</th><th>Reference</th><th>Amount</th><th>Actions</th></tr></thead>
+                                <thead><tr><th>Time</th><th>User</th><th>Reference</th><th>Method</th><th>Amount</th><th>Actions</th></tr></thead>
                                 <tbody id="payBody"></tbody>
                             </table>
                         </div>
@@ -1045,13 +1045,14 @@
             const list = state.payments.filter(p =>
                 !q || (p.id || '').toLowerCase().includes(q) || (p.user || '').toLowerCase().includes(q) || (p.phone || '').toLowerCase().includes(q));
             const tbody = document.getElementById('payBody');
-            tbody.innerHTML = list.length ? '' : '<tr class="empty-row"><td colspan="5">No pending payments</td></tr>';
+            tbody.innerHTML = list.length ? '' : '<tr class="empty-row"><td colspan="6">No pending payments</td></tr>';
             list.forEach(p => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${fmtTime(p.timestamp)}</td>
                     <td><b>${esc(p.user)}</b><br><small style="color:var(--text-dim)">${esc(p.phone)}</small></td>
                     <td><span class="code-chip" onclick="copyText('${esc(p.id)}','reference')">${esc(p.id)}</span></td>
+                    <td><span style="color:${String(p.method).toUpperCase().includes('BTC') ? '#f7931a' : '#26a17b'}; font-weight:700;">${esc(p.method || 'Crypto')}</span></td>
                     <td style="color:var(--accent); font-weight:700;">${esc(p.amount)}</td>
                     <td>
                         <button class="btn btn-sm btn-success" onclick="verifyPay('${esc(p.id)}', true)">Approve</button>

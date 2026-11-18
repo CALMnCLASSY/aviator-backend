@@ -22,7 +22,7 @@
 // Discord channel. Falls back to DISCORD_WEBHOOK_URL if the
 // specific one isn't set.
 const WEBHOOKS = {
-    // #payments — every M-Pesa / card transaction
+    // #payments — every crypto (USDT/BTC) transaction
     payments: process.env.DISCORD_WEBHOOK_PAYMENTS
            || process.env.DISCORD_WEBHOOK_URL,
 
@@ -328,7 +328,7 @@ function sendPaymentEvent(type, details) {
  * Dedicated revenue alert — call this on every successful payment
  * for a richer, standalone payment notification
  */
-function sendRevenueAlert({ email, amount, currency = 'USD', method, plan, flutterwaveRef }) {
+function sendRevenueAlert({ email, amount, currency = 'USD', method, plan, reference }) {
     revenueTracker.add(amount);
     const rev = revenueTracker.get();
 
@@ -340,11 +340,11 @@ function sendRevenueAlert({ email, amount, currency = 'USD', method, plan, flutt
             { name: 'AMOUNT',           value: `$${Number(amount).toFixed(2)} ${currency}`,  inline: true },
             { name: 'METHOD',           value: safeValue(method),                            inline: true },
             { name: 'PLAN',             value: safeValue(plan || '24H Code'),                inline: true },
-            { name: 'REFERENCE',        value: safeValue(flutterwaveRef),                       inline: true },
+            { name: 'REFERENCE',        value: safeValue(reference),                            inline: true },
             { name: "TODAY'S REVENUE",  value: `**$${rev.total}**`,                          inline: true },
             { name: 'PAYMENTS TODAY',   value: `**${rev.count}**`,                           inline: true },
         ],
-        footer: `${FOOTER_TAG} · Flutterwave`
+        footer: `${FOOTER_TAG} · Crypto`
     });
 
     dispatch('payments', embed);
