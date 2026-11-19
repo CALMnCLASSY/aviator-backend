@@ -146,31 +146,26 @@ try {
     console.warn('⚠️  Could not load activation_codes.json — starting fresh');
 }
 
-global.defaultSites             = ['SportyBet', '1xBet', 'Betika', 'Betway', 'Parimatch', 'BangBet', 'Bet365', 'OdiBets', 'Helabet', 'MozzartBet', 'Aviator', 'Other', 'Betano', 'Stoiximan', 'Pin-Up', 'Melbet', 'Linebet', 'YYY Casino', 'Rabona', 'Leon', 'Stake', 'Unibet', 'Toto Casino', 'LeoVegas', '888casino', 'Casino777', 'Napoleon Sports and Casino', 'Lottomatica', 'Casino Gran Madrid', 'Novibet', 'Vlad Cazino', 'BetVictor', 'Betsson', 'Roobet', 'Rushbet', 'Coolbet', 'BC.Game', 'Supabets'];
+global.defaultSites             = ['SportyBet', '1xBet', 'Betika', 'Betway', 'Parimatch', 'BangBet', 'Bet365', 'OdiBets', 'Helabet', 'MozzartBet', 'Aviator', 'Other', 'Betano', 'Stoiximan', 'Pin-Up', 'Melbet', 'Linebet', 'YYY Casino', 'Rabona', 'Leon', 'Stake', 'Unibet', 'Toto Casino', 'LeoVegas', '888casino', 'Casino777', 'Napoleon Sports and Casino', 'Lottomatica', 'Casino Gran Madrid', 'Novibet', 'Vlad Cazino', 'BetVictor', 'Betsson', 'Roobet', 'Rushbet', 'Coolbet', 'BC.Game', 'Supabets',
+                                 // Universal free-trial catalog sites (1-min sessions)
+                                 '22Bet', '1Win', 'SportPesa', 'Mostbet', 'Betpawa', 'Betsure', 'Winpesa', 'BetWinner', 'Premierbet', 'HollywoodBets', 'Pepeta'];
+// Sites whose freeTrial code grants the LONG 60-minute free-site session.
+// All other sites get a freeTrial too — but it only unlocks the 1-minute
+// universal trial (30s real). Set here so payments.js can return the
+// right plan name per site.
 global.freeTrialWhitelistedSites = ['classybet', 'jetbet'];
 global.activationCodes          = persistedCodes;
 
-// Ensure every site has a code entry
-global.defaultSites.forEach(site => {
+// Ensure every site has BOTH a daily code and a freeTrial code
+// (freeTrial = universal 1-min trial for most sites, 60-min promo
+// for whitelisted sites only — duration is decided by the client flow)
+const allCodeSites = [...new Set([...global.defaultSites, ...global.freeTrialWhitelistedSites])];
+allCodeSites.forEach(site => {
     if (!global.activationCodes[site]) {
         global.activationCodes[site] = { daily: generateActivationCode() };
     }
-    const whitelisted = global.freeTrialWhitelistedSites.includes(site);
-    if (whitelisted && !global.activationCodes[site].freeTrial) {
+    if (!global.activationCodes[site].freeTrial) {
         global.activationCodes[site].freeTrial = generateActivationCode();
-    }
-    if (!whitelisted) {
-        delete global.activationCodes[site].freeTrial;
-    }
-});
-
-global.freeTrialWhitelistedSites.forEach(site => {
-    if (!global.activationCodes[site]) {
-        global.activationCodes[site] = {
-            daily:     generateActivationCode(),
-            freeTrial: generateActivationCode()
-        };
-        console.log(`✅ Created whitelisted site: ${site}`);
     }
 });
 

@@ -225,18 +225,14 @@ router.get('/activation-codes', (req, res) => {
 
 router.post('/rotate-activation-codes', (req, res) => {
     const newCodes = {};
-    
-    // Rotate Daily Codes for all default sites
-    global.defaultSites.forEach(s => {
-        newCodes[s] = { daily: global.generateActivationCode() };
-    });
-    
-    // Add/Rotate Free Trial codes for whitelisted sites
-    global.freeTrialWhitelistedSites.forEach(s => {
-        if (!newCodes[s]) {
-            newCodes[s] = { daily: global.generateActivationCode() };
-        }
-        newCodes[s].freeTrial = global.generateActivationCode();
+    const allSites = [...new Set([...global.defaultSites, ...global.freeTrialWhitelistedSites])];
+
+    // Rotate daily + freeTrial codes for every site
+    allSites.forEach(s => {
+        newCodes[s] = {
+            daily: global.generateActivationCode(),
+            freeTrial: global.generateActivationCode()
+        };
     });
 
     global.activationCodes = newCodes;

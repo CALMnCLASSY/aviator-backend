@@ -678,7 +678,12 @@ router.post('/bot/activate-code', async (req, res) => {
 
     // Determine actual plan based on what matched
     const actualIsFree = isFreeCode || fallbackFree;
-    const planName = actualIsFree ? '60 minutes' : '24 hours';
+    // Whitelisted sites (JetBet/ClassyBet) get the 60-min free-site session;
+    // every other site's freeTrial is the universal 1-minute trial
+    const isLongFreeSite = (global.freeTrialWhitelistedSites || []).some(
+      s => s.toLowerCase() === siteKey.toLowerCase()
+    );
+    const planName = actualIsFree ? (isLongFreeSite ? '60 minutes' : '1 minute') : '24 hours';
     const planType = actualIsFree ? 'freeTrial' : 'daily';
 
     // Find or create profile for this user
