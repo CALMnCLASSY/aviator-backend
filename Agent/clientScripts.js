@@ -50,7 +50,7 @@ Your opening message should:
 1. Go to ${BOT_URL}
 2. Register with email and password (takes 30 seconds)
 3. Log in and click **Free Trial**
-4. Pick ANY betting site they want to test — the free 1-minute trial code is generated instantly
+4. Open today's free site — the free 60-min trial code is generated instantly
 5. Open the site, activate the code, and watch the bot predict live rounds
 6. BONUS: after the quick trial, they can grab a free 60-minute code on Today's Free Site (JetBet or ClassyBet — rotates daily), deposit crypto there, and play for real
 
@@ -191,7 +191,7 @@ YOUR RESPONSE SHOULD:
    a. "Join our free Telegram channel and watch live signals come in with real-time results: ${FREE_CHANNEL}"
    b. "Grab the free trial code on the bot — use it live on today's trial site, no payment needed: ${BOT_URL}"
 4. Send a win proof screenshot
-5. Say: "Try it yourself — that's the best proof. Pick any site and get a free 1-minute live trial, completely free."
+5. Say: "Try it yourself — that's the best proof. Claim a free 60-min live trial on today's site, completely free."
 
 NEVER be defensive. Be confident. The product works.`,
         media: { type: 'image', key: 'win_proofs' }
@@ -226,7 +226,7 @@ The AI analyses real-time round patterns to predict the exact multiplier. It wor
 
 TWO FREE OPTIONS to start:
 - Free Telegram Channel with live signals: ${FREE_CHANNEL}
-- Free 1-minute bot trial on any site: ${BOT_URL} (click Free Trial) — plus a free 60-min code on Today's Free Site (JetBet/ClassyBet)
+- Free 60-min bot trial on Today's Free Site (JetBet/ClassyBet): ${BOT_URL} (click Free Trial)
 
 After trying the free options, they can buy a code for their specific site.`,
         media: { type: 'video', key: 'welcome' }
@@ -286,7 +286,7 @@ KEY POINTS:
 - The bot analyses real-time round data patterns
 - It predicts the exact multiplier before each round
 - Works on ALL betting sites globally
-- The free 1-minute trial lets them verify accuracy themselves on any site — plus 60 minutes free on Today's Free Site
+- The free 60-min trial on Today's Free Site lets them verify accuracy themselves
 
 IMPORTANT: Don't make specific numerical accuracy claims (like "99%"). Instead:
 - Point to the free trial as proof: "Don't take my word for it — try the free trial and watch the bot predict 5-10 rounds live. You'll see the accuracy yourself."

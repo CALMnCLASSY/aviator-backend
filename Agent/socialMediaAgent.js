@@ -77,17 +77,17 @@ function hashtagSet(platform, themeName) {
 // ─── FALLBACK TEMPLATE POOLS (Zero Groq Tokens Required) ───────
 const FALLBACK_TEMPLATES = {
     facebook: [
-        `✈️ Still playing Aviator relying on pure luck? 🎯\n\nOur AI analyzes live round patterns across SportyBet, 1Win, Stake, and Betika to signal the precise multiplier before it flies away.\n\n✅ 1-Minute FREE TRIAL on ANY site you pick\n✅ 24-Hour dedicated platform codes from $75\n✅ Live 24/7 Signals in our community channel\n\n👉 Test the bot free today: https://avisignals.com/bot\n\n#AviSignals #AviatorPredictor #AviatorGame #1Win #Stake`,
+        `✈️ Still playing Aviator relying on pure luck? 🎯\n\nOur AI analyzes live round patterns across SportyBet, 1Win, Stake, and Betika to signal the precise multiplier before it flies away.\n\n✅ FREE 60-Min TRIAL on Today's Free Site\n✅ 24-Hour dedicated platform codes from $75\n✅ Live 24/7 Signals in our community channel\n\n👉 Test the bot free today: https://avisignals.com/bot\n\n#AviSignals #AviatorPredictor #AviatorGame #1Win #Stake`,
         `💰 Real Results from Real Aviator Players!\n\nYesterday over 180 members took home massive profits by cashing out on our high-confidence green rounds.\n\n🚀 No more guessing when the plane will crash.\n1️⃣ Try the free bot trial: https://avisignals.com/bot\n2️⃣ Get dedicated signals for YOUR site\n\n#AviSignals #AviatorPredictor #MakeMoneyOnline #CrashGame`,
-        `💡 Pro Aviator Strategy: Consistency always beats greedy bets!\n\nWhen AviSignals indicates lower confidence, cash out at 1.8x - 2.5x. When a super green round is detected, ride the multiplier all the way up. 📈\n\nTest the bot with a 1-minute Free Trial on any site: https://avisignals.com/bot\n\n#AviatorStrategy #AviatorTips #AviSignals #Betway #1xBet`
+        `💡 Pro Aviator Strategy: Consistency always beats greedy bets!\n\nWhen AviSignals indicates lower confidence, cash out at 1.8x - 2.5x. When a super green round is detected, ride the multiplier all the way up. 📈\n\nTest the bot with a free 60-min trial on today's site: https://avisignals.com/bot\n\n#AviatorStrategy #AviatorTips #AviSignals #Betway #1xBet`
     ],
     instagram: [
-        `Turning Aviator into a calculated strategy. 📈✈️\n\nStop losing your bankroll on sudden 1.00x crashes. AviSignals uses machine learning to signal the safest cashout multipliers in real-time.\n\n🔥 1-Min Free Trial on any site — plus a free 60-min code on Today's Free Site!\n🔗 Tap the link in bio or visit: avisignals.com/bot\n\n#AviSignals #AviatorPredictor #AviatorGame #CryptoWins #Stake #1win #CrashGame`,
-        `Another day of calculated wins! 💎✨\n\nMembers in our community are locking in steady profits on 1Win, Betika & Stake.\n\n✅ Live AI Signals\n✅ 1-min Free Bot Trial (pick any site)\n✅ Instant 24H Activation Codes\n\nStart now: https://avisignals.com/bot\n\n#AviatorPredictor #AviSignals #MakeMoneyOnline #PassiveIncome #Aviator`
+        `Turning Aviator into a calculated strategy. 📈✈️\n\nStop losing your bankroll on sudden 1.00x crashes. AviSignals uses machine learning to signal the safest cashout multipliers in real-time.\n\n🔥 Free 60-min Bot Trial on Today's Free Site (JetBet/ClassyBet)!\n🔗 Tap the link in bio or visit: avisignals.com/bot\n\n#AviSignals #AviatorPredictor #AviatorGame #CryptoWins #Stake #1win #CrashGame`,
+        `Another day of calculated wins! 💎✨\n\nMembers in our community are locking in steady profits on 1Win, Betika & Stake.\n\n✅ Live AI Signals\n✅ 60-min Free Bot Trial (today's site)\n✅ Instant 24H Activation Codes\n\nStart now: https://avisignals.com/bot\n\n#AviatorPredictor #AviSignals #MakeMoneyOnline #PassiveIncome #Aviator`
     ],
     telegram_channel: [
-        `🚀 <b>STOP GUESSING. START PREDICTING.</b> ✈️\n\nWhy risk your funds on Aviator when you can follow real-time algorithmic predictions?\n\n🟢 <b>Free 1-Minute Bot Trial — pick any site:</b> <a href="https://avisignals.com/bot">avisignals.com/bot</a>\n🔑 <b>Dedicated Platform Codes:</b> Available from $75 for 24-hour non-stop access!\n\n💡 <i>Works seamlessly on Stake, 1Win, SportyBet, Betika, 1xBet & more.</i>\n\n👉 <a href="https://avisignals.com/bot"><b>TEST THE BOT 100% FREE HERE</b></a>`,
-        `💎 <b>AI SIGNAL HIGHLIGHT — WIN WITH CONFIDENCE</b> 🎯\n\nOur algorithm detected high-multiplier clusters earlier today, allowing members to safely lock in 8.5x and 14.2x profits!\n\n⚡ <b>How to get started:</b>\n1️⃣ Open the bot: <a href="https://avisignals.com/bot">avisignals.com/bot</a>\n2️⃣ Start your 1-minute Free Trial (pick any site)\n3️⃣ Upgrade to dedicated platform signals when you're ready!\n\n👑 <i>Join 3,200+ active players today.</i>`,
+        `🚀 <b>STOP GUESSING. START PREDICTING.</b> ✈️\n\nWhy risk your funds on Aviator when you can follow real-time algorithmic predictions?\n\n🟢 <b>Free 60-Min Bot Trial — today's site:</b> <a href="https://avisignals.com/bot">avisignals.com/bot</a>\n🔑 <b>Dedicated Platform Codes:</b> Available from $75 for 24-hour non-stop access!\n\n💡 <i>Works seamlessly on Stake, 1Win, SportyBet, Betika, 1xBet & more.</i>\n\n👉 <a href="https://avisignals.com/bot"><b>TEST THE BOT 100% FREE HERE</b></a>`,
+        `💎 <b>AI SIGNAL HIGHLIGHT — WIN WITH CONFIDENCE</b> 🎯\n\nOur algorithm detected high-multiplier clusters earlier today, allowing members to safely lock in 8.5x and 14.2x profits!\n\n⚡ <b>How to get started:</b>\n1️⃣ Open the bot: <a href="https://avisignals.com/bot">avisignals.com/bot</a>\n2️⃣ Start your free 60-min trial (today's site)\n3️⃣ Upgrade to dedicated platform signals when you're ready!\n\n👑 <i>Join 3,200+ active players today.</i>`,
         `💼 <b>DID YOU KNOW? EARN 30% PASSIVE INCOME AS AN AGENT</b> 💰\n\nShare AviSignals with your friends or audience and earn a <b>30% instant commission</b> on every single activation code purchased!\n\n✅ 30% Lifetime Revenue Share\n✅ Instant USDT TRC-20 Payouts\n✅ Free Marketing Videos & Images Toolkit provided\n\n🔗 <b>Register as an Agent in 30s:</b> <a href="https://avisignals.com/agent.html">avisignals.com/agent.html</a>\n💬 Support: @avisignalshelp_bot`
     ]
 };
@@ -119,7 +119,7 @@ HASHTAGS: Include ${spec.hashtagCount} hashtags. Use these: ${tags}
 ${storyBlock}
 
 BRAND RULES:
-- AviSignals is an AI Aviator predictor. Free 1-min trial on any site + free 60-min code on Today's Free Site. Dedicated codes from $75 — crypto payments only (USDT TRC20 or BTC).
+- AviSignals is an AI Aviator predictor. Free 60-min trial on Today's Free Site. Dedicated codes from $75 — crypto payments only (USDT TRC20 or BTC).
 - Works on major betting sites: SportyBet, Betika, 1xBet, Betway, Stake, 1Win.
 - Target audience: Global players 18+
 - NEVER use: "guaranteed", "100% win", "get rich quick"
@@ -250,7 +250,7 @@ async function generateWeeklyCalendar() {
     console.log('📅 Generating weekly content calendar...');
 
     const prompt = `You are the AviSignals Social Media Strategist. Create a 7-day content calendar for the week ahead.
-Business: AviSignals — AI Aviator game predictor. Free 1-min trial on any site. Dedicated codes from $75, crypto-only payments (USDT TRC20 or BTC). Global market.
+Business: AviSignals — AI Aviator game predictor. Free 60-min trial on today's site. Dedicated codes from $75, crypto-only payments (USDT TRC20 or BTC). Global market.
 PLATFORMS: Facebook and Instagram ONLY — do not schedule TikTok, X/Twitter, or any other platform.
 For each day, specify: platform (Facebook or Instagram), theme, post hook idea, and posting time.`;
 

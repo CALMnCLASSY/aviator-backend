@@ -18,7 +18,7 @@ const COUNTRY_TAGS = [
 const BOT_URL = 'https://avisignals.com/bot';
 const PROMO_CTAS = [
     `🔑 Want non-stop predictions for YOUR site? Get a code: ${BOT_URL}?ref=telegram`,
-    `🆓 New here? Start the 1-minute FREE bot trial on any site: ${BOT_URL}?ref=telegram`,
+    `🆓 New here? Start the FREE 60-min bot trial on today's site: ${BOT_URL}?ref=telegram`,
     `💎 Premium codes from $75 — 24h access on YOUR platform: ${BOT_URL}?ref=telegram`,
     `🌍 Playing on a different site? There's a code for it: ${BOT_URL}?ref=telegram`,
 ];

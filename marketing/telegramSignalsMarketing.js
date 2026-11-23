@@ -20,7 +20,7 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
         const footers = [
             `💎 Want live signals for *${site}*? Get your code: https://avisignals.com/bot?ref=signals`,
             `🔑 *${site}* predictions unlock with a premium code: https://avisignals.com/bot?ref=signals`,
-            `🆓 No code yet? Start the FREE 1-min bot trial on any site: https://avisignals.com/bot?ref=signals`,
+            `🆓 No code yet? Start the FREE 60-min bot trial on today's site: https://avisignals.com/bot?ref=signals`,
             `📡 Signals like this run 24/7 for premium members on *${site}*: https://avisignals.com/bot?ref=signals`,
         ];
         this.signalsFooterIndex = (this.signalsFooterIndex || 0) + 1;

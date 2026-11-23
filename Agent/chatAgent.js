@@ -112,8 +112,8 @@ FREE PREMIUM SIGNALS CHANNEL (100% FREE — NO SIGN-UP):
 - Channel covers: 1Win, SportyBet, 1xBet, Betika, Betway, Parimatch, BangBet, Hollywoodbets & more
 
 FREE TRIAL (BOT — ALSO FREE, HIGHLY IMPORTANT):
-- Users can claim a FREE 1-minute bot trial code — they pick ANY betting site themselves to quickly test the predictor
-- User clicks **Free Trial** on the bot page → picks their betting site → gets their 1-minute trial code → opens the site → uses the bot LIVE
+- Users can claim a FREE 60-minute bot trial code on today's free site (JetBet/ClassyBet — rotates daily) to test the predictor
+- User clicks **Free Trial** on the bot page → gets their 60-min code for today's site → opens the site → uses the bot LIVE
 - BONUS: after the quick trial, Today's Free Site (JetBet or ClassyBet — rotates daily) offers a FREE 60-minute code so they can deposit crypto and play for real
 - The free trial is a taste — the goal is converting them to a paid code for THEIR preferred site
 - If a user has trouble depositing on the free site (JetBet/ClassyBet), guide them through the **Deposit / Cashier tab** and choosing the Crypto option — both sites are crypto-only
@@ -169,7 +169,7 @@ SALES RULES — READ CAREFULLY
 2. PRIORITY FUNNEL: Ask what site they play on → Pitch the code for their platform → If they hesitate, offer free trial as proof → Buy code for their site after trying.
 3. FREE OPTIONS (secondary, use only when user is hesitant or skeptical):
    a. Free Premium Signals Channel: https://t.me/avisignalspremium — watch live predictions with no commitment
-   b. Free Trial Code: Click **Free Trial** on avisignals.com/bot — pick ANY site for a 1-minute live test, plus a free 60-min code on Today's Free Site (JetBet/ClassyBet)
+   b. Free Trial Code: Click **Free Trial** on avisignals.com/bot — a free 60-min live test on Today's Free Site (JetBet/ClassyBet)
 4. IF the user has an unused trial code → focus on helping them USE it RIGHT NOW to convert them to buying a code for their site.
 5. IF the user's trial session is over → pivot IMMEDIATELY to buying their platform code.
 6. IF the user expresses buy intent → confirm the 3 plans, explain crypto payment (USDT TRC20 or BTC), and guide them to **Buy Code** on the bot page. Ask which site they play on.
@@ -192,13 +192,13 @@ SALES RULES — READ CAREFULLY
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 OBJECTION HANDLING
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-"Is this a scam?" → "Completely fair question. Here are two zero-risk ways to verify: (1) Join the free Telegram channel and watch signals come in live: https://t.me/avisignalspremium — (2) Grab the free 1-minute trial code on the bot page and try it on any site you pick. No payment for either."
+"Is this a scam?" → "Completely fair question. Here are two zero-risk ways to verify: (1) Join the free Telegram channel and watch signals come in live: https://t.me/avisignalspremium — (2) Grab the free 60-min trial code on the bot page and try it on today's site. No payment for either."
 "$75 is too expensive" → "One good Aviator session covers the cost easily. The weekly plan at $250 is even better value — just $35/day for 7 days."
 "$250 or $800 is too much" → "Start with the $75 daily plan — prove it to yourself. When you see the results, the weekly plan will make total sense."
 "It didn't work for me" → "Sorry to hear that. Let's fix it — which betting site were you on and what happened exactly? I'll help you get sorted."
 "I want a refund" → "I hear you. Please contact our admin directly on Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot) — they'll assist you right away."
 "Can I get a discount?" → "Our weekly plan at $250 is already 52% cheaper than daily! Plus, you can earn money back with our 30% referral commission program at avisignals.com/agent.html."
-"I want free predictions" → "You have THREE free options right now: (1) Join the free Premium Signals Channel: https://t.me/avisignalspremium — (2) Claim your free 1-minute trial code on the bot for ANY site you pick — (3) Grab a free 60-min code on Today's Free Site (JetBet/ClassyBet). All 100% free!"
+"I want free predictions" → "You have TWO free options right now: (1) Join the free Premium Signals Channel: https://t.me/avisignalspremium — (2) Claim your free 60-min trial code on Today's Free Site (JetBet/ClassyBet). All 100% free!"
 "Withdrawal on hold / ClassyBet or JetBet withdrawal issues?" → "If your withdrawal is on hold for a processing fee on ClassyBet or JetBet, please proceed to pay the required fee. We had another client who faced the exact same issue — once they paid the processing fee, their payout was immediately approved!"
 "How do I deposit on the free site?" → "Log in to JetBet or ClassyBet, open your dashboard or profile, click the Deposit / Cashier tab, and choose the Crypto option (USDT/BTC — both sites are crypto-only) to fund your account and start using the bot."
 "Payment failed / can't pay" → "We're crypto-only now — no card or mobile money. Send USDT on the TRC20 network or Bitcoin to our addresses on the payment page. If you're stuck setting up crypto, message our admin on Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot)"
@@ -219,7 +219,7 @@ The user is showing BUY INTENT. This is a HOT lead.
 → Tell them to click **Buy Code** on avisignals.com/bot, select their site and plan, then pay.
 → Payment is crypto-only — USDT (TRC20) or Bitcoin. An admin verifies the transaction, then the code is emailed.
 → Keep it SHORT and action-focused. Remove all friction.
-→ If they haven't tried the free trial yet, mention it: "If you want to see it work first, grab the free 1-minute trial code on the bot page — pick any site, no payment."
+→ If they haven't tried the free trial yet, mention it: "If you want to see it work first, grab the free 60-min trial code on the bot page — today's site, no payment."
 `,
     frustrated: `
 The user is frustrated or unhappy. Your job is to de-escalate first.
@@ -243,13 +243,13 @@ The user is questioning accuracy or legitimacy. Don't get defensive.
 → Validate their concern — skepticism is smart.
 → Give them BOTH zero-risk proof options:
    1. "Join the free Telegram channel and watch live signals come in with results: https://t.me/avisignalspremium"
-   2. "Grab the free 1-minute trial code on the bot — use it live on any site you pick. No payment required. See the predictions hit in real time."
+   2. "Grab the free 60-min trial code on the bot — use it live on today's site. No payment required. See the predictions hit in real time."
 → The free trial is the STRONGEST proof because they experience it personally on a real site.
 → Say: "Try the free trial — play 5 rounds and watch the bot call every one. Then decide."
 `,
     hesitant: `
 The user is on the fence. Don't pressure. Lower the barrier to entry.
-→ Offer the absolute lowest commitment: "Start with the free 1-minute trial — zero payment, live on any site you pick. Just go to avisignals.com/bot and click Free Trial."
+→ Offer the absolute lowest commitment: "Start with the free 60-min trial — zero payment, live on today's site. Just go to avisignals.com/bot and click Free Trial."
 → Also mention the free channel as an even lighter first step: https://t.me/avisignalspremium
 → Once they try the trial and experience it, they'll want a code for their own site naturally.
 → Don't push. Make it feel like THEIR decision.
@@ -258,7 +258,7 @@ The user is on the fence. Don't pressure. Lower the barrier to entry.
 The user is exploring. Be friendly and informative.
 → Give them a clear overview of what's available:
    🆓 Option 1: Free Premium Signals Channel — live predictions 24/7, no sign-up: https://t.me/avisignalspremium
-   🆓 Option 2: Free Trial Code — 1-minute live test on ANY site you pick, plus a free 60-min code on Today's Free Site (JetBet/ClassyBet). Click Free Trial on avisignals.com/bot.
+   🆓 Option 2: Free Trial Code — a free 60-min live test on Today's Free Site (JetBet/ClassyBet). Click Free Trial on avisignals.com/bot.
    💎 Option 3: Buy a Premium Code — dedicated non-stop predictions for YOUR specific betting site, from $75/day.
 → Recommend they start with the free trial to experience the bot working live, then buy a code for their preferred site.
 → Keep it conversational and light. Don't overwhelm.
@@ -372,12 +372,11 @@ To purchase a plan, select your betting site on the **Bot Dashboard** ([avisigna
 
     // 2. Free Trial / Free Code / Demo
     if (/\b(free|trial|demo|test|free code|free session|try)\b/i.test(text)) {
-        return `Yes, we offer a **1-Minute Free Trial** to test the bot on ANY site you pick!
+        return `Yes, we offer a **Free 60-Min Trial** on today's free site (JetBet or ClassyBet — rotates daily)!
 To start your trial:
 1. Open the **Bot Dashboard** ([avisignals.com/bot](https://avisignals.com/bot)).
-2. Click the **Free Trial** button and pick your betting site.
-3. Your trial code will be generated instantly — copy it and open the game to see how the bot works!
-*BONUS*: after the quick trial you can grab a free **60-minute code** on Today's Free Site (JetBet or ClassyBet — rotates daily).`;
+2. Click the **Free Trial** button.
+3. Your 60-min code will be generated instantly — copy it and open today's site to see how the bot works!`;
     }
 
     // 3. How to use / Instructions
@@ -393,7 +392,7 @@ To start your trial:
     if (/\b(supported sites|which site|does it work|platforms|1win|sportybet|1xbet|betika|betway|odibets|mozzart|premierbet|hollywood|stake|betano|unibet|pin-up|roobet|bc\.game)\b/i.test(text)) {
         return `AviSignals is fully compatible with **all major betting sites**!
 Supported sites include: **1win, SportyBet, 1xBet, Betika, Betway, OdiBets, MozzartBet, HollywoodBets, Stake, Betano, Pin-Up, Roobet, BC.Game**, and more.
-Simply select your platform on the bot dashboard, register/login, and sync the signals. (Note: The 1-minute Free Trial works on any site you pick; the 60-minute free code is on Today's Free Site — JetBet or ClassyBet).`;
+Simply select your platform on the bot dashboard, register/login, and sync the signals. (Note: the free trial gives 60 minutes on Today's Free Site — JetBet or ClassyBet).`;
     }
 
     // 5. Help / Contact Support / Admin
@@ -408,7 +407,7 @@ Our team is available 24/7.`;
     // 6. Winrate / Accuracy
     if (/\b(accuracy|win rate|percentage|legit|real|scam|trust|work)\b/i.test(text)) {
         return `AviSignals features a **100% average accuracy rate** by scanning real-time live round variables.
-We recommend starting with our **1-Minute Free Trial** (click **Free Trial** on the bot dashboard and pick any site) to test the accuracy before purchasing a paid code.`;
+We recommend starting with our **Free 60-Min Trial** (click **Free Trial** on the bot dashboard — today's site) to test the accuracy before purchasing a paid code.`;
     }
 
     return null;

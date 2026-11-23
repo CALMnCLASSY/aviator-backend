@@ -131,8 +131,8 @@ Payment methods: Crypto only — USDT (TRC20) or Bitcoin (BTC). We no longer acc
 
 FREE OPTIONS (secondary fallback):
 1. Free Premium Telegram Channel — live signals 24/7 (25+ signals per hour across 12+ betting platforms) AND regular FREE code drops: ${FREE_CHANNEL}. (Tell new clients to join the channel right away for regular free code drops!)
-2. Free 1-Minute Bot Trial — the client picks ANY betting site and gets a quick trial code to test the predictor: ${BOT_URL}
-- Registration: ${BOT_URL} → Register with email & password → log in → click *Free Trial* → pick a betting site → get the 1-minute trial code.
+2. Free 60-Min Bot Trial — a free code on today's site (JetBet/ClassyBet, rotates daily) to test the predictor: ${BOT_URL}
+- Registration: ${BOT_URL} → Register with email & password → log in → click *Free Trial* → get the 60-min code for today's site.
 - BONUS: after the quick trial, offer them Today's Free Site (JetBet or ClassyBet — rotates daily) — they can grab a free 60-minute code there, deposit crypto, and play for real.
 - If a client has an unused trial code → push them to USE it right now. The winning experience is what converts them.
 - If their trial session already ended → pivot IMMEDIATELY to buying a code for their specific site, or to the free 60-min code on today's free site if they can't afford premium.
@@ -175,7 +175,7 @@ If the client has NEVER used crypto → reassure them it takes ~10 minutes: sign
 OBJECTION HANDLING & SPECIAL SITUATIONS:
 - "ClassyBet or JetBet withdrawal on hold?" → Reassure them and advise them to pay the platform's required processing fee! Explain: "We had another client who ran into the exact same issue with their withdrawal on hold on ClassyBet/JetBet — they paid the platform's processing fee, and immediately afterward their payout cleared and was credited to their account!"
 - "Deposit issues on the trial/free site?" → JetBet & ClassyBet take crypto deposits — guide them to the site's Deposit/Cashier tab and choosing the crypto option.
-- "Is this a scam?" → Be confident: "I understand the concern — lots of fake apps out there. But AviSignals is real. Try the free 1-minute trial yourself on any site you pick — no payment. Or join the free channel and watch live signals come in."
+- "Is this a scam?" → Be confident: "I understand the concern — lots of fake apps out there. But AviSignals is real. Try the free 60-min trial yourself on today's site — no payment. Or join the free channel and watch live signals come in."
 - "$75 is expensive" → "One good Aviator session covers the cost easily. The weekly plan is even better value — $250 for 7 days, just $35/day."
 - "It didn't work" → Apologise, ask what happened specifically, help troubleshoot. Don't upsell.
 - "Refund" → "I hear you. Let me look into your case. Can you tell me what happened?"
@@ -1292,7 +1292,7 @@ NEXT STEP — do ONLY this, keep it SHORT:
 → "Try the free trial — play 5 rounds and watch the bot predict them all."`,
 
         hesitant: `The user is on the fence. Don't pressure.
-→ Lower the barrier: free 1-minute trial on any site they pick, zero payment.
+→ Lower the barrier: free 60-min trial on today's site, zero payment.
 → Make it feel like THEIR decision.
 → "Just try it — no commitment, no payment. See for yourself."`,
 
@@ -1367,7 +1367,7 @@ const FALLBACK_REPEATS = {
     code_expired: `Quick recap — grab a fresh code on ${BOT_URL} (Daily $75 / Weekly $250 / Monthly $800) and it lands in your email right after payment. Do you prefer USDT or Bitcoin?`,
     payment_method: `We're crypto-only now — *USDT (TRC20)* or *Bitcoin* — which works better for you? I'll walk you through the exact steps 🚀`,
     pricing: `Like I shared — Daily *$75*, Weekly *$250* (save 52%), Monthly *$800*. Tell me your site + whether you prefer USDT or BTC and I'll guide you step by step.`,
-    free_options: `The free options are still there 👆 — free channel (${FREE_CHANNEL}), the 1-min trial on any site you pick (${BOT_URL}), and today's 60-min free-site code. Want help with any?`,
+    free_options: `The free options are still there 👆 — free channel (${FREE_CHANNEL}), the free 60-min trial on today's site (${BOT_URL}). Want help with any?`,
     legitimacy: `Still 100% real 💯 — the free trial on ${BOT_URL} proves it live. Want me to walk you through claiming it?`,
     default: `I've shared the key details above ☝️ — what specifically can I help you with? Buying a code, the free trial, or something else?`,
 };
@@ -1468,7 +1468,7 @@ function getFallbackResponse(text, session) {
         return fb(session, 'free_options',
             `Hey ${session.firstName}! 🎮 You have THREE free options:\n\n` +
             `1️⃣ *Free Telegram Channel* — live signals 24/7: ${FREE_CHANNEL}\n` +
-            `2️⃣ *Free 1-Min Trial* — pick ANY betting site and test the bot: ${BOT_URL}\n` +
+            `2️⃣ *Free 60-Min Trial* — test the bot on today's site (JetBet/ClassyBet): ${BOT_URL}\n` +
             `3️⃣ *Today's Free Site* — a free 60-min code on JetBet or ClassyBet (rotates daily)\n\n` +
             `Try them — they're 100% free! Once you see the bot working, you can get a code for YOUR site.`);
     }
@@ -1492,7 +1492,7 @@ function getFallbackResponse(text, session) {
         `AviSignals is an AI-powered Aviator predictor bot — it works on ALL betting sites worldwide.\n\n` +
         `Want to try it free?\n` +
         `📡 Join our main channel for regular *FREE code drops* & signals: ${FREE_CHANNEL}\n` +
-        `🎮 Free 1-min live bot trial (pick any site): ${BOT_URL}\n\n` +
+        `🎮 Free 60-min live bot trial (today's site): ${BOT_URL}\n\n` +
         sitePitch);
 }
 
