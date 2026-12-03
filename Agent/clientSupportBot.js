@@ -126,14 +126,14 @@ Payment methods: Crypto only — USDT (TRC20) or Bitcoin (BTC). We no longer acc
 
 🚨 PAYMENT TROUBLE & ADVICE:
 - We ONLY accept crypto — USDT (TRC20) or Bitcoin (BTC). There is no card or mobile money option anymore.
-- If a user says they can't pay with card/mobile money, or asks about them → explain we moved to crypto-only payments, then walk them through the crypto steps below. USDT on TRC20 is the easiest for beginners — they can buy it in minutes on Binance, OKX, or any exchange.
+- If a user says they can't pay with card/mobile money, or asks about them → reassure them crypto is the SAME idea as their usual payment method (mobile money, bank app, card) — it just works for international transfers too. Then walk them through the Binance steps below.
 - If a user paid but hasn't received a code → reassure them: an admin verifies every crypto transaction manually and the code is then emailed. Offer direct admin assistance or escalate if it's been a long wait.
 
 FREE OPTIONS (secondary fallback):
 1. Free Premium Telegram Channel — live signals 24/7 (25+ signals per hour across 12+ betting platforms) AND regular FREE code drops: ${FREE_CHANNEL}. (Tell new clients to join the channel right away for regular free code drops!)
 2. Free 60-Min Bot Trial — a free code on today's site (JetBet/ClassyBet, rotates daily) to test the predictor: ${BOT_URL}
 - Registration: ${BOT_URL} → Register with email & password → log in → click *Free Trial* → get the 60-min code for today's site.
-- BONUS: after the quick trial, offer them Today's Free Site (JetBet or ClassyBet — rotates daily) — they can grab a free 60-minute code there, deposit crypto, and play for real.
+- BONUS: after the quick trial, offer them Today's Free Site (JetBet or ClassyBet — rotates daily) — they can grab a free 60-minute code there to test the bot's accuracy live on real rounds.
 - If a client has an unused trial code → push them to USE it right now. The winning experience is what converts them.
 - If their trial session already ended → pivot IMMEDIATELY to buying a code for their specific site, or to the free 60-min code on today's free site if they can't afford premium.
 
@@ -156,7 +156,7 @@ After presenting the plans/prices, ask which crypto they'd rather use: "We take 
 Then guide them through THEIR specific method:
 
 USDT (TRC20) — recommended for beginners:
-1. They need a crypto app/wallet — e.g. Binance, OKX, Trust Wallet, or any exchange that supports USDT
+1. They need a crypto app/wallet — Binance is the easiest (OKX, Trust Wallet, or any exchange also works)
 2. Buy/load USDT in the app
 3. Send USDT on the *TRC20 (Tron)* network to our wallet: ${USDT_ADDRESS}
    ⚠️ MUST be TRC20 — sending on ERC20/BEP20 loses the funds
@@ -170,7 +170,14 @@ BITCOIN (BTC):
 3. Standard Bitcoin network only — never send other coins/tokens to this address
 4. After sending, they share the transaction hash or screenshot — payment gets verified and the code is emailed
 
-If the client has NEVER used crypto → reassure them it takes ~10 minutes: sign up on Binance/OKX, buy USDT with their local currency, send TRC20. Offer to walk them through it step by step.
+If the client has NEVER used crypto → walk them through Binance step by step, and reassure them first:
+- "Don't worry — Binance works just like your usual payment app (mobile money / bank app). You load money the same way, the only difference is it also works for international transfers."
+- Binance beginner steps:
+  1. Install the *Binance* app (Play Store / App Store) and sign up — takes ~5 minutes
+  2. Inside Binance tap *Buy Crypto* (or *P2P Trading*) and buy USDT with their local currency using their normal payment method — bank card, bank transfer, or mobile money options shown in the app
+  3. Tap *Withdraw / Send* → choose USDT → select network *TRC20 (Tron)* → paste our wallet: ${USDT_ADDRESS} → send the plan amount
+  4. Share the tx hash or a screenshot → verified → code by email
+- Offer to stay with them through each step until the payment is done.
 
 OBJECTION HANDLING & SPECIAL SITUATIONS:
 - "ClassyBet or JetBet withdrawal on hold?" → Reassure them and advise them to pay the platform's required processing fee! Explain: "We had another client who ran into the exact same issue with their withdrawal on hold on ClassyBet/JetBet — they paid the platform's processing fee, and immediately afterward their payout cleared and was credited to their account!"
@@ -1257,9 +1264,9 @@ function getIntentAddon(intent, session = null) {
             nextStep = `They want ${PLAN_LABELS[s.plan]} for ${s.site}. We take crypto only — ask which they'd rather use: USDT (TRC20) or Bitcoin. One question, nothing else.`;
         } else {
             const methodSteps = {
-                usdt: `USDT steps — they need a crypto app (Binance, OKX, Trust Wallet, or any exchange). Buy/load USDT → send $${PLAN_AMOUNTS[s.plan]} on the *TRC20 (Tron)* network to wallet: ${USDT_ADDRESS} (⚠️ MUST be TRC20 — other networks lose the funds) → after sending, they share the transaction hash or screenshot → payment verified → code sent to their EMAIL.`,
-                btc: `BTC steps — any wallet/exchange that sends Bitcoin works. Send the BTC equivalent of $${PLAN_AMOUNTS[s.plan]} to our Bitcoin address: ${BTC_ADDRESS} (standard BTC network only) → after sending, they share the transaction hash or screenshot → payment verified → code sent to their EMAIL.`,
-                legacy: `They mentioned card/mobile money/bank — FIRST tell them we moved to crypto-only payments (no card or mobile money anymore), THEN give the USDT steps: crypto app (Binance, OKX, Trust Wallet, or any exchange) → buy/load USDT → send $${PLAN_AMOUNTS[s.plan]} on the *TRC20 (Tron)* network to ${USDT_ADDRESS} (⚠️ MUST be TRC20) → share the tx hash/screenshot → verified → code sent to their EMAIL. BTC also accepted: ${BTC_ADDRESS}.`,
+                usdt: `USDT steps — if they're new to crypto, first reassure: it works just like their usual payment app (mobile money/bank), only for international transfers. Then: install *Binance* → sign up (~5 min) → Buy Crypto/P2P → buy USDT with their normal method → Withdraw/Send $${PLAN_AMOUNTS[s.plan]} on the *TRC20 (Tron)* network to wallet: ${USDT_ADDRESS} (⚠️ MUST be TRC20 — other networks lose the funds) → after sending, they share the transaction hash or screenshot → payment verified → code sent to their EMAIL. Offer to walk them through each step.`,
+                btc: `BTC steps — any wallet/exchange that sends Bitcoin works (Binance is easiest for beginners). Send the BTC equivalent of $${PLAN_AMOUNTS[s.plan]} to our Bitcoin address: ${BTC_ADDRESS} (standard BTC network only) → after sending, they share the transaction hash or screenshot → payment verified → code sent to their EMAIL.`,
+                legacy: `They mentioned card/mobile money/bank — FIRST tell them we moved to crypto-only payments (no card or mobile money anymore), and reassure: crypto is the same as their usual payment method — just for international transfers. THEN give the Binance steps: install *Binance* → sign up → Buy Crypto/P2P with their normal method → Withdraw/Send $${PLAN_AMOUNTS[s.plan]} on the *TRC20 (Tron)* network to ${USDT_ADDRESS} (⚠️ MUST be TRC20) → share the tx hash/screenshot → verified → code sent to their EMAIL. BTC also accepted: ${BTC_ADDRESS}.`,
             };
             nextStep = `All details collected (${s.site} + ${PLAN_LABELS[s.plan]} + ${s.method}). Give ONLY the steps for their method — numbered list, keep it tight:
 ${methodSteps[s.method] || methodSteps.usdt}`;
@@ -1303,8 +1310,8 @@ NEXT STEP — do ONLY this, keep it SHORT:
 
         payment_issue: `🚨 URGENT: The user is trying to PAY FOR A CODE but is hitting an error! This is a HOT LEAD blocked by payment.
 → We are CRYPTO-ONLY — there is no card or mobile money option. Guide them to *USDT (TRC20)* or *Bitcoin (BTC)*.
-→ If they tried card/mobile money: explain we moved to crypto-only payments, then walk them through crypto — it takes ~10 minutes to set up on Binance/OKX even for a beginner.
-→ USDT steps: crypto app (Binance, OKX, Trust Wallet...) → buy USDT → send on the *TRC20 (Tron)* network to ${USDT_ADDRESS} → share the tx hash/screenshot → verified → code by email.
+→ If they tried card/mobile money: explain we moved to crypto-only payments, and reassure them — crypto is the same as their usual payment method, just for international transfers. Walk them through Binance — ~10 minutes even for a beginner.
+→ USDT steps (beginner-friendly): install *Binance* → sign up → Buy Crypto/P2P with their normal payment method → send USDT on the *TRC20 (Tron)* network to ${USDT_ADDRESS} → share the tx hash/screenshot → verified → code by email.
 → BTC steps: send the BTC equivalent of the plan price to ${BTC_ADDRESS} → share tx hash → verified → code by email.
 → Offer direct help: "If you want, I can send you the wallet address directly or help activate your code manually."
 → Ask which plan and site they want to confirm the order.
@@ -1426,7 +1433,7 @@ function getFallbackResponse(text, session) {
         let resp;
         if (s.method === 'usdt') {
             resp = `USDT it is 💪\n\n` +
-                `1. Open your crypto app (Binance, OKX, Trust Wallet — any works)\n` +
+                `1. Open your crypto app (*Binance* is easiest — OKX, Trust Wallet work too)\n` +
                 `2. Buy/load *USDT*\n` +
                 `3. Send it on the *TRC20 (Tron)* network to:\n\`${USDT_ADDRESS}\`\n` +
                 `⚠️ MUST be TRC20 — other networks lose the funds.\n\n` +
@@ -1439,12 +1446,13 @@ function getFallbackResponse(text, session) {
                 `Once sent, drop the tx hash or a screenshot here — I'll verify it and your code goes straight to your email ⚡`;
         } else if (s.method === 'legacy') {
             resp = `Heads up — we moved to *crypto-only* payments (no more card or mobile money) 💪\n\n` +
-                `Easiest way:\n` +
-                `1. Download *Binance* or *OKX* (takes ~5 min to sign up)\n` +
-                `2. Buy *USDT* with your local currency\n` +
+                `Don't worry — it's the same as your usual payment method, just for international transfers:\n` +
+                `1. Install *Binance* (Play Store / App Store) and sign up — ~5 min\n` +
+                `2. Tap *Buy Crypto* or *P2P* and buy *USDT* with your normal method (card/bank/mobile money)\n` +
                 `3. Send it on the *TRC20 (Tron)* network to:\n\`${USDT_ADDRESS}\`\n\n` +
                 `We also take Bitcoin: \`${BTC_ADDRESS}\`\n` +
-                `Send the tx hash after paying and your code lands in your *email* ✅`;
+                `Send the tx hash after paying and your code lands in your *email* ✅\n` +
+                `Want me to walk you through it step by step?`;
         } else {
             resp = `We accept *USDT (TRC20)* and *Bitcoin (BTC)* 💳 — crypto-only payments, no card or mobile money.\n\n` +
                 `Which do you prefer? I'll give you the exact steps for it.`;
@@ -1554,6 +1562,7 @@ async function handleAdminCallback(callbackQuery) {
                 `Send *$${amount} USDT* (${planLabel}) to this TRC20 wallet:\n\n` +
                 `\`${paymentSupport.USDT_WALLET_ADDRESS}\`\n\n` +
                 `⚠️ Make sure the network is *TRC20* — sending on another network loses the funds.\n\n` +
+                `New to crypto? It's just like your usual payment app — install *Binance*, buy USDT with your normal method, then send to the address above.\n\n` +
                 `Once sent, reply here with the *transaction hash / screenshot* and I'll activate your ${session?.slots?.site || 'site'} code immediately ⚡`;
 
             const res = await sendClientMessage(targetId, msg);

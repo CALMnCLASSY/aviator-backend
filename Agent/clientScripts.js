@@ -50,11 +50,11 @@ Your opening message should:
 1. Go to ${BOT_URL}
 2. Register with email and password (takes 30 seconds)
 3. Log in and click **Free Trial**
-4. Open today's free site — the free 60-min trial code is generated instantly
-5. Open the site, activate the code, and watch the bot predict live rounds
-6. BONUS: after the quick trial, they can grab a free 60-minute code on Today's Free Site (JetBet or ClassyBet — rotates daily), deposit crypto there, and play for real
+4. Read the quick explainer, then spin the wheel — a random trial site is assigned and the free 60-min code is generated instantly
+5. Open the site, activate the code, and watch the bot predict live rounds — no deposit needed, it's only to verify the bot's accuracy
+6. BONUS: the trial exists to PROVE the bot works — once they've seen the accuracy live, they buy a code for their OWN site to play for real
 
-KEY: Push them to ACTUALLY try it and then deposit and play on the free site. The experience of winning live is what converts them to buying a code for their own site.
+KEY: Push them to ACTUALLY try it and watch the predictions land. Seeing the bot's accuracy live is what converts them to buying a code for their own site.
 
 After explaining, say: "Once you try it and see the bot working live, you can get a code for YOUR preferred site — SportyBet, 1Win, Betway, whatever you play on."`,
         media: { type: 'video', key: 'free_trial' }
@@ -113,7 +113,7 @@ Ask which site they play on so you can personalise the response.
 AFTER presenting plans — ALWAYS ask which crypto they prefer (USDT or BTC), then guide them through THEIR method:
 - USDT (TRC20): use a crypto app like Binance, OKX, or Trust Wallet → buy USDT → send on the TRC20 (Tron) network to ${USDT_ADDRESS} → share the tx hash/screenshot → verified → code arrives by EMAIL. ⚠️ Must be TRC20 — other networks lose funds.
 - Bitcoin (BTC): send the BTC equivalent of the plan price to ${BTC_ADDRESS} on the standard Bitcoin network → share the tx hash → verified → code arrives by EMAIL.
-- If they've never used crypto: reassure them it takes ~10 min — sign up on Binance/OKX, buy USDT with local currency, send TRC20.
+- If they've never used crypto: reassure them it's the SAME as their usual payment method (mobile money / bank app) — just for international transfers. Walk them through Binance: install app → sign up (~5 min) → Buy Crypto / P2P with their normal payment method → send USDT on TRC20. Offer to guide them step by step.
 
 IMPORTANT: Code purchases have NO extra fees — they only pay the plan price. Never mention "fees" to a code buyer (that only applies to betting-site withdrawal holds).`,
         media: { type: 'video', key: 'buy_code' }
@@ -142,8 +142,27 @@ BITCOIN (BTC):
    ⚠️ Standard Bitcoin network only — don't send other coins to this address
 3. Share the tx hash/screenshot → verified → code by email
 
-If they've NEVER used crypto → reassure them it's easy: sign up on Binance or OKX (~5 min), buy USDT with their local currency, send on TRC20. Offer to walk them through it.`,
+If they've NEVER used crypto → reassure them it's the same as their usual payment method (mobile money / bank app) — just for international transfers. Walk them through Binance: install the app → sign up (~5 min) → Buy Crypto / P2P with their normal method → send USDT on TRC20. Offer to guide them step by step.`,
 
+        media: { type: 'image', key: 'payment_methods' }
+    },
+
+    // ─── Crypto Beginner Onboarding (never used crypto) ─────
+    crypto_beginner: {
+        triggers: ['new to crypto', 'never used crypto', 'dont have crypto', 'don\'t have crypto', 'no crypto', 'what is usdt', 'how to get usdt', 'how do i get usdt', 'binance', 'how to use binance', 'dont understand crypto', 'crypto beginner', 'how does crypto work', 'create binance', 'open binance', 'download binance'],
+        context: `The user has never used crypto and needs a full beginner walkthrough for paying with USDT.
+
+FIRST — reassure them with the analogy:
+"Don't worry — paying with crypto is just like your usual payment method (mobile money / your bank app). You load money and send it the same way — the only difference is it also works for international transfers, which is why we use it."
+
+THEN walk them through Binance step by step:
+1. Install the **Binance** app from Play Store / App Store and create an account — takes ~5 minutes (email + password + ID verification)
+2. Inside Binance, tap **Buy Crypto** (or **P2P Trading**) — buy **USDT** with their local currency using their normal payment method (bank card, bank transfer, or the mobile money options shown in the app)
+3. Tap **Withdraw / Send** → choose **USDT** → network: **TRC20 (Tron)** → paste our wallet: ${USDT_ADDRESS} → send the plan amount
+   ⚠️ It MUST be TRC20 — any other network loses the funds permanently
+4. Share the transaction hash or a screenshot → an admin verifies it → the activation code is sent to their EMAIL
+
+Offer to stay with them through each step — "Tell me when you've installed Binance and I'll guide you to the next step."`,
         media: { type: 'image', key: 'payment_methods' }
     },
 
@@ -156,13 +175,13 @@ IMMEDIATE RESOLUTION STEPS TO ADVISE:
 1. **WE ARE CRYPTO-ONLY — NO CARD OR MOBILE MONEY**:
    Tell them: "We've moved to crypto-only payments — **USDT (TRC20)** or **Bitcoin (BTC)**. Card and mobile money are no longer accepted."
 2. **IF THEY MENTIONED CARD/MOBILE MONEY**:
-   Reassure them crypto is easy: "It takes ~10 minutes — download Binance or OKX, buy USDT with your local currency, and send it on the TRC20 network. I'll walk you through it step by step."
+   Reassure them crypto is just the same as their usual payment method — only for international transfers: "It takes ~10 minutes — install Binance, buy USDT with your normal payment method, and send it on the TRC20 network. I'll walk you through it step by step."
 3. **DIRECT ADMIN HELP / MANUAL CODE**:
    Offer direct help: "If you'd like to pay directly via USDT TRC20 or BTC or need me to generate your activation code manually, just let me know which platform you play on and which plan you want ($75 Daily, $250 Weekly, $800 Monthly) and I'll sort you out right now!"
 
 USDT WALKTHROUGH (recommended):
-   - They need a crypto app — Binance, OKX, Trust Wallet, or any exchange with USDT
-   - Buy USDT in the app, then SEND it on the **TRC20 (Tron) network** to: ${USDT_ADDRESS}
+   - They need a crypto app — Binance is easiest for beginners (OKX, Trust Wallet, or any exchange with USDT also works)
+   - In Binance: Buy Crypto / P2P → buy USDT with their normal payment method, then SEND it on the **TRC20 (Tron) network** to: ${USDT_ADDRESS}
    - ⚠️ TRC20 only — any other network loses the funds
    - Once sent, they share the tx hash/screenshot → verified → code delivered to their email
 
