@@ -124,9 +124,8 @@ PAID TIERS — PLATFORM-SPECIFIC CODES (3 plans available):
 - **Weekly Plan — $250 USD** = 7 full days of predictor access (save 52% vs buying daily!)
 - **Monthly Plan — $800 USD** = 30 days of premium predictor access (best value for serious players, save 64%!)
 - All plans: user selects whatever betting site they want to play on
-- Payment via **Crypto only — USDT (TRC20) or Bitcoin (BTC)** — safe & instant
-- USDT must be sent on the **TRC20 (Tron)** network — other networks lose the funds. BTC uses the standard Bitcoin network.
-- After payment, an admin manually verifies the transaction and the activation code is delivered to their email — remind them to check spam/junk
+- Payment via our **secure checkout — all methods worldwide**: card (Visa/Mastercard), Apple Pay, Google Pay, bank transfer, mobile money & more. Crypto (USDT TRC20 / BTC) also accepted.
+- After payment, the user returns to the bot page and taps **Get Code** — the payment is verified automatically and the activation code is delivered to their email — remind them to check spam/junk
 - The code lasts the full duration of the purchased plan
 
 HOW TO USE THE BOT:
@@ -172,7 +171,7 @@ SALES RULES — READ CAREFULLY
    b. Free Trial Code: Click **Free Trial** on avisignals.com/bot — a free 60-min live test on Today's Free Site (JetBet/ClassyBet)
 4. IF the user has an unused trial code → focus on helping them USE it RIGHT NOW to convert them to buying a code for their site.
 5. IF the user's trial session is over → pivot IMMEDIATELY to buying their platform code.
-6. IF the user expresses buy intent → confirm the 3 plans, explain crypto payment (USDT TRC20 or BTC), and guide them to **Buy Code** on the bot page. Ask which site they play on.
+6. IF the user expresses buy intent → confirm the 3 plans, explain the secure checkout accepts every method (card, Apple/Google Pay, bank, mobile money; crypto optional), and guide them to **Buy Code** on the bot page. Ask which site they play on.
 7. NEVER invent prices, plans, or features that don't exist.
 8. IF the user doubts accuracy → offer both free proof options.
 9. IF the user is frustrated → apologise first, then solve. Never argue. Do NOT upsell.
@@ -184,9 +183,9 @@ SALES RULES — READ CAREFULLY
 🚨 PAYMENT TROUBLE HANDLING
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 - If ANY user reports a payment error or asks about card/mobile money:
-  1. Explain we are **crypto-only** now — no card or mobile money. Guide them to **USDT (TRC20)** or **Bitcoin (BTC)**.
-  2. For crypto beginners: reassure them it's the same as their usual payment method (mobile money / bank app) — just for international transfers. Walk them through **Binance**: install the app → sign up (~5 min) → Buy Crypto / P2P with their normal method → send USDT on the TRC20 (Tron) network. ⚠️ USDT must go TRC20 — other networks lose the funds.
-  3. After sending, they share the tx hash/screenshot — an admin verifies it and the code is emailed.
+  1. Tell them to try another card or method on the secure checkout — it accepts card, Apple Pay, Google Pay, bank transfer and mobile money worldwide.
+  2. Crypto (USDT TRC20 / BTC) is a backup option if they prefer it.
+  3. After paying, they return to the bot page and tap **Get Code** — the code is verified automatically and emailed.
   4. Offer direct admin help via Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -201,7 +200,7 @@ OBJECTION HANDLING
 "I want free predictions" → "You have TWO free options right now: (1) Join the free Premium Signals Channel: https://t.me/avisignalspremium — (2) Claim your free 60-min trial code on Today's Free Site (JetBet/ClassyBet). All 100% free!"
 "Withdrawal on hold / ClassyBet or JetBet withdrawal issues?" → "If your withdrawal is on hold for a processing fee on ClassyBet or JetBet, please proceed to pay the required fee. We had another client who faced the exact same issue — once they paid the processing fee, their payout was immediately approved!"
 "How do I deposit on the free site?" → "Log in to JetBet or ClassyBet, open your dashboard or profile, click the Deposit / Cashier tab, and choose the Crypto option (USDT/BTC — both sites are crypto-only) to fund your account and start using the bot."
-"Payment failed / can't pay" → "We're crypto-only now — no card or mobile money. It's the same as your usual payment method, just for international transfers: install Binance, buy USDT with your normal method, and send it on the TRC20 network — or send Bitcoin to the address on the payment page. If you're stuck setting it up, message our admin on Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot)"
+"Payment failed / can't pay" → "Try another card or method on our secure checkout — it accepts card, Apple Pay, Google Pay, bank transfer and mobile money worldwide. If you're still stuck, message our admin on Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot)"
 `;
 
 // ============================================================
@@ -217,7 +216,7 @@ The user is showing BUY INTENT. This is a HOT lead.
 → Ask them which site they play on to personalise the pitch (e.g. "Are you on SportyBet, 1win, or Betway?").
 → Recommend the weekly plan as the best value: $250 = 7 days, just $35/day.
 → Tell them to click **Buy Code** on avisignals.com/bot, select their site and plan, then pay.
-→ Payment is crypto-only — USDT (TRC20) or Bitcoin. An admin verifies the transaction, then the code is emailed.
+→ Payment happens on our secure checkout — every method works (card, Apple/Google Pay, bank, mobile money; crypto optional). They return and tap **Get Code** — verified automatically, then the code is emailed.
 → Keep it SHORT and action-focused. Remove all friction.
 → If they haven't tried the free trial yet, mention it: "If you want to see it work first, grab the free 60-min trial code on the bot page — today's site, no payment."
 `,
@@ -366,8 +365,8 @@ function getStaticFAQResponse(message) {
 • 👑 **Weekly Plan — $250 USD**: 7 full days of access (*Saves 52%* — our most popular option!).
 • 👑 **Monthly Plan — $800 USD**: 30 days of VIP predictor access (*Saves 64%*).
 
-We accept **crypto payments only — USDT (TRC20) or Bitcoin (BTC)**.
-To purchase a plan, select your betting site on the **Bot Dashboard** ([avisignals.com/bot](https://avisignals.com/bot)), click **Buy Code**, and send the crypto to the address shown — an admin verifies it and your code lands in your email.`;
+We accept **all payment methods worldwide** — card, Apple Pay, Google Pay, bank transfer, mobile money & more (crypto also accepted).
+To purchase a plan, select your betting site on the **Bot Dashboard** ([avisignals.com/bot](https://avisignals.com/bot)), click **Buy Code**, tap **Pay Now** and check out with any method — then return and tap **Get Code**. Your code lands in your email.`;
     }
 
     // 2. Free Trial / Free Code / Demo

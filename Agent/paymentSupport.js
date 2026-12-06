@@ -162,12 +162,32 @@ async function adminVerifyPayment(reference) {
     }
 }
 
+/**
+ * Reject a payment through the same admin endpoint
+ * (marks the record rejected — no code is dispatched).
+ */
+async function adminRejectPayment(reference) {
+    const baseUrl = (process.env.BASE_URL || 'https://back.avisignals.com').trim().replace(/\/+$/, '');
+    try {
+        const res = await fetch(`${baseUrl}/api/payments/admin-verify/${encodeURIComponent(reference)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ verified: false, reason: 'Rejected via Telegram admin button' })
+        });
+        return res.ok;
+    } catch (err) {
+        console.error('❌ adminRejectPayment error:', err.message);
+        return false;
+    }
+}
+
 module.exports = {
     lookupPayment,
     listPendingPayments,
     getCodeForSite,
     resendCodeEmail,
     adminVerifyPayment,
+    adminRejectPayment,
     isVerifiedStatus,
     isPendingStatus,
     USDT_WALLET_ADDRESS,

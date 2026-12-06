@@ -299,7 +299,7 @@ async function sendWelcomeEmail(to, firstName = '') {
       </p>
     </div>
 
-    <p style="color:#ccc;">When you're ready for unlimited 24/7 access, our <strong style="color:#fff;">24-Hour Code</strong> is just <strong style="color:${BRAND_GOLD};">$75</strong> — pay with USDT (TRC20) or Bitcoin and your code is emailed once verified.</p>
+    <p style="color:#ccc;">When you're ready for unlimited 24/7 access, our <strong style="color:#fff;">24-Hour Code</strong> is just <strong style="color:${BRAND_GOLD};">$75</strong> — pay with any method — card, Apple Pay, Google Pay, bank, mobile money or crypto — and your code is emailed once verified.</p>
     <p style="color:#ccc;">We'll be in touch. Good luck out there. 🎯</p>`;
 
     const html = wrapInTemplate({
@@ -333,7 +333,7 @@ async function sendDay1Email(to, firstName = '') {
       <p style="margin:0;color:#ccc;font-size:14px;">
         🔥 Want unlimited access? Our <strong style="color:#fff;">24-Hour Code</strong> is 
         <strong style="color:${BRAND_GOLD};">$75</strong> — one payment, 24 hours of continuous predictions on any site.
-        Pay via <strong>USDT (TRC20) or Bitcoin</strong> — code emailed after verification.
+        Pay via <strong>any method — card, Apple Pay, Google Pay, bank, mobile money or crypto</strong> — code emailed after verification.
       </p>
     </div>
 
@@ -514,7 +514,7 @@ async function sendHotLeadEmail(to, firstName = '') {
       ${[
         ['💰', 'Price', '$75 USD (one-time for 24 hours)'],
         ['⚡', 'Activation', 'Fast — code emailed once your payment is verified'],
-        ['🪙', 'Payment', 'Crypto only — USDT (TRC20) or Bitcoin (BTC)'],
+        ['🪙', 'Payment', 'All methods — card, Apple/Google Pay, bank, mobile money, crypto'],
         ['🎯', 'What you get', 'Unlimited predictions for 24 hours on any betting site'],
         ['🔄', 'Reset', 'Each new purchase gives you a fresh 24-hour window'],
       ].map(([icon, label, val]) => `

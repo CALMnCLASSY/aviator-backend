@@ -522,7 +522,7 @@ router.post('/verify/:reference', handleAdminVerify);
 
 /**
  * CREATE BOT PAYMENT RECORD
- * Insert a pending record to track the start of a crypto (USDT/BTC) payment
+ * Insert a pending record to track the start of a pending web payment (Whop or crypto)
  */
 router.post('/bot/create-payment/:reference', async (req, res) => {
   try {
@@ -539,7 +539,7 @@ router.post('/bot/create-payment/:reference', async (req, res) => {
 
     // Track in memory
     global.botPayments = global.botPayments || {};
-    const paymentMethod = ['USDT', 'BTC'].includes(customerInfo.method) ? customerInfo.method : 'Crypto';
+    const paymentMethod = ['USDT', 'BTC', 'Whop'].includes(customerInfo.method) ? customerInfo.method : 'Whop';
 
     global.botPayments[reference] = {
       contact,
@@ -581,13 +581,31 @@ router.post('/bot/create-payment/:reference', async (req, res) => {
     }
 
     // Discord Alert
-    discordAgent.sendPaymentEvent('CRYPTO_INITIATED', {
+    discordAgent.sendPaymentEvent('PAYMENT_INITIATED', {
       user: customerInfo.contact,
       package: customerInfo.packageName || 'Daily Activation',
       site: customerInfo.bettingSite || 'Unknown',
       method: paymentMethod,
       ref: reference
     });
+
+    // Admin Telegram alert so the web payment can be verified quickly (lazy require to avoid a cycle)
+    try {
+      const clientSupportBot = require('../Agent/clientSupportBot');
+      if (clientSupportBot && typeof clientSupportBot.notifyAdminWebPayment === 'function') {
+        clientSupportBot.notifyAdminWebPayment({
+          reference,
+          contact,
+          site: customerInfo.bettingSite || 'Unknown',
+          plan: customerInfo.packageName || 'Daily Activation',
+          amount: customerInfo.amount || 75,
+          method: paymentMethod
+        });
+      }
+    } catch (alertErr) {
+      console.warn('⚠️ Admin web-payment alert failed (non-fatal):', alertErr.message);
+    }
+
     journeyAgent.logEvent(contact, 'PAYMENT_STARTED', { pkg: customerInfo.packageName || 'Daily Activation' });
 
     res.json({ success: true });

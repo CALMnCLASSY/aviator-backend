@@ -548,7 +548,7 @@ BUSINESS OVERVIEW:
 - AviSignals: AI-powered Aviator game prediction platform
 - Free tier: a free 60-min trial code on Today's Free Site (JetBet/ClassyBet, rotates daily, server-controlled)
 - Paid tier: $75 = 24-hour continuous access code (weekly $250, monthly $800)
-- Payments: Crypto only — USDT (TRC20) or Bitcoin (BTC); admin verifies manually, code is emailed
+- Payments: All methods via Whop checkout links (daily/weekly/monthly); crypto optional; admin verifies via /pending or the Verify buttons; code emailed
 - Target market: Global — Africa, Europe, Asia, Americas
 - Key channels: Telegram channel, website (avisignals.com)
 - Telegram channel posts 2x/hour (content broadcast) + 3 daily marketing events
