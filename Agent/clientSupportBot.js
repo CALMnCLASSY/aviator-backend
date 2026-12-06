@@ -712,31 +712,6 @@ async function notifyAdminPaymentIssue(session, messageText) {
 }
 
 /**
- * Web checkout payment alert — fired by routes/payments.js when a
- * bot.html payer submits "Get Code". One-tap verify / reject buttons.
- */
-async function notifyAdminWebPayment(order = {}) {
-    if (!ADMIN_CHAT) return;
-    const ref = order.reference || 'unknown';
-    const msg = `💳 *WEB PAYMENT — VERIFICATION NEEDED*\n\n` +
-        `Ref: \`${ref}\`\n` +
-        `Contact: ${order.contact || 'unknown'}\n` +
-        `Site: ${order.site || '?'}\n` +
-        `Plan: ${order.plan || '?'}\n` +
-        `Amount: $${order.amount || '?'}\n` +
-        `Method: ${order.method || 'Whop'}\n\n` +
-        `Confirm the payment on your records, then tap below.`;
-    try {
-        await sendClientMessage(ADMIN_CHAT, msg, { inline_keyboard: [[
-            { text: '✅ Verify & send code', callback_data: `wverify_${ref}` },
-            { text: '❌ Reject', callback_data: `wreject_${ref}` }
-        ]]});
-    } catch (e) {
-        console.warn('⚠️ notifyAdminWebPayment error:', e.message);
-    }
-}
-
-/**
  * PAID-NO-CODE alert — client paid but code never arrived.
  * Highest-priority support alert: includes payment ref/status when known
  * plus one-tap verify / resend buttons.
@@ -1669,23 +1644,6 @@ async function handleAdminCallback(callbackQuery) {
             return;
         }
 
-        // ── Web payment verify / reject (bot.html orders) ──────
-        if (data.startsWith('wverify_')) {
-            const reference = data.replace('wverify_', '');
-            await answer('Verifying...');
-            const ok = await paymentSupport.adminVerifyPayment(reference);
-            await toAdmin(`${ok ? '✅' : '❌'} Web payment \`${reference}\` ${ok ? 'verified — code dispatched.' : 'verification call failed — check /pending.'}`);
-            return;
-        }
-
-        if (data.startsWith('wreject_')) {
-            const reference = data.replace('wreject_', '');
-            await answer('Rejecting...');
-            const ok = await paymentSupport.adminRejectPayment(reference);
-            await toAdmin(`${ok ? '🚫' : '❌'} Web payment \`${reference}\` ${ok ? 'marked rejected.' : 'reject call failed — check /pending.'}`);
-            return;
-        }
-
         await answer('Unknown action');
     } catch (err) {
         console.error('❌ Admin callback error:', err.message);
@@ -1755,7 +1713,6 @@ module.exports = {
     handleClientMessage,
     handleAdminCallback,
     sendClientMessage,
-    notifyAdminWebPayment,
     getActiveClients,
     getClientHistory,
     isClientTakenOver,

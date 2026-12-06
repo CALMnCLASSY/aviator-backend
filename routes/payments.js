@@ -589,23 +589,6 @@ router.post('/bot/create-payment/:reference', async (req, res) => {
       ref: reference
     });
 
-    // Admin Telegram alert so the web payment can be verified quickly (lazy require to avoid a cycle)
-    try {
-      const clientSupportBot = require('../Agent/clientSupportBot');
-      if (clientSupportBot && typeof clientSupportBot.notifyAdminWebPayment === 'function') {
-        clientSupportBot.notifyAdminWebPayment({
-          reference,
-          contact,
-          site: customerInfo.bettingSite || 'Unknown',
-          plan: customerInfo.packageName || 'Daily Activation',
-          amount: customerInfo.amount || 75,
-          method: paymentMethod
-        });
-      }
-    } catch (alertErr) {
-      console.warn('⚠️ Admin web-payment alert failed (non-fatal):', alertErr.message);
-    }
-
     journeyAgent.logEvent(contact, 'PAYMENT_STARTED', { pkg: customerInfo.packageName || 'Daily Activation' });
 
     res.json({ success: true });
