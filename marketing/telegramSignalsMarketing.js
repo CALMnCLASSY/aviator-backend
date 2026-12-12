@@ -1,7 +1,14 @@
 // marketing/telegramSignalsMarketing.js
 'use strict';
 
+const fetch = require('node-fetch');
 const TelegramMarketingBot = require('./telegramMarketing');
+
+// The OFFICIAL main channel — where videos, win proofs, code drops
+// and polls go. Signals-channel posts funnel viewers there instead
+// of linking back to this channel itself.
+const MAIN_CHANNEL_URL = 'https://t.me/AviSignalsAviatorPredictorBot';
+const SIGNALS_SELF_LINK = /https:\/\/t\.me\/avisignalspremium/g;
 
 class TelegramSignalsMarketingBot extends TelegramMarketingBot {
     constructor() {
@@ -22,6 +29,7 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
             `🔑 *${site}* predictions unlock with a premium code: https://avisignals.com/bot?ref=signals`,
             `🆓 No code yet? Start the FREE 60-min bot trial on today's site: https://avisignals.com/bot?ref=signals`,
             `📡 Signals like this run 24/7 for premium members on *${site}*: https://avisignals.com/bot?ref=signals`,
+            `🎥 Watch the bot win LIVE + win proofs dropped daily — join the main channel: ${MAIN_CHANNEL_URL}`,
         ];
         this.signalsFooterIndex = (this.signalsFooterIndex || 0) + 1;
         return footers[this.signalsFooterIndex % footers.length];
@@ -34,6 +42,10 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
         const messageWithSite = message.replace(/{{site}}/g, activeSite);
 
         let processed = super.processMessage(messageWithSite, category);
+
+        // Never let this channel link to itself — point viewers to the
+        // official main channel where videos & win proofs are posted.
+        processed = processed.replace(SIGNALS_SELF_LINK, MAIN_CHANNEL_URL);
 
         // Site-specific premium footer under win/cancel posts
         if (category === 'win_results' || category === 'cancelled_signals') {
@@ -74,14 +86,24 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
                 this.siteIndex++;
 
                 // Every ~6th cycle (~13 min), keep the channel engaged with
-                // rotating promo/educational content — pushes members toward
-                // getting a code for their own site.
+                // rotating promo/educational/video content — pushes members
+                // toward getting a code for their own site.
                 if (this.siteIndex % 6 === 0 && this.isRunning) {
                     await new Promise(resolve => setTimeout(resolve, 30 * 1000));
                     if (!this.isRunning) break;
-                    const engaging = ['tips', 'free_trial', 'classy_promos', 'plans_promo'];
+                    const engaging = ['tips', 'free_trial', 'classy_promos', 'plans_promo', 'video', 'fomo'];
                     const pick = engaging[(Math.floor(this.siteIndex / 6)) % engaging.length];
                     await this.sendMessageForType(pick);
+                }
+
+                // Every ~24th cycle (~55 min), drop a lightweight engagement
+                // poll to keep members interacting with the channel.
+                if (this.siteIndex % 24 === 0 && this.isRunning) {
+                    try {
+                        await this.sendSignalsPoll();
+                    } catch (e) {
+                        console.warn('⚠️ [Premium Signals] Poll failed:', e.message);
+                    }
                 }
 
                 // Wait 50 seconds
@@ -93,6 +115,31 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
             }
         }
         console.log('🛑 [Premium Signals] Loop stopped.');
+    }
+
+    // Lightweight anonymous poll for the signals channel — rotating
+    // engagement questions, always nudging toward the main channel.
+    async sendSignalsPoll() {
+        const polls = [
+            { q: '📡 Did today\'s signals hit for you?', o: ['Cashed in! 🤑', 'Watching 👀', 'Waiting for next one'] },
+            { q: '🎯 Which site should we signal next?', o: ['1Win', 'Betway', 'SportyBet', 'Stake', 'Other'] },
+            { q: '💎 Have you tried the FREE 60-min bot trial?', o: ['Tried it — accurate! ✅', 'Trying now 🚀', 'Show me proof first 🎥'] },
+        ];
+        const pick = polls[this.siteIndex % polls.length];
+        const res = await fetch(`https://api.telegram.org/bot${this.botToken}/sendPoll`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: this.channelId,
+                question: pick.q,
+                options: pick.o,
+                is_anonymous: true
+            })
+        });
+        const result = await res.json();
+        if (result.ok) console.log('✅ [Premium Signals] Poll sent');
+        else console.warn('⚠️ [Premium Signals] Poll failed:', result.description);
+        return result.ok;
     }
 
     async start() {

@@ -26,8 +26,52 @@ const PROMO_CTAS = [
 // Message types that get the CTA + country-tag footer
 const PROMO_TYPES = new Set([
     'classy_promos', 'promos', 'plans_promo', 'payment_promo',
-    'free_trial', 'social_proof', 'site_promos'
+    'free_trial', 'social_proof', 'site_promos', 'fomo'
 ]);
+
+// Official main channel — where proof videos, win screenshots,
+// code drops and polls go. Signals channel pushes viewers here.
+const MAIN_CHANNEL_URL = 'https://t.me/AviSignalsAviatorPredictorBot';
+const SIGNALS_CHANNEL_URL = 'https://t.me/avisignalspremium';
+const SUPPORT_URL = 'https://t.me/avisignalshelp_bot';
+
+// Rotating FOMO tail lines — appended under promo posts and video
+// captions so non-buyers always feel like they're missing out.
+// {{n}} is replaced with a plausible activity counter.
+const FOMO_LINES = [
+    `⏳ {{n}} codes activated in the last 24h — yours is still open.`,
+    `🔥 This week's codes are moving fast — {{n}} members joined already.`,
+    `👀 {{n}} members are in tonight's session right now. Watching or winning?`,
+    `💎 Members who grabbed the code are already collecting — {{n}} wins claimed today.`,
+    `⚡ Every round you skip, a member cashes. {{n}} activations and counting.`,
+    `🏆 Today's winners already collected. Don't miss two sessions in a row.`,
+];
+
+// Countdown frame styles — each takes (secondsLeft, label) and
+// renders a different visual countdown so drops/session timers
+// don't always look the same.
+const COUNTDOWN_STYLES = [
+    (t, label) => {
+        const filled = Math.min(5, Math.round((60 - t) / 12));
+        return `🎁 *${label}* 🚀\n\n⏳ *T-${t} seconds…* ${'▰'.repeat(filled)}${'▱'.repeat(5 - filled)}\n\nGet ready — it lands the second the timer hits zero! ⚡`;
+    },
+    (t, label) => {
+        const filled = Math.min(6, Math.round((60 - t) / 10));
+        return `🚨 *${label}* 🚨\n\n🟥 ${'🟩'.repeat(filled)}${'⬜'.repeat(6 - filled)}\n\n⏱ *${t}s remaining* — stay close, don't blink! 👀`;
+    },
+    (t, label) => {
+        const pct = Math.round(((60 - t) / 60) * 100);
+        return `⏳ *${label}*\n\n` +
+            `Progress: *${pct}%*\n` +
+            `${'🔴'.repeat(Math.round(pct / 20))}${'⚪'.repeat(5 - Math.round(pct / 20))}\n\n` +
+            `*${t} seconds* until it drops — be ready! 💥`;
+    },
+    (t, label) => {
+        const icons = ['🔥', '💥', '⚡', '🎯', '💰'];
+        const icon = icons[Math.floor(((60 - t) / 12) % icons.length)];
+        return `${icon} *${label}* ${icon}\n\n⏰ Countdown: *00:${String(t).padStart(2, '0')}*\n\nSomething big is about to land — don't refresh, don't blink! 🚀`;
+    },
+];
 
 const STATE_FILE = path.join(__dirname, 'marketingState.json');
 
@@ -53,7 +97,7 @@ class TelegramMarketingBot {
             `🎰 *PLAY AVIATOR? WE SUPPORT YOUR FAVORITE SITE!* 🎰\n\nOur bot connects to the exact game environment of your betting platform to give you precise cash-out signals.\n\n✅ *Works Perfectly On:*\n🔸 Betano • Stake • 1xBet • SportyBet\n🔸 Unibet • LeoVegas • 888casino\n🔸 Pin-Up • Melbet • Betway • Roobet\n🔸 MozzartBet • Betika • BetWinner\n🔸 ...and over 30+ other global platforms!\n\nDon't bet blind. Let our AI do the heavy lifting. Pick your site, enter your activation code, and wait for the signal! 📈💸\n\n👉 *Choose your site & start winning:* avisignals.com\n🔥 Join thousands of profitable players today.\n\n#AviatorSignals #AviatorPredictor #StakeAviator #1WinAviator #CrashGame`,
 
             // Template 3: Proof of Win / Urgency
-            `💥 *BOOM!* Another massive 75x multiplier accurately predicted! 🎯\n\nUsers who activated their bot today are already swimming in profits. What are you waiting for?\n\n✅ Global Support (Europe, Middle East, Africa, Americas)\n✅ Works on Stake, Betano, 1xBet, Unibet & more!\n✅ Pay with Card, Apple Pay, Google Pay, Mobile Money or Crypto\n\nStop guessing. Start predicting.\n👉 *Activate your bot here:* avisignals.com\n\n#AviatorSignals #AviatorPredictor #WinBig #CrashGame`
+            `💥 *BOOM!* Another massive 75x multiplier accurately predicted! 🎯\n\nUsers who activated their bot today are already swimming in profits. What are you waiting for?\n\n✅ Global Support (Europe, Middle East, Africa, Americas)\n✅ Works on Stake, Betano, 1xBet, Unibet & more!\n✅ Pay with ANY method — Card, Apple Pay, Google Pay, Bank, Mobile Money or Crypto\n\n🔐 *Claim your code in 3 steps:*\n1️⃣ avisignals.com/bot → Buy Code → pick site + plan\n2️⃣ Pay Now → any method works\n3️⃣ Come back → tap Get Code → code lands in your email ⚡\n\nStop guessing. Start predicting.\n👉 *Activate your bot here:* avisignals.com\n\n#AviatorSignals #AviatorPredictor #WinBig #CrashGame`
         ];
 
         // Image and video queues for fair rotation (no repeats until all used)
@@ -62,6 +106,8 @@ class TelegramMarketingBot {
         this.totalMessagesSent = 0;
         this.countryTagIndex = 0;
         this.ctaIndex = 0;
+        this.fomoIndex = 0;
+        this.keyboardIndex = 0;
 
         // ====== ALL 18 VIDEOS with context-aware categories ======
         this.videoLibrary = [
@@ -155,7 +201,8 @@ class TelegramMarketingBot {
             'free_trial': ['free_trial', 'site_promo'],
             'payment_promo': ['payment', 'general'],
             'plans_promo': ['payment', 'site_promo', 'general'],
-            'social_proof': ['win_proof', 'features']
+            'social_proof': ['win_proof', 'features'],
+            'fomo': ['hype', 'win_proof']
         };
 
         // Define logical message flows
@@ -210,6 +257,19 @@ class TelegramMarketingBot {
             videoPost: [
                 { type: 'video', weight: 1 },
                 { type: 'classy_promos', weight: 0.8, delay: [3, 5] }
+            ],
+
+            // Site Demo Flow — sends the proof video matching today's
+            // weekly site rotation ("watch it win on {site}")
+            siteDemo: [
+                { type: 'site_demo', weight: 1 },
+                { type: 'fomo', weight: 0.7, delay: [2, 4] }
+            ],
+
+            // FOMO Flow — scarcity/missed-win hooks for non-buyers
+            fomoPost: [
+                { type: 'fomo', weight: 1 },
+                { type: 'payment_promo', weight: 0.6, delay: [2, 4] }
             ],
 
             // Pure Marketing Flow
@@ -353,6 +413,12 @@ class TelegramMarketingBot {
             processedMessage = processedMessage.replace(/{{round}}/g, roundNumber);
         }
 
+        // FOMO activity counters
+        if (category === 'fomo' || processedMessage.includes('{{wins}}')) {
+            const activityCount = 15 + Math.floor(Math.random() * 60);
+            processedMessage = processedMessage.replace(/{{wins}}/g, activityCount);
+        }
+
         // 15% chance to add admin contact for non-win messages
         if (category !== 'win_results' && Math.random() < 0.15) {
             processedMessage += '\n\n💬 Questions? Contact admin: https://t.me/avisignalshelp_bot';
@@ -384,7 +450,7 @@ class TelegramMarketingBot {
         }
     }
 
-    async sendToChannel(messageData) {
+    async sendToChannel(messageData, buttons = null) {
         try {
             let finalMessage;
             if (typeof messageData === 'string') {
@@ -412,6 +478,7 @@ class TelegramMarketingBot {
                 parse_mode: 'Markdown',
                 disable_web_page_preview: false
             };
+            if (buttons) payload.reply_markup = buttons;
 
             const response = await fetch(url, {
                 method: 'POST',
@@ -453,7 +520,7 @@ class TelegramMarketingBot {
         }
     }
 
-    async sendImageToChannel(imagePath, caption) {
+    async sendImageToChannel(imagePath, caption, buttons = null) {
         try {
             const FormData = require('form-data');
             const safeCaption = (caption || '').replace(/avisignalshelp_bot/g, 'avisignalshelp\\_bot');
@@ -469,6 +536,7 @@ class TelegramMarketingBot {
             form.append('photo', fs.createReadStream(imagePath));
             form.append('caption', safeCaption);
             form.append('parse_mode', 'Markdown');
+            if (buttons) form.append('reply_markup', JSON.stringify(buttons));
 
             const url = `https://api.telegram.org/bot${this.botToken}/sendPhoto`;
             const response = await fetch(url, {
@@ -508,7 +576,7 @@ class TelegramMarketingBot {
         }
     }
 
-    async sendVideoToChannel(videoPath, caption) {
+    async sendVideoToChannel(videoPath, caption, buttons = null) {
         try {
             const FormData = require('form-data');
             const safeCaption = (caption || '').replace(/avisignalshelp_bot/g, 'avisignalshelp\\_bot');
@@ -524,6 +592,7 @@ class TelegramMarketingBot {
             form.append('video', fs.createReadStream(videoPath));
             form.append('caption', safeCaption);
             form.append('parse_mode', 'Markdown');
+            if (buttons) form.append('reply_markup', JSON.stringify(buttons));
 
             const url = `https://api.telegram.org/bot${this.botToken}/sendVideo`;
             const response = await fetch(url, {
@@ -631,10 +700,11 @@ class TelegramMarketingBot {
 
     // ====== RAW MESSAGE SEND — returns Telegram result incl. message_id ======
     // Used by the animated code drop, which needs the message_id to edit it.
-    async sendChannelMessageRaw(text) {
+    async sendChannelMessageRaw(text, buttons = null) {
         try {
             const safeText = (text || '').replace(/avisignalshelp_bot/g, 'avisignalshelp\\_bot');
             const payload = { chat_id: this.channelId, text: safeText, parse_mode: 'Markdown' };
+            if (buttons) payload.reply_markup = buttons;
 
             if (process.env.TELEGRAM_DRY_RUN === '1') {
                 console.log(`🧪 [DRY-RUN] sendMessage → ${safeText.slice(0, 300).replace(/\n/g, ' ⏎ ')}`);
@@ -703,6 +773,62 @@ class TelegramMarketingBot {
         return `${cta}\n\n${this.getCountryTags()}`;
     }
 
+    // ====== FOMO TAIL LINE ======
+    // Rotating scarcity/missed-win hook appended under promo posts
+    // and video captions — non-buyers should always feel left out.
+    getFomoLine() {
+        const line = FOMO_LINES[this.fomoIndex % FOMO_LINES.length];
+        this.fomoIndex++;
+        const activityCount = 15 + Math.floor(Math.random() * 60);
+        return line.replace(/{{n}}/g, activityCount);
+    }
+
+    // ====== INLINE LINK BUTTONS ======
+    // "Animated links": every promo post/media gets tappable URL
+    // buttons (Get Code / Free Trial / Join Channel / Support).
+    getPromoKeyboard() {
+        const layouts = [
+            [
+                [{ text: '🚀 Get Your Code', url: `${BOT_URL}?ref=telegram` }, { text: '🎁 Free 60-Min Trial', url: `${BOT_URL}?ref=telegram` }],
+                [{ text: '📡 Join Signals Channel', url: SIGNALS_CHANNEL_URL }, { text: '💬 Support', url: SUPPORT_URL }],
+            ],
+            [
+                [{ text: '🔑 Unlock Premium — from $75', url: `${BOT_URL}?ref=telegram` }],
+                [{ text: '🎥 Watch the Bot Win', url: MAIN_CHANNEL_URL }, { text: '🎁 Free Trial', url: `${BOT_URL}?ref=telegram` }],
+            ],
+            [
+                [{ text: '🚀 Activate Now', url: `${BOT_URL}?ref=telegram` }, { text: '🎥 Proof Videos', url: MAIN_CHANNEL_URL }],
+                [{ text: '💬 Talk to Admin', url: SUPPORT_URL }],
+            ],
+        ];
+        const kb = { inline_keyboard: layouts[this.keyboardIndex % layouts.length] };
+        this.keyboardIndex++;
+        return kb;
+    }
+
+    // ====== DICE / LUCK ANIMATION ======
+    // Telegram's native animated dice — dropped after code reveals
+    // and occasionally after hype/celebration posts.
+    async sendChannelDice(emoji = '🎲') {
+        try {
+            if (process.env.TELEGRAM_DRY_RUN === '1') {
+                console.log(`🧪 [DRY-RUN] sendDice(${emoji})`);
+                return true;
+            }
+            const res = await fetch(`https://api.telegram.org/bot${this.botToken}/sendDice`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: this.channelId, emoji })
+            });
+            const result = await res.json();
+            if (!result.ok) console.warn('⚠️ sendDice failed:', result.description);
+            return result.ok;
+        } catch (e) {
+            console.warn('⚠️ sendChannelDice error:', e.message);
+            return false;
+        }
+    }
+
     // ====== PERSISTED MARKETING STATE ======
     // Remembers the last post time so a server restart doesn't
     // re-fire the "startup post" when we just posted minutes ago.
@@ -750,12 +876,8 @@ class TelegramMarketingBot {
             }
 
             const sleep = ms => new Promise(r => setTimeout(r, ms));
-            const frameText = (t) => {
-                const filled = Math.min(5, Math.round((60 - t) / 12));
-                return `🎁 *FREE CODE DROP INCOMING!* 🚀\n\n` +
-                    `⏳ *T-${t} seconds…* ${'▰'.repeat(filled)}${'▱'.repeat(5 - filled)}\n\n` +
-                    `Get ready to grab today's FREE ${siteName} trial code the second it lands! ⚡`;
-            };
+            const style = this.randomFromArray(COUNTDOWN_STYLES);
+            const frameText = (t) => style(t, `FREE ${siteName.toUpperCase()} CODE DROP INCOMING!`);
 
             // Send the countdown message, then edit it each ~10s
             const sent = await this.sendChannelMessageRaw(frameText(60));
@@ -780,11 +902,12 @@ class TelegramMarketingBot {
             if (messageId) await this.editChannelMessage(messageId, reveal);
             else await this.sendChannelMessageRaw(reveal);
 
-            // How-to-redeem video + giveaway poll
+            // How-to-redeem video + giveaway poll + lucky dice
             const videoPath = path.join(__dirname, 'getfreecode.mp4');
             if (fs.existsSync(videoPath)) {
                 await this.sendVideoToChannel(videoPath,
-                    `🎥 *How to redeem your FREE code* — takes under a minute!\n\n👉 ${BOT_URL}?ref=telegram`);
+                    `🎥 *How to redeem your FREE code* — takes under a minute!\n\n👉 ${BOT_URL}?ref=telegram`,
+                    this.getPromoKeyboard());
             }
             try {
                 const { sendGiveawayPoll } = require('../Agent/telegramAgent');
@@ -792,6 +915,7 @@ class TelegramMarketingBot {
             } catch (e) {
                 console.warn('⚠️ Giveaway poll failed:', e.message);
             }
+            await this.sendChannelDice('🎯');
 
             this.saveMarketingState({ lastDropDate: today.date, lastDropAt: new Date().toISOString() });
             console.log(`✅ Animated code drop complete — ${siteName} freeTrial code revealed`);
@@ -828,31 +952,34 @@ class TelegramMarketingBot {
         const random = Math.random();
         let selectedFlow;
 
-        // Flow selection weights — spread across all flow types
-        // Ensure videos get sent frequently (target: 6-10 videos per day across ~96 posts)
-        // That means ~8-10% of flows should be video flows
-        if (random < 0.20) {
+        // Flow selection weights — video-first: demo videos are the main
+        // marketing angle, win claims and FOMO get their own flows.
+        if (random < 0.28) {
             selectedFlow = 'videoPost';
-        } else if (random < 0.30) {
-            selectedFlow = 'immediateSignal';
-        } else if (random < 0.38) {
-            selectedFlow = 'immediateCancellation';
+        } else if (random < 0.36) {
+            selectedFlow = 'siteDemo';
         } else if (random < 0.46) {
-            selectedFlow = 'premiumSignal';
-        } else if (random < 0.54) {
-            selectedFlow = 'freeSignal';
+            selectedFlow = 'immediateSignal';
+        } else if (random < 0.53) {
+            selectedFlow = 'immediateCancellation';
         } else if (random < 0.60) {
-            selectedFlow = 'educational';
+            selectedFlow = 'premiumSignal';
         } else if (random < 0.66) {
+            selectedFlow = 'freeSignal';
+        } else if (random < 0.72) {
+            selectedFlow = 'educational';
+        } else if (random < 0.78) {
             selectedFlow = 'celebration';
-        } else if (random < 0.73) {
+        } else if (random < 0.84) {
             selectedFlow = 'marketing';
-        } else if (random < 0.80) {
+        } else if (random < 0.90) {
             selectedFlow = 'freeTrialPromo';
-        } else if (random < 0.87) {
-            selectedFlow = 'paymentPromo';
         } else if (random < 0.93) {
+            selectedFlow = 'paymentPromo';
+        } else if (random < 0.95) {
             selectedFlow = 'plansPromo';
+        } else if (random < 0.97) {
+            selectedFlow = 'fomoPost';
         } else {
             selectedFlow = 'socialProof';
         }
@@ -940,9 +1067,34 @@ class TelegramMarketingBot {
                 let caption = this.processMessage(this.randomFromArray(captionPool), videoEntry.caption_type);
                 // Rotating CTA + country tags on video promos (1024-char caption limit)
                 if (caption.length < 700) caption += `\n\n${this.getPromoFooter()}`;
+                if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
 
                 console.log(`🎥 Sending video: ${videoEntry.file} (${videoEntry.category})`);
-                return await this.sendVideoToChannel(videoPath, caption);
+                return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
+            }
+
+            // ====== SITE DEMO — proof video matching today's site ======
+            if (messageType === 'site_demo') {
+                const today = new Date().getDay();
+                const rotation = this.weeklyRotation[today] || this.weeklyRotation[1];
+                const demoPath = path.join(__dirname, rotation.video);
+
+                let videoEntry = null;
+                if (fs.existsSync(demoPath)) {
+                    videoEntry = { file: rotation.video, category: 'demo' };
+                } else {
+                    videoEntry = this.getNextVideo(); // fallback: any library video
+                }
+                if (!videoEntry) return await this.sendMessageForType('classy_promos');
+
+                const caption = `🎥 *AviSignals working LIVE on ${rotation.site}!* 🏆\n\n` +
+                    `Watch the bot call real rounds on ${rotation.site} — exact predictions, real cashouts. ` +
+                    `A premium code locks the same signals to YOUR platform.\n\n` +
+                    `👉 Get your code: ${BOT_URL}?ref=telegram\n` +
+                    `🆓 Or test the FREE 60-min trial first!\n\n${this.getFomoLine()}`;
+
+                console.log(`🎥 Sending site demo: ${videoEntry.file} (${rotation.site})`);
+                return await this.sendVideoToChannel(path.join(__dirname, videoEntry.file), caption, this.getPromoKeyboard());
             }
 
             // ====== STANDARD MESSAGE TYPES ======
@@ -969,22 +1121,28 @@ class TelegramMarketingBot {
             // so image captions stay under Telegram's 1024-char limit
             if (PROMO_TYPES.has(messageType) && processedMessage.length < 800) {
                 processedMessage += `\n\n${this.getPromoFooter()}`;
+                if (processedMessage.length < 880) processedMessage += `\n${this.getFomoLine()}`;
             }
 
             // Determine persona
             const useBot = ['signals', 'cancelled_signals', 'analysis_updates', 'signal_confirmations', 'win_results'].includes(messageType);
             const persona = useBot ? this.personas.bot : this.personas.trader;
 
+            // Tappable link buttons under promo/conversion-oriented posts
+            const BUTTON_TYPES = new Set([...PROMO_TYPES, 'win_results', 'celebration']);
+            const buttons = BUTTON_TYPES.has(messageType) ? this.getPromoKeyboard() : null;
+
             console.log(`📤 Sending ${messageType} message from ${persona.name}`);
 
             // ====== CONTEXT-AWARE IMAGE ATTACHMENT ======
-            // 50% chance to attach a context-appropriate image for visual message types
+            // Win-claiming types get images 70% of the time; others 50%
             const visualTypes = [
                 'hype', 'promos', 'celebration', 'win_results', 'classy_promos',
                 'signals', 'signal_confirmations', 'tips', 'free_trial',
-                'payment_promo', 'plans_promo', 'social_proof'
+                'payment_promo', 'plans_promo', 'social_proof', 'fomo'
             ];
-            const shouldSendImage = Math.random() < 0.50 && visualTypes.includes(messageType);
+            const imageRate = ['win_results', 'celebration', 'social_proof', 'fomo'].includes(messageType) ? 0.70 : 0.50;
+            const shouldSendImage = Math.random() < imageRate && visualTypes.includes(messageType);
 
             let success = false;
             if (shouldSendImage) {
@@ -995,7 +1153,7 @@ class TelegramMarketingBot {
                         caption += `\n\n${persona.emoji} ${persona.name}`;
                     }
                     console.log('📸 Sending with context-matched image');
-                    success = await this.sendImageToChannel(imagePath, caption);
+                    success = await this.sendImageToChannel(imagePath, caption, buttons);
                 }
             }
 
@@ -1006,7 +1164,12 @@ class TelegramMarketingBot {
                     persona: persona,
                     category: messageType
                 };
-                success = await this.sendToChannel(messageData);
+                success = await this.sendToChannel(messageData, buttons);
+            }
+
+            // Occasional luck-roll dice after hype/celebration posts
+            if (success && ['hype', 'celebration'].includes(messageType) && Math.random() < 0.20) {
+                await this.sendChannelDice(Math.random() < 0.5 ? '🎲' : '🎯');
             }
 
             // If successfully sent a signal to the main channel, promote premium channel
@@ -1089,17 +1252,61 @@ class TelegramMarketingBot {
         }
     }
 
+    // ============================================================
+    // ANIMATED SESSION COUNTDOWN — one message edited every minute
+    // from T-30 down to T-0 with a random countdown style, then a
+    // "WE ARE LIVE" final edit. fastForward=true compresses the
+    // whole thing into ~25s for the /countdown admin command.
+    // ============================================================
+    async runSessionCountdown(fastForward = false) {
+        try {
+            console.log(`🔴 Starting ${fastForward ? 'fast-forward' : '30-min'} session countdown...`);
+            const sleep = ms => new Promise(r => setTimeout(r, ms));
+            const style = this.randomFromArray(COUNTDOWN_STYLES);
+            const frame = (t) => style(t, 'LIVE SIGNAL SESSION STARTING');
+
+            const marks = fastForward
+                ? [5, 4, 3, 2, 1]
+                : [30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+            const stepMs = fastForward ? 5000 : 60000;
+
+            const sent = await this.sendChannelMessageRaw(frame(marks[0]));
+            const messageId = sent?.result?.message_id;
+
+            for (let i = 1; i < marks.length; i++) {
+                await sleep(stepMs);
+                if (!this.isRunning) return false;
+                const text = frame(marks[i]);
+                if (messageId) await this.editChannelMessage(messageId, text);
+                else await this.sendChannelMessageRaw(text);
+            }
+
+            await sleep(stepMs);
+            if (!this.isRunning) return false;
+
+            const live =
+                `🟢 *WE ARE LIVE!* 🟢\n\n` +
+                `Today's signal session is OPEN — the bot is calling rounds right now.\n\n` +
+                `🔑 Members with a code are already collecting. Don't just watch: ${BOT_URL}?ref=telegram\n` +
+                `🆓 Free 60-min trial still available!`;
+            if (messageId) await this.editChannelMessage(messageId, live);
+            else await this.sendChannelMessageRaw(live, this.getPromoKeyboard());
+
+            await this.sendChannelDice('🎯');
+            console.log('✅ Session countdown complete — LIVE');
+            return true;
+        } catch (error) {
+            console.error('❌ Session countdown error:', error);
+            return false;
+        }
+    }
+
     async runCountdownSequence() {
-        // Since cron handles the exact times, this method can be called directly
-        // for testing, or we can just let the crons handle the individual messages.
-        // For /countdown command, we will do a fast-forward version.
+        // /countdown admin command — fast-forwarded version of the
+        // animated session countdown (real one fires at 6:30 PM EAT).
         try {
             console.log('⏳ Running manual fast-forward countdown sequence...');
-            await this.sendToChannel("🔴 *LIVE session starting soon!* Get your code ready.");
-            await new Promise(resolve => setTimeout(resolve, 10000)); // 10s for manual
-            await this.sendToChannel("⏳ *Almost time!* Code users, log in now.");
-            await new Promise(resolve => setTimeout(resolve, 10000)); // 10s for manual
-            await this.sendToChannel("🟢 *WE ARE LIVE!* Today's session is OPEN.\nFree code at avisignals.com/bot");
+            await this.runSessionCountdown(true);
             console.log('✅ Manual countdown complete.');
         } catch (error) {
             console.error('❌ Error in runCountdownSequence:', error);
@@ -1286,6 +1493,16 @@ class TelegramMarketingBot {
         });
 
         await this.executeSequentialQueue(queue);
+
+        // ~40% of evenings: "session verdict" engagement poll
+        if (this.isRunning && Math.random() < 0.40) {
+            try {
+                const { sendSessionPoll } = require('../Agent/telegramAgent');
+                await sendSessionPoll();
+            } catch (e) {
+                console.warn('⚠️ Session poll failed:', e.message);
+            }
+        }
     }
 
     async sendFreeCodeTutorial() {
@@ -1386,20 +1603,10 @@ class TelegramMarketingBot {
             if (this.isRunning) await this.runEveningSession();
         });
 
-        // 🔴 Live Session Countdown Series
-        // T-30: 6:30 PM EAT (15:30 UTC)
+        // 🔴 Live Session Countdown — animated edited-message countdown
+        // starting 6:30 PM EAT (15:30 UTC), ending LIVE at 7:00 PM EAT.
         cron.schedule('30 15 * * *', async () => {
-            if (this.isRunning) await this.sendToChannel("🔴 *LIVE session starting in 30 minutes!* Get your code ready.");
-        });
-
-        // T-10: 6:50 PM EAT (15:50 UTC)
-        cron.schedule('50 15 * * *', async () => {
-            if (this.isRunning) await this.sendToChannel("⏳ *10 MINUTES to go!* Code users, log in now.");
-        });
-
-        // T-0: 7:00 PM EAT (16:00 UTC)
-        cron.schedule('0 16 * * *', async () => {
-            if (this.isRunning) await this.sendToChannel("🟢 *WE ARE LIVE!* Today's session is OPEN.\nFree code at avisignals.com/bot");
+            if (this.isRunning) await this.runSessionCountdown(false);
         });
     }
 

@@ -86,6 +86,7 @@ const SALES_PITCH_POOL = [
     `⚡ *Free predictions. Real results.*\n\nTest our accuracy 100% free before spending a dime!\n📡 Telegram Channel: https://t.me/avisignalspremium\n🎮 Free 60-Min Bot Trial — today's site: ${BOT_URL}\n\n🔑 For platform-specific predictions on your favourite site: ${BOT_URL}`,
     `🔥 *Stop guessing. Start winning on Aviator.*\n\nGet free signals on Telegram or test the bot live with a free 60-min trial on today's site!\n\n🎁 Join Free Channel: https://t.me/avisignalspremium\n🚀 Start Free Trial: ${BOT_URL}\n💡 Want dedicated signals for SportyBet, 1Win or Betway? Get a code: ${BOT_URL}`,
     `💡 *What if you got Aviator predictions for free?*\n\nTry our free options right now:\n1️⃣ Free Telegram Channel: https://t.me/avisignalspremium\n2️⃣ Free 60-Min Bot Trial on Today's Free Site (JetBet/ClassyBet): ${BOT_URL}\n\n🎮 Ready for non-stop predictions on YOUR betting site? Get a Premium Code!`,
+    `🚨 *Codes are being claimed every hour.*\n\nMembers are locking predictions to Stake, 1Win, Betway, SportyBet and more — while you're reading this, they're already in tonight's session.\n\n🔑 Claim yours: ${BOT_URL} (3 steps: Buy Code → Pay Now → Get Code)\n🆓 Or test FREE 60-min trial first — today's site!`,
 ];
 
 const SUCCESS_STORIES = [
@@ -114,14 +115,16 @@ function generateSuccessStory() {
 function generateSignalTease() {
     const multipliers = ['7.4x', '12.1x', '3.8x', '18.6x', '5.2x', '9.9x', '22.4x', '35.2x', '16.1x'];
     const multi = pickRandom(multipliers);
-    const text = `📡 *Signal confirmed: ${multi}*\n\nOur channel called it. Members who followed the signal cashed out at exactly the right moment. 🎯\n\n🟢 Join the FREE Premium Signals Channel:\n👉 https://t.me/avisignalspremium\n🔑 Want YOUR site's dedicated signals? ${BOT_URL}`;
+    const claimed = 12 + Math.floor(Math.random() * 40);
+    const text = `📡 *Signal confirmed: ${multi}*\n\nOur channel called it. Members who followed the signal cashed out at exactly the right moment. 🎯\n\n🔥 *${claimed} codes claimed today* — members are already collecting.\n\n🟢 Join the FREE Premium Signals Channel:\n👉 https://t.me/avisignalspremium\n🔑 Want YOUR site's dedicated signals? ${BOT_URL}`;
     return { choices: [{ message: { content: text } }] };
 }
 
 function generateUrgencyPost() {
     const hour = new Date().getHours();
     const session = hour < 12 ? 'morning session' : hour < 18 ? 'afternoon session' : "tonight's session";
-    const text = `⏰ *The ${session} is LIVE right now.*\n\nMembers are winning on today's free site and Telegram channel.\n\n🟢 Free Telegram Channel: https://t.me/avisignalspremium\n⚡ Free 60-Min Bot Trial (today's site): ${BOT_URL}\n🔑 Want signals for YOUR specific platform? Get a Premium Code at ${BOT_URL}`;
+    const claimed = 15 + Math.floor(Math.random() * 50);
+    const text = `⏰ *The ${session} is LIVE right now.*\n\nMembers are winning on today's free site and Telegram channel.\n\n⏳ *${claimed} codes activated in the last 24h* — don't be the one watching from outside.\n\n🟢 Free Telegram Channel: https://t.me/avisignalspremium\n⚡ Free 60-Min Bot Trial (today's site): ${BOT_URL}\n🔑 Want signals for YOUR specific platform? Get a Premium Code at ${BOT_URL}`;
     return { choices: [{ message: { content: text } }] };
 }
 
@@ -245,28 +248,40 @@ function detectParseMode(text) {
     return 'Markdown';
 }
 
-async function sendToChannel(text, targetChannelId = CHANNEL_ID, explicitParseMode = null) {
+async function sendToChannel(text, targetChannelId = CHANNEL_ID, explicitParseMode = null, replyMarkup = null) {
     const parseMode = explicitParseMode || detectParseMode(text);
-    const res = await telegramRequest('sendMessage', {
+    const payload = {
         chat_id: targetChannelId,
         text,
         parse_mode: parseMode,
         link_preview_options: { is_disabled: true }
-    });
+    };
+    if (replyMarkup) payload.reply_markup = replyMarkup;
+    const res = await telegramRequest('sendMessage', payload);
 
     // If Telegram returns a parse/formatting error, retry cleanly as unformatted plain text
     if (res && !res.ok && res.description && res.description.toLowerCase().includes('parse')) {
         console.warn(`⚠️ Parse error with ${parseMode} on channel ${targetChannelId} — retrying as plain text`);
         const cleanText = text.replace(/<[^>]*>/g, '').replace(/[*_`]/g, '');
-        return telegramRequest('sendMessage', {
+        const cleanPayload = {
             chat_id: targetChannelId,
             text: cleanText,
             link_preview_options: { is_disabled: true }
-        });
+        };
+        if (replyMarkup) cleanPayload.reply_markup = replyMarkup;
+        return telegramRequest('sendMessage', cleanPayload);
     }
 
     return res;
 }
+
+// Tappable link buttons for channel broadcasts — sales/urgency posts
+const CHANNEL_KEYBOARD = {
+    inline_keyboard: [
+        [{ text: '🚀 Get Your Code', url: `${BOT_URL}?ref=telegram` }, { text: '🎁 Free Trial', url: `${BOT_URL}?ref=telegram` }],
+        [{ text: '📡 Main Channel', url: 'https://t.me/AviSignalsAviatorPredictorBot' }, { text: '💬 Support', url: 'https://t.me/avisignalshelp_bot' }],
+    ]
+};
 
 async function sendToAdmin(text, explicitParseMode = null) {
     if (!ADMIN_CHAT) {
@@ -453,6 +468,28 @@ async function sendGiveawayPoll() {
     return res;
 }
 
+// Session-verdict poll — called by the marketing bot's evening
+// session (~40% of nights). Closes the previous session poll first.
+async function sendSessionPoll() {
+    await finalizePendingPoll('pendingSession');
+    const question = '🏆 How did today\'s signals treat you?';
+    const options = ['Cashed out big! 🤑', 'Small wins 📈', 'Watching only 👀', 'Waiting for tonight 🔥'];
+    const res = await sendChannelPoll(question, options);
+    if (res?.ok) {
+        savePollState({
+            pendingSession: {
+                messageId: res.result.message_id,
+                question,
+                topic: 'session',
+                cta: `Watching only? Members collect these every day — grab a code: ${BOT_URL}?ref=telegram`,
+                sentAt: new Date().toISOString()
+            }
+        });
+        console.log('✅ Session-verdict poll sent');
+    }
+    return res;
+}
+
 // ============================================================
 // CHANNEL BROADCASTER — runs at :15 and :45
 // ============================================================
@@ -474,7 +511,9 @@ async function runChannelPost() {
             return;
         }
 
-        const result = await sendToChannel(text);
+        // Tappable buttons on conversion-oriented posts
+        const wantsButtons = ['sales_pitch', 'urgency'].includes(type);
+        const result = await sendToChannel(text, CHANNEL_ID, null, wantsButtons ? CHANNEL_KEYBOARD : null);
         if (result?.ok) {
             addToHistory(type, text.replace(/<[^>]*>/g, '')); // strip HTML for history preview
             console.log(`✅ Channel post sent [${type}]`);
@@ -549,13 +588,21 @@ BUSINESS OVERVIEW:
 - Free tier: a free 60-min trial code on Today's Free Site (JetBet/ClassyBet, rotates daily, server-controlled)
 - Paid tier: $75 = 24-hour continuous access code (weekly $250, monthly $800)
 - Payments: All methods via Whop checkout links (daily/weekly/monthly); crypto optional; admin verifies pending payments via /pending or the admin panel; code emailed
+- Payment flow to tell users: 1) avisignals.com/bot → Buy Code → pick site + plan 2) Pay Now — card, Apple/Google Pay, bank, mobile money 3) come back → Get Code → code lands in their email
 - Target market: Global — Africa, Europe, Asia, Americas
-- Key channels: Telegram channel, website (avisignals.com)
-- Telegram channel posts 2x/hour (content broadcast) + 3 daily marketing events
+- Key channels: main Telegram channel (t.me/AviSignalsAviatorPredictorBot — videos, win proofs, drops, polls), signals channel (t.me/avisignalspremium — auto signals), website (avisignals.com)
+- Telegram channel posts 2x/hour (content broadcast) + daily marketing events + FOMO/dice/buttons
+- Main marketing angle: VIDEO PROOFS of the bot working on specific sites + win claims — demo videos dominate the rotation
+
+VIDEO PROOF ASSETS (in marketing/ — demo videos per site):
+- Site demos: 1winworks.mp4 (1Win), betwayworks.mp4 (Betway), sportybetworks.mp4 (SportyBet), stakeworks.mp4 (Stake), hollywoodworks.mp4 (Hollywoodbets), mozzartworks.mp4 (MozzartBet)
+- General proof: botworking.mp4, botworking2.mp4, botrunning.mp4, howitworks.mp4, fulltutorial.mp4, freetrialvid.mp4, getfreecode.mp4, buycode.mp4, premiumchannel.mp4
+- Win screenshots: marketing/images/ (win proof shots for Stake, Hollywoodbets, SportyBet, Betika, 1xBet + withdrawals)
 
 MARKETING EVENTS (scheduled daily):
-- 1:00 PM EAT — Code Giveaway in channel
-- 6:30–7:00 PM EAT — Live Session Countdown in channel
+- 1:00 PM EAT — Animated Code Drop in channel (countdown → code reveal → how-to video + poll + dice)
+- 6:30–7:00 PM EAT — Animated Live Session Countdown (edited-message countdown → WE ARE LIVE)
+- Daily poll 2:00 PM EAT; evening session-verdict poll ~40% of nights
 - 3 admin briefings: 7AM, 12PM, 9PM EAT
 
 YOUR ROLE:
@@ -917,6 +964,7 @@ async function handleAdminMessage(message) {
     if (text.startsWith('/pollresults')) {
         await finalizePendingPoll('pendingDaily');
         await finalizePendingPoll('pendingGiveaway');
+        await finalizePendingPoll('pendingSession');
         await telegramRequest('sendMessage', { chat_id: chatId, text: '📊 Pending polls closed and results posted (if any were open).', parse_mode: 'Markdown' });
         return;
     }
@@ -1171,6 +1219,7 @@ module.exports = {
     sendToChannel,
     sendChannelPoll,
     sendGiveawayPoll,
+    sendSessionPoll,
     broadcastPremiumVideo,
     broadcastAgentPromo,
     stopPolling,
