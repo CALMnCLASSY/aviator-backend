@@ -17,11 +17,18 @@ const COUNTRY_TAGS = [
 // gets a clear next step with a trackable ?ref=telegram link.
 const BOT_URL = 'https://avisignals.com/bot';
 const PROMO_CTAS = [
-    `🔑 Want non-stop predictions for YOUR site? Get a code: ${BOT_URL}?ref=telegram`,
-    `🆓 New here? Start the FREE 60-min bot trial on today's site: ${BOT_URL}?ref=telegram`,
-    `💎 Premium codes from $75 — 24h access on YOUR platform: ${BOT_URL}?ref=telegram`,
-    `🌍 Playing on a different site? There's a code for it: ${BOT_URL}?ref=telegram`,
+    `🔑 Want non-stop predictions for YOUR site? Tap *Get Your Code* below 👇`,
+    `🆓 New here? Tap *Free Trial* below for a 60-min bot session on today's site 👇`,
+    `💎 Premium codes from $75 — 24h access on YOUR platform — buttons below 👇`,
+    `🌍 Playing on a different site? There's a code for it — buttons below 👇`,
 ];
+
+// Message types that get a random proof video follow-up (these used to
+// carry a "watch the bot" link button — now the video is sent instead)
+const VIDEO_FOLLOW_TYPES = new Set([
+    'classy_promos', 'promos', 'free_trial', 'payment_promo',
+    'plans_promo', 'win_results', 'celebration', 'fomo'
+]);
 
 // Message types that get the CTA + country-tag footer
 const PROMO_TYPES = new Set([
@@ -91,13 +98,13 @@ class TelegramMarketingBot {
         this.channelTemplateIndex = 0;
         this.channelTemplates = [
             // Template 1: Global Reach & Available Countries
-            `🚀 *AVIATOR PREDICTOR - NOW AVAILABLE GLOBALLY!* 🌍\n\nDid you know our AI-powered signals work across multiple countries with localized payment support? Stop losing and start winning today!\n\n✅ *Supported Regions & Currencies:*\n🇪🇺 Europe: Euro (€), GBP (£), PLN (zł), RON (lei), SEK (kr), TRY (₺)\n🌍 Middle East: AED, SAR, QAR\n🌎 Americas: USD ($), CAD (C$), BRL (R$), MXN ($), COP ($), CLP ($)\n🌍 Africa: KES (KSh), NGN (₦), ZAR (R), GHS (GH₵), TZS (TSh) ...and more!\n\n🎯 We sync directly with the Aviator algorithms in your region.\n🔒 Secure payments. 100% automated activation.\n\n👉 *Get your 24H Activation Code Now:* avisignals.com\n💬 Need help? Contact Admin: https://t.me/avisignalshelp_bot\n\n#AviatorSignals #AviatorPredictor #MakeMoneyOnline #StakeAviator #1WinAviator`,
+            `🚀 *AVIATOR PREDICTOR - NOW AVAILABLE GLOBALLY!* 🌍\n\nDid you know our AI-powered signals work across multiple countries with localized payment support? Stop losing and start winning today!\n\n✅ *Supported Regions & Currencies:*\n🇪🇺 Europe: Euro (€), GBP (£), PLN (zł), RON (lei), SEK (kr), TRY (₺)\n🌍 Middle East: AED, SAR, QAR\n🌎 Americas: USD ($), CAD (C$), BRL (R$), MXN ($), COP ($), CLP ($)\n🌍 Africa: KES (KSh), NGN (₦), ZAR (R), GHS (GH₵), TZS (TSh) ...and more!\n\n🎯 We sync directly with the Aviator algorithms in your region.\n🔒 Secure payments. 100% automated activation.\n\n👉 *Get your 24H Activation Code Now — buttons below* 👇\n\n#AviatorSignals #AviatorPredictor #MakeMoneyOnline #StakeAviator #1WinAviator`,
 
             // Template 2: Supported Betting Sites
-            `🎰 *PLAY AVIATOR? WE SUPPORT YOUR FAVORITE SITE!* 🎰\n\nOur bot connects to the exact game environment of your betting platform to give you precise cash-out signals.\n\n✅ *Works Perfectly On:*\n🔸 Betano • Stake • 1xBet • SportyBet\n🔸 Unibet • LeoVegas • 888casino\n🔸 Pin-Up • Melbet • Betway • Roobet\n🔸 MozzartBet • Betika • BetWinner\n🔸 ...and over 30+ other global platforms!\n\nDon't bet blind. Let our AI do the heavy lifting. Pick your site, enter your activation code, and wait for the signal! 📈💸\n\n👉 *Choose your site & start winning:* avisignals.com\n🔥 Join thousands of profitable players today.\n\n#AviatorSignals #AviatorPredictor #StakeAviator #1WinAviator #CrashGame`,
+            `🎰 *PLAY AVIATOR? WE SUPPORT YOUR FAVORITE SITE!* 🎰\n\nOur bot connects to the exact game environment of your betting platform to give you precise cash-out signals.\n\n✅ *Works Perfectly On:*\n🔸 Betano • Stake • 1xBet • SportyBet\n🔸 Unibet • LeoVegas • 888casino\n🔸 Pin-Up • Melbet • Betway • Roobet\n🔸 MozzartBet • Betika • BetWinner\n🔸 ...and over 30+ other global platforms!\n\nDon't bet blind. Let our AI do the heavy lifting. Pick your site, enter your activation code, and wait for the signal! 📈💸\n\n👉 *Choose your site & start winning — buttons below* 👇\n🔥 Join thousands of profitable players today.\n\n#AviatorSignals #AviatorPredictor #StakeAviator #1WinAviator #CrashGame`,
 
             // Template 3: Proof of Win / Urgency
-            `💥 *BOOM!* Another massive 75x multiplier accurately predicted! 🎯\n\nUsers who activated their bot today are already swimming in profits. What are you waiting for?\n\n✅ Global Support (Europe, Middle East, Africa, Americas)\n✅ Works on Stake, Betano, 1xBet, Unibet & more!\n✅ Pay with ANY method — Card, Apple Pay, Google Pay, Bank, Mobile Money or Crypto\n\n🔐 *Claim your code in 3 steps:*\n1️⃣ avisignals.com/bot → Buy Code → pick site + plan\n2️⃣ Pay Now → any method works\n3️⃣ Come back → tap Get Code → code lands in your email ⚡\n\nStop guessing. Start predicting.\n👉 *Activate your bot here:* avisignals.com\n\n#AviatorSignals #AviatorPredictor #WinBig #CrashGame`
+            `💥 *BOOM!* Another massive 75x multiplier accurately predicted! 🎯\n\nUsers who activated their bot today are already swimming in profits. What are you waiting for?\n\n✅ Global Support (Europe, Middle East, Africa, Americas)\n✅ Works on Stake, Betano, 1xBet, Unibet & more!\n✅ Pay with ANY method — Card, Apple Pay, Google Pay, Bank, Mobile Money or Crypto\n\n🔐 *Claim your code in 3 steps:*\n1️⃣ Tap *Get Code* below → pick site + plan\n2️⃣ Pay Now → any method works\n3️⃣ Come back → tap Get Code → code lands in your email ⚡\n\nStop guessing. Start predicting.\n👉 *Activate your bot — buttons below* 👇\n\n#AviatorSignals #AviatorPredictor #WinBig #CrashGame`
         ];
 
         // Image and video queues for fair rotation (no repeats until all used)
@@ -339,7 +346,7 @@ class TelegramMarketingBot {
             return {
                 signals: ["🚀 Free Signal: Next round looking hot at x3.2 ✅"],
                 tips: ["📊 Pro Tip: Always split stake between low (x2) and high (x10) odds."],
-                promos: ["💜 Visit avisignals.com for premium predictions ✅"]
+                promos: ["💜 Premium predictions — tap the buttons below 👇 ✅"]
             };
         }
     }
@@ -421,7 +428,7 @@ class TelegramMarketingBot {
 
         // 15% chance to add admin contact for non-win messages
         if (category !== 'win_results' && Math.random() < 0.15) {
-            processedMessage += '\n\n💬 Questions? Contact admin: https://t.me/avisignalshelp_bot';
+            processedMessage += '\n\n💬 Questions? Tap *Support* below 👇';
         }
 
         return processedMessage;
@@ -728,7 +735,7 @@ class TelegramMarketingBot {
     }
 
     // ====== MESSAGE EDIT — powers the live countdown ======
-    async editChannelMessage(messageId, text) {
+    async editChannelMessage(messageId, text, buttons = null) {
         try {
             const safeText = (text || '').replace(/avisignalshelp_bot/g, 'avisignalshelp\\_bot');
             const payload = {
@@ -737,6 +744,7 @@ class TelegramMarketingBot {
                 text: safeText,
                 parse_mode: 'Markdown'
             };
+            if (buttons) payload.reply_markup = buttons;
 
             if (process.env.TELEGRAM_DRY_RUN === '1') {
                 console.log(`🧪 [DRY-RUN] editMessageText(${messageId}) → ${safeText.slice(0, 300).replace(/\n/g, ' ⏎ ')}`);
@@ -794,16 +802,33 @@ class TelegramMarketingBot {
             ],
             [
                 [{ text: '🔑 Unlock Premium — from $75', url: `${BOT_URL}?ref=telegram` }],
-                [{ text: '🎥 Watch the Bot Win', url: MAIN_CHANNEL_URL }, { text: '🎁 Free Trial', url: `${BOT_URL}?ref=telegram` }],
+                [{ text: '🎁 Free Trial', url: `${BOT_URL}?ref=telegram` }, { text: '💬 Support', url: SUPPORT_URL }],
             ],
             [
-                [{ text: '🚀 Activate Now', url: `${BOT_URL}?ref=telegram` }, { text: '🎥 Proof Videos', url: MAIN_CHANNEL_URL }],
-                [{ text: '💬 Talk to Admin', url: SUPPORT_URL }],
+                [{ text: '🚀 Activate Now', url: `${BOT_URL}?ref=telegram` }],
+                [{ text: '📡 Signals Channel', url: SIGNALS_CHANNEL_URL }, { text: '💬 Talk to Admin', url: SUPPORT_URL }],
             ],
         ];
         const kb = { inline_keyboard: layouts[this.keyboardIndex % layouts.length] };
         this.keyboardIndex++;
         return kb;
+    }
+
+    // ====== RANDOM PROOF VIDEO ======
+    // Replaces the old "watch the bot win" link button — posts one random
+    // bot-working video with a short caption after promo/win posts.
+    async sendRandomProofVideo() {
+        const videoEntry = this.getNextVideo();
+        if (!videoEntry) return false;
+        const videoPath = path.join(__dirname, videoEntry.file);
+        if (!fs.existsSync(videoPath)) return false;
+        const captions = [
+            `🎥 *The bot in action* — this is what members see every session 🤖`,
+            `🎥 *Proof, not promises* — the bot calling rounds live 💰`,
+            `🤖 *Watch it call the round* — entry, cashout, win. Every day. 🎯`,
+        ];
+        const caption = captions[Math.floor(Math.random() * captions.length)];
+        return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
     }
 
     // ====== DICE / LUCK ANIMATION ======
@@ -897,16 +922,16 @@ class TelegramMarketingBot {
                 `🏆 *FREE TRIAL CODE — ${siteName.toUpperCase()}* 🎁\n\n` +
                 `🔑 Code: \`${freeCode}\`\n\n` +
                 `✅ Works on *${siteName}* — today's free trial site\n` +
-                `👉 Activate it now: ${BOT_URL}?ref=telegram\n\n` +
+                `👉 Activate it now — tap *Get Your Code* below 👇\n\n` +
                 `💎 Playing on a different site? Premium codes unlock non-stop signals on YOUR platform — from $75.`;
-            if (messageId) await this.editChannelMessage(messageId, reveal);
-            else await this.sendChannelMessageRaw(reveal);
+            if (messageId) await this.editChannelMessage(messageId, reveal, this.getPromoKeyboard());
+            else await this.sendChannelMessageRaw(reveal, this.getPromoKeyboard());
 
             // How-to-redeem video + giveaway poll + lucky dice
             const videoPath = path.join(__dirname, 'getfreecode.mp4');
             if (fs.existsSync(videoPath)) {
                 await this.sendVideoToChannel(videoPath,
-                    `🎥 *How to redeem your FREE code* — takes under a minute!\n\n👉 ${BOT_URL}?ref=telegram`,
+                    `🎥 *How to redeem your FREE code* — takes under a minute!\n\n👉 Tap the buttons below 👇`,
                     this.getPromoKeyboard());
             }
             try {
@@ -1062,7 +1087,7 @@ class TelegramMarketingBot {
 
                 // Get caption based on video category
                 const captionPool = this.messagePool[videoEntry.caption_type] || this.messagePool['marketing_video'] || [
-                    "🎥 Watch and learn how to WIN BIG! 🚀\n\n💎 Visit avisignals.com for premium signals!\n🆓 FREE TRIAL available now!"
+                    "🎥 Watch and learn how to WIN BIG! 🚀\n\n💎 Premium signals — buttons below 👇\n🆓 FREE TRIAL available now!"
                 ];
                 let caption = this.processMessage(this.randomFromArray(captionPool), videoEntry.caption_type);
                 // Rotating CTA + country tags on video promos (1024-char caption limit)
@@ -1090,8 +1115,7 @@ class TelegramMarketingBot {
                 const caption = `🎥 *AviSignals working LIVE on ${rotation.site}!* 🏆\n\n` +
                     `Watch the bot call real rounds on ${rotation.site} — exact predictions, real cashouts. ` +
                     `A premium code locks the same signals to YOUR platform.\n\n` +
-                    `👉 Get your code: ${BOT_URL}?ref=telegram\n` +
-                    `🆓 Or test the FREE 60-min trial first!\n\n${this.getFomoLine()}`;
+                    `👉 Get your code or free trial — buttons below 👇\n\n${this.getFomoLine()}`;
 
                 console.log(`🎥 Sending site demo: ${videoEntry.file} (${rotation.site})`);
                 return await this.sendVideoToChannel(path.join(__dirname, videoEntry.file), caption, this.getPromoKeyboard());
@@ -1128,9 +1152,9 @@ class TelegramMarketingBot {
             const useBot = ['signals', 'cancelled_signals', 'analysis_updates', 'signal_confirmations', 'win_results'].includes(messageType);
             const persona = useBot ? this.personas.bot : this.personas.trader;
 
-            // Tappable link buttons under promo/conversion-oriented posts
-            const BUTTON_TYPES = new Set([...PROMO_TYPES, 'win_results', 'celebration']);
-            const buttons = BUTTON_TYPES.has(messageType) ? this.getPromoKeyboard() : null;
+            // Tappable link buttons under every post — links were removed
+            // from message bodies, so buttons carry all redirects now
+            const buttons = this.getPromoKeyboard();
 
             console.log(`📤 Sending ${messageType} message from ${persona.name}`);
 
@@ -1172,6 +1196,13 @@ class TelegramMarketingBot {
                 await this.sendChannelDice(Math.random() < 0.5 ? '🎲' : '🎯');
             }
 
+            // Proof videos replaced the old "watch the bot" link buttons:
+            // after conversion-oriented posts, drop one random bot-working
+            // video straight into the channel.
+            if (success && VIDEO_FOLLOW_TYPES.has(messageType)) {
+                await this.sendRandomProofVideo();
+            }
+
             // If successfully sent a signal to the main channel, promote premium channel
             if (success && (messageType === 'signals' || messageType === 'signal_confirmations') && this.channelId === (process.env.TELEGRAM_CHANNEL_ID || '-1002107223172')) {
                 setTimeout(() => {
@@ -1194,15 +1225,15 @@ class TelegramMarketingBot {
                 `✅ 24/7 Non-stop signals for 1Win, Betika, Stake, SportyBet, 1xBet & more\n` +
                 `✅ Exact Entry & Cashout Multipliers\n` +
                 `✅ Real-time Win confirmations\n\n` +
-                `👑 *Join our Telegram Signals Channel for FREE:* https://t.me/avisignalspremium\n` +
-                `🔑 *Get dedicated codes for YOUR specific betting site:* avisignals.com/bot`;
+                `👑 *Join the FREE Signals Channel — button below* 📡\n` +
+                `🔑 *Dedicated codes for YOUR specific betting site — buttons below* 👇`;
 
             if (fs.existsSync(videoPath)) {
                 console.log('🎥 Sending premium promo video (premiumchannel.mp4) to channel...');
-                return await this.sendVideoToChannel(videoPath, caption);
+                return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
             } else {
                 console.log('📢 Sending text-only premium promo to channel...');
-                return await this.sendToChannel(caption);
+                return await this.sendToChannel(caption, this.getPromoKeyboard());
             }
         } catch (error) {
             console.error('❌ Error sending premium promotion to channel:', error);
@@ -1221,18 +1252,22 @@ class TelegramMarketingBot {
                 `⚡ *Free Marketing Tools* — Get 20+ viral videos, promo banners & ready-made scripts\n` +
                 `💳 *Instant Payouts* directly to your Crypto wallet (USDT TRC20)!\n\n` +
                 `🚀 *How to Start in 60 Seconds:*\n` +
-                `1️⃣ Go to: https://avisignals.com/agent.html\n` +
+                `1️⃣ Tap *Become an Agent* below\n` +
                 `2️⃣ Choose your custom Referral Name / Code\n` +
                 `3️⃣ Copy your unique link & start sharing to make daily profits!\n\n` +
-                `👉 *Register your Agent Link now:* https://avisignals.com/agent.html\n` +
-                `💬 Questions? Contact Admin: https://t.me/avisignalshelp_bot`;
+                `👉 *Register your Agent Link — button below* 👇`;
+
+            const agentKeyboard = { inline_keyboard: [
+                [{ text: '💼 Become an Agent', url: 'https://avisignals.com/agent.html' }],
+                [{ text: '💬 Support', url: SUPPORT_URL }]
+            ]};
 
             if (fs.existsSync(imagePath)) {
                 console.log('📸 Sending Agent Program promo with agentprogram.jpg to channel...');
-                return await this.sendImageToChannel(imagePath, caption);
+                return await this.sendImageToChannel(imagePath, caption, agentKeyboard);
             } else {
                 console.log('📢 Sending text-only Agent Program promo to channel...');
-                return await this.sendToChannel(caption);
+                return await this.sendToChannel(caption, agentKeyboard);
             }
         } catch (error) {
             console.error('❌ Error sending Agent Program promotion to channel:', error);
@@ -1287,9 +1322,9 @@ class TelegramMarketingBot {
             const live =
                 `🟢 *WE ARE LIVE!* 🟢\n\n` +
                 `Today's signal session is OPEN — the bot is calling rounds right now.\n\n` +
-                `🔑 Members with a code are already collecting. Don't just watch: ${BOT_URL}?ref=telegram\n` +
+                `🔑 Members with a code are already collecting. Don't just watch — buttons below 👇\n` +
                 `🆓 Free 60-min trial still available!`;
-            if (messageId) await this.editChannelMessage(messageId, live);
+            if (messageId) await this.editChannelMessage(messageId, live, this.getPromoKeyboard());
             else await this.sendChannelMessageRaw(live, this.getPromoKeyboard());
 
             await this.sendChannelDice('🎯');
@@ -1346,15 +1381,15 @@ class TelegramMarketingBot {
             if (step.type === 'text') {
                 await this.sendChatAction('typing');
                 await new Promise(resolve => setTimeout(resolve, 2000));
-                await this.sendToChannel(step.content);
+                await this.sendToChannel(step.content, step.buttons ? this.getPromoKeyboard() : null);
             } else if (step.type === 'image') {
                 await this.sendChatAction('upload_photo');
                 await new Promise(resolve => setTimeout(resolve, 1500));
-                await this.sendImageToChannel(step.path, step.caption);
+                await this.sendImageToChannel(step.path, step.caption, step.buttons ? this.getPromoKeyboard() : null);
             } else if (step.type === 'video') {
                 await this.sendChatAction('upload_video');
                 await new Promise(resolve => setTimeout(resolve, 2000));
-                await this.sendVideoToChannel(step.path, step.caption);
+                await this.sendVideoToChannel(step.path, step.caption, step.buttons ? this.getPromoKeyboard() : null);
             }
         }
     }
@@ -1378,7 +1413,8 @@ class TelegramMarketingBot {
                 type: 'image',
                 delay: 5000,
                 path: imagePath,
-                caption: `🤖 *Make sure your bot dashboard is ready.* Get daily codes from the app and lock in your predictions.\n\n👉 Start now: avisignals.com/bot`
+                caption: `🤖 *Make sure your bot dashboard is ready.* Get daily codes from the app and lock in your predictions.\n\n👉 Tap the buttons below 👇`,
+                buttons: true
             });
         }
 
@@ -1386,7 +1422,8 @@ class TelegramMarketingBot {
         queue.push({
             type: 'text',
             delay: 15000,
-            content: this.getNextChannelTemplate()
+            content: this.getNextChannelTemplate(),
+            buttons: true
         });
 
         await this.executeSequentialQueue(queue);
@@ -1427,7 +1464,8 @@ class TelegramMarketingBot {
         queue.push({
             type: 'text',
             delay: 15000,
-            content: this.getNextChannelTemplate()
+            content: this.getNextChannelTemplate(),
+            buttons: true
         });
 
         await this.executeSequentialQueue(queue);
@@ -1482,14 +1520,16 @@ class TelegramMarketingBot {
         queue.push({
             type: 'text',
             delay: 5000,
-            content: `⏰ *Don't sleep on tomorrow's profits.* Premium codes are selling fast. Buy your 24Hr or Weekly pass tonight to be ready for the morning session!\n\n👉 Upgrade here: avisignals.com/bot.html`
+            content: `⏰ *Don't sleep on tomorrow's profits.* Premium codes are selling fast. Buy your 24Hr or Weekly pass tonight to be ready for the morning session!\n\n👉 Upgrade — buttons below 👇`,
+            buttons: true
         });
 
         // Append channel template (supported countries/currencies/sites)
         queue.push({
             type: 'text',
             delay: 15000,
-            content: this.getNextChannelTemplate()
+            content: this.getNextChannelTemplate(),
+            buttons: true
         });
 
         await this.executeSequentialQueue(queue);

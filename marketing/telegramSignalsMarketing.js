@@ -8,6 +8,8 @@ const TelegramMarketingBot = require('./telegramMarketing');
 // and polls go. Signals-channel posts funnel viewers there instead
 // of linking back to this channel itself.
 const MAIN_CHANNEL_URL = 'https://t.me/AviSignalsAviatorPredictorBot';
+const BOT_URL = 'https://avisignals.com/bot';
+const SUPPORT_URL = 'https://t.me/avisignalshelp_bot';
 const SIGNALS_SELF_LINK = /https:\/\/t\.me\/avisignalspremium/g;
 
 class TelegramSignalsMarketingBot extends TelegramMarketingBot {
@@ -22,17 +24,39 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
     }
 
     // Rotating footers pushed under result posts — each one names the
-    // site the signal was for, with a trackable ?ref=signals link.
+    // site the signal was for. Links live on the inline buttons now.
     getSignalsFooter(site) {
         const footers = [
-            `💎 Want live signals for *${site}*? Get your code: https://avisignals.com/bot?ref=signals`,
-            `🔑 *${site}* predictions unlock with a premium code: https://avisignals.com/bot?ref=signals`,
-            `🆓 No code yet? Start the FREE 60-min bot trial on today's site: https://avisignals.com/bot?ref=signals`,
-            `📡 Signals like this run 24/7 for premium members on *${site}*: https://avisignals.com/bot?ref=signals`,
-            `🎥 Watch the bot win LIVE + win proofs dropped daily — join the main channel: ${MAIN_CHANNEL_URL}`,
+            `💎 Want live signals for *${site}*? Tap *Get Your Code* below 👇`,
+            `🔑 *${site}* predictions unlock with a premium code — buttons below 👇`,
+            `🆓 No code yet? Tap *Free Trial* below for a 60-min bot session 👇`,
+            `📡 Signals like this run 24/7 for premium members on *${site}* — buttons below 👇`,
+            `🎥 Watch the bot win LIVE + daily win proofs — tap *Main Channel* below 👇`,
         ];
         this.signalsFooterIndex = (this.signalsFooterIndex || 0) + 1;
         return footers[this.signalsFooterIndex % footers.length];
+    }
+
+    // This channel must never link to itself — its keyboards funnel
+    // viewers to the MAIN channel (videos, proofs, drops) instead.
+    getPromoKeyboard() {
+        const layouts = [
+            [
+                [{ text: '🚀 Get Your Code', url: `${BOT_URL}?ref=signals` }, { text: '🎁 Free Trial', url: `${BOT_URL}?ref=signals` }],
+                [{ text: '🎥 Main Channel — Proofs & Drops', url: MAIN_CHANNEL_URL }],
+            ],
+            [
+                [{ text: '🔑 Unlock Premium — from $75', url: `${BOT_URL}?ref=signals` }],
+                [{ text: '🎥 Main Channel', url: MAIN_CHANNEL_URL }, { text: '💬 Support', url: SUPPORT_URL }],
+            ],
+            [
+                [{ text: '⚡ Activate Now', url: `${BOT_URL}?ref=signals` }, { text: '🎁 Free Trial', url: `${BOT_URL}?ref=signals` }],
+                [{ text: '💬 Talk to Admin', url: SUPPORT_URL }],
+            ],
+        ];
+        const kb = { inline_keyboard: layouts[this.keyboardIndex % layouts.length] };
+        this.keyboardIndex++;
+        return kb;
     }
 
     processMessage(message, category = null) {
