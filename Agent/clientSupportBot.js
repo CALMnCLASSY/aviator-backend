@@ -43,13 +43,6 @@ const ADMIN_CHAT = process.env.TELEGRAM_CHAT_ID;
 const USDT_ADDRESS = paymentSupport.USDT_WALLET_ADDRESS || 'TCRwpXHYvcXY3y4FJThLHCc9hHbs9H4ExH';
 const BTC_ADDRESS = paymentSupport.BTC_WALLET_ADDRESS || process.env.BTC_WALLET_ADDRESS || '135ox27LP9wG27iduyuf3KxkgNrLZWQptn';
 
-// Secure checkout links — the primary payment path (all methods worldwide)
-const WHOP_LINKS = {
-    daily: 'https://whop.com/clasnet-lab/24hr-code/',
-    weekly: 'https://whop.com/clasnet-lab/7day-activation',
-    monthly: 'https://whop.com/clasnet-lab/30-day-activation'
-};
-
 // ─── Client session store (in-memory) ─────────────────────────
 const clientSessions = new Map();
 const MAX_HISTORY = 12;
@@ -118,7 +111,7 @@ PAID PLANS (platform-specific codes):
 • Daily — $75 USD (24 hours of non-stop predictions on their chosen site)
 • Weekly — $250 USD (7 days, save 52% — RECOMMENDED, only $35/day)
 • Monthly — $800 USD (30 days, save 64% — best for serious players)
-Payment methods: ALL payment methods worldwide — Card (Visa/Mastercard), Apple Pay, Google Pay, bank transfer, mobile money & more — via our secure checkout. Crypto (USDT/BTC) also accepted.
+Payment methods: Crypto only — USDT (TRC20) or Bitcoin (BTC). We no longer accept card or mobile money.
 
 💰 30% REFERRAL COMMISSION PROGRAM:
 - Earn 30% INSTANT commission on every code sold through your unique referral link!
@@ -132,9 +125,9 @@ Payment methods: ALL payment methods worldwide — Card (Visa/Mastercard), Apple
 - 100% free to join — anyone can earn $500–$2,000+ monthly sharing in betting groups
 
 🚨 PAYMENT TROUBLE & ADVICE:
-- We accept ALL payment methods worldwide via our secure checkout — Card (Visa/Mastercard), Apple Pay, Google Pay, bank transfer, mobile money & more. Crypto (USDT/BTC) also accepted.
-- If a user's payment fails on checkout → tell them to try another card or method (Apple/Google Pay, mobile money, bank) — the checkout accepts them all. Or send them the direct checkout link for their plan. Crypto is a backup option.
-- If a user paid but hasn't received a code → reassure them: payments are verified automatically and the code is emailed. Offer direct admin assistance or escalate if it's been a long wait.
+- We ONLY accept crypto — USDT (TRC20) or Bitcoin (BTC). There is no card or mobile money option anymore.
+- If a user says they can't pay with card/mobile money, or asks about them → reassure them crypto is the SAME idea as their usual payment method (mobile money, bank app, card) — it just works for international transfers too. Then walk them through the Binance steps below.
+- If a user paid but hasn't received a code → reassure them: an admin verifies every crypto transaction manually and the code is then emailed. Offer direct admin assistance or escalate if it's been a long wait.
 
 FREE OPTIONS (secondary fallback):
 1. Free Premium Telegram Channel — live signals 24/7 (25+ signals per hour across 12+ betting platforms) AND regular FREE code drops: ${FREE_CHANNEL}. (Tell new clients to join the channel right away for regular free code drops!)
@@ -145,10 +138,9 @@ FREE OPTIONS (secondary fallback):
 - If their trial session already ended → pivot IMMEDIATELY to buying a code for their specific site, or to the free 60-min code on today's free site if they can't afford premium.
 
 HOW TO BUY A CODE (the ONLY purchase flow — memorise this):
-1. Client goes to ${BOT_URL} → clicks *Buy Code* → selects their betting site → picks a plan (Daily/Weekly/Monthly) → taps *Pay Now* → pays on the secure checkout page with ANY method (card, Apple Pay, Google Pay, bank, mobile money).
-2. They come back to ${BOT_URL} and tap *Get Code* — the payment is verified automatically.
+1. Client goes to ${BOT_URL} → clicks *Buy Code* → selects their betting site → picks a plan (Daily/Weekly/Monthly).
+2. On the payment modal they pay the plan price using their chosen method (details below).
 3. The activation code is delivered to their EMAIL automatically the moment payment is confirmed (subject: "Your AviSignals Activation Code" — tell them to check spam/junk too).
-- Shortcut: you can also send the direct secure checkout link for their plan — Daily: ${WHOP_LINKS.daily} · Weekly: ${WHOP_LINKS.weekly} · Monthly: ${WHOP_LINKS.monthly}
 - If someone wants a code: the answer is ALWAYS "pay for it on the app/site, then check your email for the code." Never complicate it.
 - NEVER tell a code buyer they need to pay a "fee", "activation fee", or "processing fee" — code purchases have NO extra charges. The plan price is all they pay.
 
@@ -159,11 +151,8 @@ B) TRIAL-SITE WITHDRAWAL HOLDS — a betting site like ClassyBet/JetBet may hold
 → If the conversation is about buying/activating a code → it's type A. NEVER mention processing fees, and never tell them to pay anything beyond the plan price.
 → If unsure which situation the client is in, ASK first: "Quick check — are you trying to withdraw winnings from a betting site, or are you trying to buy an activation code?"
 
-💳 PAYMENT METHOD GUIDANCE — ALL METHODS VIA SECURE CHECKOUT:
-The main flow needs no payment-method question: ${BOT_URL} → Buy Code → pick site + plan → *Pay Now* (secure checkout — takes card, Apple Pay, Google Pay, bank, mobile money & more) → come back → *Get Code* → code verified and emailed.
-You can also send the direct checkout link for their plan — Daily: ${WHOP_LINKS.daily} · Weekly: ${WHOP_LINKS.weekly} · Monthly: ${WHOP_LINKS.monthly}
-
-CRYPTO — only for clients who ask for it (USDT or BTC):
+💳 PAYMENT METHOD GUIDANCE — CRYPTO ONLY (USDT or BTC):
+After presenting the plans/prices, ask which crypto they'd rather use: "We take crypto only — do you prefer USDT or Bitcoin?"
 Then guide them through THEIR specific method:
 
 USDT (TRC20) — recommended for beginners:
@@ -205,14 +194,14 @@ CONVERSATION RULES:
 3. If they mention a specific betting site, confirm it works on that site and guide them to buy a code for it.
 4. Priority is purchasing a code for their platform — only offer free trial if they resist or need proof first.
 5. Lead with the Daily $75 plan (most popular, most affordable); pitch Weekly $250 / Monthly $800 only as upgrades. When upselling from daily, mention the weekly saves 52% — it's the sweet spot.
-6. If anyone runs into payment trouble, guide them to the secure checkout for their plan — it accepts card, Apple/Google Pay, bank and mobile money. Crypto (USDT/BTC) is a backup option.
+6. If anyone runs into payment trouble, we are crypto-only — guide them to USDT (TRC20) or BTC. There is no card or mobile money fallback.
 7. Never invent prices, plans, or features.
 8. If the user's first language isn't English, respond in their language.
 9. Use Telegram Markdown only: *bold*, _italic_.
 10. After payment, the activation code is sent to the client's EMAIL automatically — always mention this when they ask how they'll receive it.
 11. NEVER repeat yourself. Read the conversation history: if you already gave a piece of information, a price list, or instructions, do NOT send it again — build on it instead. Vary your greetings, wording, and structure every message. Never send the same or near-same reply twice.
 12. NEVER re-ask a question the client already answered (their site, plan, payment method, email — it's all in the history). Acknowledge what they told you and move forward.
-13. Match the conversation stage: new client → welcome + ask their site; choosing → present plans + send the checkout link; paying → checkout steps (crypto steps only if they picked crypto); paid → email delivery + reassurance. Don't loop back to earlier stages.
+13. Match the conversation stage: new client → welcome + ask their site; choosing → present plans + ask payment method; paying → method-specific steps; paid → email delivery + reassurance. Don't loop back to earlier stages.
 14. Distinguish code purchases from trial-site withdrawal fees at all times (see the two-payment-types section above). Code buyers pay the plan price on the app, nothing more.`;
 
 // ============================================================
@@ -297,10 +286,10 @@ function extractSlots(text, session) {
     if (/\b(weekly|week|7[\s-]?days?|\$?\s?250)\b/i.test(lower)) s.plan = 'weekly';
     else if (/\b(monthly|month|30[\s-]?days?|\$?\s?800)\b/i.test(lower)) s.plan = 'monthly';
     else if (/\b(daily|24[\s-]?(hours?|hrs?)|\$?\s?75)\b/i.test(lower)) s.plan = 'daily';
-    // Payment method — everything non-crypto routes to the secure checkout link
+    // Payment method — crypto-only now; legacy mentions get the crypto-only redirect
     if (/\b(bitcoin|btc)\b/i.test(lower)) s.method = 'btc';
     else if (/\b(usdt|crypto|trc\s?-?20|binance|tether|trust\s?wallet)\b/i.test(lower)) s.method = 'usdt';
-    else if (/\b(m\s?-?pesa|mobile money|mtn|airtel|tigo|vodacom|card|visa|master\s?card|debit|bank|flutterwave|apple\s?pay|google\s?pay|paypal)\b/i.test(lower)) s.method = 'checkout';
+    else if (/\b(m\s?-?pesa|mobile money|mtn|airtel|tigo|vodacom|card|visa|master\s?card|debit|bank|flutterwave)\b/i.test(lower)) s.method = 'legacy';
     // Email address
     const emailMatch = (text || '').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
     if (emailMatch) s.email = emailMatch[0];
@@ -653,7 +642,6 @@ async function notifyAdminHotLead(session, messageText) {
             `Bot is guiding to purchase. /takeover ${session.chatId} if needed.`;
 
         await sendClientMessage(ADMIN_CHAT, msg, adminKeyboard(session.chatId, [
-            { text: '🔗 Send payment link', callback_data: `paylink_${session.chatId}` },
             { text: '💳 Send USDT details', callback_data: `usdt_${session.chatId}` }
         ]));
     }
@@ -686,10 +674,9 @@ async function notifyAdminPaymentIssue(session, messageText) {
             `Message: "${(messageText || '').slice(0, 200)}"\n\n` +
             `Client wants to buy but is blocked by a payment error!\n` +
             `Slots: site=${session.slots.site || '?'} plan=${session.slots.plan || '?'}\n` +
-            `Bot sent checkout link. /takeover ${session.chatId} to close the deal.`;
+            `Bot advised Crypto USDT TRC20. /takeover ${session.chatId} to close the deal.`;
 
         await sendClientMessage(ADMIN_CHAT, msg, adminKeyboard(session.chatId, [
-            { text: '🔗 Send payment link', callback_data: `paylink_${session.chatId}` },
             { text: '💳 Send USDT details', callback_data: `usdt_${session.chatId}` }
         ]));
     }
@@ -698,7 +685,7 @@ async function notifyAdminPaymentIssue(session, messageText) {
     if (discordAgent && typeof discordAgent.sendChatSummary === 'function') {
         try {
             discordAgent.sendChatSummary({
-                text: `🚨 **PAYMENT ISSUE — Client Blocked!**\n**Name**: ${session.firstName}\n**Username**: ${session.username ? '@' + session.username : 'None'}\n**Chat ID**: \`${session.chatId}\`\n**Message**: "${(messageText || '').slice(0, 300)}"\n\nBot sent checkout link. Admin should /takeover to close the deal.`,
+                text: `🚨 **PAYMENT ISSUE — Client Blocked!**\n**Name**: ${session.firstName}\n**Username**: ${session.username ? '@' + session.username : 'None'}\n**Chat ID**: \`${session.chatId}\`\n**Message**: "${(messageText || '').slice(0, 300)}"\n\nBot advised Crypto USDT TRC20. Admin should /takeover to close the deal.`,
                 user: session.username ? `@${session.username} (${session.firstName})` : `${session.firstName} (${session.chatId})`,
                 page: 'Telegram (@avisignalshelp_bot)',
                 intent: 'payment_issue',
@@ -1273,15 +1260,16 @@ function getIntentAddon(intent, session = null) {
             nextStep = `Ask which betting site they play on (one short question — nothing else).`;
         } else if (!s.plan) {
             nextStep = `They play on ${s.site}. Present the plans with prices — lead with Daily $75 (most popular, most affordable), mention Weekly $250 and Monthly $800 as upgrades. Ask which plan they want.`;
-        } else if (s.method === 'usdt' || s.method === 'btc') {
+        } else if (!s.method) {
+            nextStep = `They want ${PLAN_LABELS[s.plan]} for ${s.site}. We take crypto only — ask which they'd rather use: USDT (TRC20) or Bitcoin. One question, nothing else.`;
+        } else {
             const methodSteps = {
                 usdt: `USDT steps — if they're new to crypto, first reassure: it works just like their usual payment app (mobile money/bank), only for international transfers. Then: install *Binance* → sign up (~5 min) → Buy Crypto/P2P → buy USDT with their normal method → Withdraw/Send $${PLAN_AMOUNTS[s.plan]} on the *TRC20 (Tron)* network to wallet: ${USDT_ADDRESS} (⚠️ MUST be TRC20 — other networks lose the funds) → after sending, they share the transaction hash or screenshot → payment verified → code sent to their EMAIL. Offer to walk them through each step.`,
                 btc: `BTC steps — any wallet/exchange that sends Bitcoin works (Binance is easiest for beginners). Send the BTC equivalent of $${PLAN_AMOUNTS[s.plan]} to our Bitcoin address: ${BTC_ADDRESS} (standard BTC network only) → after sending, they share the transaction hash or screenshot → payment verified → code sent to their EMAIL.`,
+                legacy: `They mentioned card/mobile money/bank — FIRST tell them we moved to crypto-only payments (no card or mobile money anymore), and reassure: crypto is the same as their usual payment method — just for international transfers. THEN give the Binance steps: install *Binance* → sign up → Buy Crypto/P2P with their normal method → Withdraw/Send $${PLAN_AMOUNTS[s.plan]} on the *TRC20 (Tron)* network to ${USDT_ADDRESS} (⚠️ MUST be TRC20) → share the tx hash/screenshot → verified → code sent to their EMAIL. BTC also accepted: ${BTC_ADDRESS}.`,
             };
             nextStep = `All details collected (${s.site} + ${PLAN_LABELS[s.plan]} + ${s.method}). Give ONLY the steps for their method — numbered list, keep it tight:
-${methodSteps[s.method]}`;
-        } else {
-            nextStep = `They want ${PLAN_LABELS[s.plan]} for ${s.site}. Send the secure checkout link right away: ${WHOP_LINKS[s.plan] || WHOP_LINKS.daily} — it accepts card, Apple Pay, Google Pay, bank transfer, mobile money & more worldwide. Steps: open the link → pay with any method → come back to ${BOT_URL} → tap *Get Code* (or share the receipt/email here) → the code lands in their EMAIL. One short message — no method question needed.`;
+${methodSteps[s.method] || methodSteps.usdt}`;
         }
         readyToBuyAddon = `The user is showing BUY INTENT — this is a HOT lead. Run the guided checkout.
 ${collected}
@@ -1321,9 +1309,10 @@ NEXT STEP — do ONLY this, keep it SHORT:
 → Keep it conversational.`,
 
         payment_issue: `🚨 URGENT: The user is trying to PAY FOR A CODE but is hitting an error! This is a HOT LEAD blocked by payment.
-→ Tell them to try another card or method on the secure checkout — it also takes Apple Pay, Google Pay, bank transfer and mobile money.
-→ Send the direct checkout link for their plan: Daily ${WHOP_LINKS.daily} · Weekly ${WHOP_LINKS.weekly} · Monthly ${WHOP_LINKS.monthly}
-→ Crypto is a backup if the checkout won't work for them: USDT (TRC20) ${USDT_ADDRESS} or BTC ${BTC_ADDRESS} → share tx hash → verified → code by email.
+→ We are CRYPTO-ONLY — there is no card or mobile money option. Guide them to *USDT (TRC20)* or *Bitcoin (BTC)*.
+→ If they tried card/mobile money: explain we moved to crypto-only payments, and reassure them — crypto is the same as their usual payment method, just for international transfers. Walk them through Binance — ~10 minutes even for a beginner.
+→ USDT steps (beginner-friendly): install *Binance* → sign up → Buy Crypto/P2P with their normal payment method → send USDT on the *TRC20 (Tron)* network to ${USDT_ADDRESS} → share the tx hash/screenshot → verified → code by email.
+→ BTC steps: send the BTC equivalent of the plan price to ${BTC_ADDRESS} → share tx hash → verified → code by email.
 → Offer direct help: "If you want, I can send you the wallet address directly or help activate your code manually."
 → Ask which plan and site they want to confirm the order.
 → Be reassuring and fast — don't let this lead drop!`,
@@ -1344,7 +1333,7 @@ NEXT STEP — do ONLY this, keep it SHORT:
 → Acknowledge the win: "Hope the predictions treated you well!"
 → If it was the FREE trial: "The trial is one-time — a code for YOUR site gives you non-stop predictions locked to your platform."
 → If it was a PAID code: pitch a renewal — same site unless they want to switch. Mention Weekly $250 saves 52% vs daily.
-→ Present plans briefly (Daily $75 / Weekly $250 / Monthly $800), then send the secure checkout link for their plan (Daily ${WHOP_LINKS.daily} · Weekly ${WHOP_LINKS.weekly} · Monthly ${WHOP_LINKS.monthly}) — it accepts every method; crypto is optional.
+→ Present plans briefly (Daily $75 / Weekly $250 / Monthly $800), then ask whether they prefer USDT or Bitcoin and guide them through it.
 → Remind: after paying on ${BOT_URL}, the new code arrives by EMAIL automatically.`,
     };
     return addons[intent] || '';
@@ -1382,9 +1371,9 @@ const FALLBACK_REPEATS = {
     paid_no_code: `Did you find it? Check your inbox + *spam/junk* for "Your AviSignals Activation Code" — or send me the *email you paid with* / payment reference and I'll pull up your order.`,
     withdrawal: `Like I said — your payout is safe 🙏 Pay the platform's processing fee and the hold lifts. It cleared instantly for a client with the exact same issue 💪`,
     deposit: `Same as before — Dashboard → *Deposit / Cashier* → crypto deposit (USDT/BTC) → fund. Anything specific stuck on the deposit page?`,
-    code_expired: `Quick recap — grab a fresh code on ${BOT_URL} (Daily $75 / Weekly $250 / Monthly $800) and it lands in your email right after payment. Pay with any method on the checkout link I sent 🚀`,
-    payment_method: `Like I said — every method works on our secure checkout: card, Apple Pay, Google Pay, bank, mobile money (crypto too). Here's the link again: ${WHOP_LINKS.daily} — which plan are you grabbing? 🚀`,
-    pricing: `Like I shared — Daily *$75*, Weekly *$250* (save 52%), Monthly *$800*. Checkout takes any method — card, Apple/Google Pay, bank, mobile money: ${WHOP_LINKS.daily} (weekly/monthly links on request). Tell me your site and I'll guide you step by step.`,
+    code_expired: `Quick recap — grab a fresh code on ${BOT_URL} (Daily $75 / Weekly $250 / Monthly $800) and it lands in your email right after payment. Do you prefer USDT or Bitcoin?`,
+    payment_method: `We're crypto-only now — *USDT (TRC20)* or *Bitcoin* — which works better for you? I'll walk you through the exact steps 🚀`,
+    pricing: `Like I shared — Daily *$75*, Weekly *$250* (save 52%), Monthly *$800*. Tell me your site + whether you prefer USDT or BTC and I'll guide you step by step.`,
     free_options: `The free options are still there 👆 — free channel (${FREE_CHANNEL}), the free 60-min trial on today's site (${BOT_URL}). Want help with any?`,
     legitimacy: `Still 100% real 💯 — the free trial on ${BOT_URL} proves it live. Want me to walk you through claiming it?`,
     default: `I've shared the key details above ☝️ — what specifically can I help you with? Buying a code, the free trial, or something else?`,
@@ -1436,8 +1425,7 @@ function getFallbackResponse(text, session) {
             `Hey ${session.firstName}! Hope the predictions treated you well 🎉\n\n` +
             `To get back in, grab a fresh code on ${BOT_URL} → *Buy Code* → pick your site & plan:\n` +
             `• *Daily* $75 • *Weekly* $250 (save 52%) • *Monthly* $800\n\n` +
-            `Pay with any method — card, Apple/Google Pay, bank, mobile money — on the secure checkout and the new code lands in your *email* right away:\n` +
-            `${WHOP_LINKS.daily} (daily) · ${WHOP_LINKS.weekly} (weekly) · ${WHOP_LINKS.monthly} (monthly)`);
+            `Pay with USDT or Bitcoin and the new code lands in your *email* right away. Which crypto do you prefer — USDT or BTC?`);
     }
 
     // "How do I pay" / payment method questions — method-aware guidance
@@ -1456,12 +1444,18 @@ function getFallbackResponse(text, session) {
                 `2. Send the BTC amount to our Bitcoin address:\n\`${BTC_ADDRESS}\`\n` +
                 `⚠️ Standard Bitcoin network only — don't send other coins to this address.\n\n` +
                 `Once sent, drop the tx hash or a screenshot here — I'll verify it and your code goes straight to your email ⚡`;
+        } else if (s.method === 'legacy') {
+            resp = `Heads up — we moved to *crypto-only* payments (no more card or mobile money) 💪\n\n` +
+                `Don't worry — it's the same as your usual payment method, just for international transfers:\n` +
+                `1. Install *Binance* (Play Store / App Store) and sign up — ~5 min\n` +
+                `2. Tap *Buy Crypto* or *P2P* and buy *USDT* with your normal method (card/bank/mobile money)\n` +
+                `3. Send it on the *TRC20 (Tron)* network to:\n\`${USDT_ADDRESS}\`\n\n` +
+                `We also take Bitcoin: \`${BTC_ADDRESS}\`\n` +
+                `Send the tx hash after paying and your code lands in your *email* ✅\n` +
+                `Want me to walk you through it step by step?`;
         } else {
-            const link = WHOP_LINKS[s.plan] || WHOP_LINKS.daily;
-            resp = `We accept *all payment methods worldwide* 💳 — card (Visa/Mastercard), Apple Pay, Google Pay, bank transfer, mobile money & more — via our secure checkout.\n\n` +
-                `Here's your checkout link:\n${link}\n\n` +
-                `Pay there, then come back to ${BOT_URL} and tap *Get Code* — your code is verified automatically and lands in your *email* ✅\n` +
-                `(Prefer crypto? USDT/BTC works too — just ask.)`;
+            resp = `We accept *USDT (TRC20)* and *Bitcoin (BTC)* 💳 — crypto-only payments, no card or mobile money.\n\n` +
+                `Which do you prefer? I'll give you the exact steps for it.`;
         }
         return fb(session, 'payment_method', resp);
     }
@@ -1473,8 +1467,8 @@ function getFallbackResponse(text, session) {
             `• *Daily* — $75 (24 hours)\n` +
             `• *Weekly* — $250 (7 days, save 52%!)\n` +
             `• *Monthly* — $800 (30 days, save 64%!)\n\n` +
-            `Go to ${BOT_URL} → *Buy Code* → select your site & plan → *Pay Now* — the secure checkout takes card, Apple/Google Pay, bank, mobile money & more → your code lands in your *email* once verified 🚀\n\n` +
-            `Or pay directly: ${WHOP_LINKS.daily} (daily) · ${WHOP_LINKS.weekly} (weekly) · ${WHOP_LINKS.monthly} (monthly)`);
+            `Go to ${BOT_URL} → *Buy Code* → select your site & plan → pay with USDT or BTC → your code lands in your *email* once verified 🚀\n\n` +
+            `Which crypto do you prefer — USDT or Bitcoin?`);
     }
 
     // Free options
@@ -1554,25 +1548,6 @@ async function handleAdminCallback(callbackQuery) {
                 msg += `${h.role === 'user' ? '👤' : '🤖'} ${h.content.slice(0, 150)}\n\n`;
             }
             await toAdmin(msg.slice(0, 4000));
-            return;
-        }
-
-        // ── Send secure checkout link to client ───────────────
-        if (data.startsWith('paylink_')) {
-            const targetId = data.replace('paylink_', '');
-            const session = clientSessions.get(String(targetId));
-            const plan = session && session.slots.plan ? session.slots.plan : 'daily';
-            const planLabel = PLAN_LABELS[plan] || PLAN_LABELS.daily;
-            const link = WHOP_LINKS[plan] || WHOP_LINKS.daily;
-            const msg = `💳 *Here's your secure checkout link* for the ${planLabel} plan:\n\n` +
-                `${link}\n\n` +
-                `It accepts card, Apple Pay, Google Pay, bank transfer, mobile money & more — pick whatever works for you.\n\n` +
-                `After paying, come back to ${BOT_URL} and tap *Get Code* — your code is verified automatically and emailed to you ⚡`;
-
-            const res = await sendClientMessage(targetId, msg);
-            if (session) addToSessionHistory(session, 'assistant', msg);
-            await answer(res && res.ok ? 'Payment link sent to client' : 'Failed to send');
-            await toAdmin(`${res && res.ok ? '✅' : '❌'} Checkout link → \`${targetId}\` (${planLabel}).`);
             return;
         }
 

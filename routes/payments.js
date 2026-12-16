@@ -522,7 +522,7 @@ router.post('/verify/:reference', handleAdminVerify);
 
 /**
  * CREATE BOT PAYMENT RECORD
- * Insert a pending record to track the start of a pending web payment (Whop or crypto)
+ * Insert a pending record to track the start of a crypto (USDT/BTC) payment
  */
 router.post('/bot/create-payment/:reference', async (req, res) => {
   try {
@@ -539,7 +539,7 @@ router.post('/bot/create-payment/:reference', async (req, res) => {
 
     // Track in memory
     global.botPayments = global.botPayments || {};
-    const paymentMethod = ['USDT', 'BTC', 'Whop'].includes(customerInfo.method) ? customerInfo.method : 'Whop';
+    const paymentMethod = ['USDT', 'BTC'].includes(customerInfo.method) ? customerInfo.method : 'Crypto';
 
     global.botPayments[reference] = {
       contact,
@@ -581,14 +581,13 @@ router.post('/bot/create-payment/:reference', async (req, res) => {
     }
 
     // Discord Alert
-    discordAgent.sendPaymentEvent('PAYMENT_INITIATED', {
+    discordAgent.sendPaymentEvent('CRYPTO_INITIATED', {
       user: customerInfo.contact,
       package: customerInfo.packageName || 'Daily Activation',
       site: customerInfo.bettingSite || 'Unknown',
       method: paymentMethod,
       ref: reference
     });
-
     journeyAgent.logEvent(contact, 'PAYMENT_STARTED', { pkg: customerInfo.packageName || 'Daily Activation' });
 
     res.json({ success: true });

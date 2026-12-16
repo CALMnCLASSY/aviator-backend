@@ -125,7 +125,7 @@ const IMAGES = {
     home_page: { file: 'avisignalsmainhome.jpg', caption: '🏠 AviSignals — AI-powered Aviator predictions: avisignals.com' },
     bot_summary: { file: 'botsummary.jpg', caption: '📊 How the AviSignals prediction system works.' },
     select_site: { file: 'selectbettingsite.jpg', caption: '🎮 Choose your betting site — we support ALL major platforms worldwide.' },
-    payment_methods: { file: 'paymentmethods.jpg', caption: '💳 Pay with Card, Apple Pay, Google Pay, Bank, Mobile Money or Crypto — available worldwide.' },
+    payment_methods: { file: 'paymentmethods.jpg', caption: '💳 Payment methods: Crypto only — USDT (TRC20) or Bitcoin (BTC).' },
     enter_code: { file: 'entercode.jpg', caption: '🔑 Enter your activation code here to start the bot.' },
     free_trial_ui: { file: 'getfreetrial.jpg', caption: '🆓 Click "Free Trial" and get your free 60-min code for today\'s site — no payment!' },
     daily_predictions: { file: 'dailypredictions.jpg', caption: '📡 Daily prediction accuracy — our AI tracks every round.' },

@@ -22,7 +22,7 @@
 // Discord channel. Falls back to DISCORD_WEBHOOK_URL if the
 // specific one isn't set.
 const WEBHOOKS = {
-    // #payments — every web payment transaction
+    // #payments — every crypto (USDT/BTC) transaction
     payments: process.env.DISCORD_WEBHOOK_PAYMENTS
            || process.env.DISCORD_WEBHOOK_URL,
 
@@ -344,7 +344,7 @@ function sendRevenueAlert({ email, amount, currency = 'USD', method, plan, refer
             { name: "TODAY'S REVENUE",  value: `**$${rev.total}**`,                          inline: true },
             { name: 'PAYMENTS TODAY',   value: `**${rev.count}**`,                           inline: true },
         ],
-        footer: `${FOOTER_TAG} · Payments`
+        footer: `${FOOTER_TAG} · Crypto`
     });
 
     dispatch('payments', embed);
@@ -400,7 +400,7 @@ function sendChatSummary({ text, user, page, intent, isHotLead = false, isPaymen
     if (isPaymentIssue) {
         fields.push({
             name: 'ACTION TAKEN / ADVICE',
-            value: '💬 Client sent checkout link — all methods accepted!',
+            value: '💬 Client advised to switch to **Crypto (USDT TRC20)** — always live 24/7!',
             inline: false
         });
     }

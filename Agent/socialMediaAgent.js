@@ -119,7 +119,7 @@ HASHTAGS: Include ${spec.hashtagCount} hashtags. Use these: ${tags}
 ${storyBlock}
 
 BRAND RULES:
-- AviSignals is an AI Aviator predictor. Free 60-min trial on Today's Free Site. Dedicated codes from $75 — pay with any method worldwide (card, Apple/Google Pay, bank, mobile money, crypto).
+- AviSignals is an AI Aviator predictor. Free 60-min trial on Today's Free Site. Dedicated codes from $75 — crypto payments only (USDT TRC20 or BTC).
 - Works on major betting sites: SportyBet, Betika, 1xBet, Betway, Stake, 1Win.
 - Target audience: Global players 18+
 - NEVER use: "guaranteed", "100% win", "get rich quick"
@@ -250,7 +250,7 @@ async function generateWeeklyCalendar() {
     console.log('📅 Generating weekly content calendar...');
 
     const prompt = `You are the AviSignals Social Media Strategist. Create a 7-day content calendar for the week ahead.
-Business: AviSignals — AI Aviator game predictor. Free 60-min trial on today's site. Dedicated codes from $75, all payment methods worldwide (card, Apple/Google Pay, bank, mobile money, crypto). Global market.
+Business: AviSignals — AI Aviator game predictor. Free 60-min trial on today's site. Dedicated codes from $75, crypto-only payments (USDT TRC20 or BTC). Global market.
 PLATFORMS: Facebook and Instagram ONLY — do not schedule TikTok, X/Twitter, or any other platform.
 For each day, specify: platform (Facebook or Instagram), theme, post hook idea, and posting time.`;
 

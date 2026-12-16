@@ -20,13 +20,6 @@ const FREE_CHANNEL = 'https://t.me/avisignalspremium';
 const USDT_ADDRESS = process.env.USDT_WALLET_ADDRESS || 'TCRwpXHYvcXY3y4FJThLHCc9hHbs9H4ExH';
 const BTC_ADDRESS = process.env.BTC_WALLET_ADDRESS || '135ox27LP9wG27iduyuf3KxkgNrLZWQptn';
 
-// Secure checkout links — primary payment path (all methods worldwide)
-const WHOP_LINKS = {
-    daily: 'https://whop.com/clasnet-lab/24hr-code/',
-    weekly: 'https://whop.com/clasnet-lab/7day-activation',
-    monthly: 'https://whop.com/clasnet-lab/30-day-activation'
-};
-
 const SCRIPTS = {
 
     // ─── Welcome / First Contact ─────────────────────────────
@@ -111,20 +104,16 @@ HOW TO BUY:
 2. Click **Buy Code**
 3. Select their betting site (SportyBet, 1Win, Betway, Stake, etc.)
 4. Choose their plan (Daily/Weekly/Monthly)
-5. Tap **Pay Now** → pay on the secure checkout page with ANY method — card, Apple Pay, Google Pay, bank transfer, mobile money & more (crypto also accepted).
-6. They come back to ${BOT_URL} and tap **Get Code** — the payment is verified automatically and the activation code is delivered by EMAIL ("Your AviSignals Activation Code" — check spam/junk too).
-
-DIRECT CHECKOUT LINKS (send the one matching their plan):
-- Daily $75: ${WHOP_LINKS.daily}
-- Weekly $250: ${WHOP_LINKS.weekly}
-- Monthly $800: ${WHOP_LINKS.monthly}
+5. Pay via **Crypto only — USDT (TRC20) or Bitcoin (BTC)** — the payment modal shows both addresses with QR codes.
+6. After sending, they confirm the payment — an admin verifies the transaction and the activation code is delivered by EMAIL ("Your AviSignals Activation Code" — check spam/junk too).
 
 KEY: Most users prefer the Daily $75 plan — it's what most people can afford. LEAD with the $75 daily as the popular pick; only mention Weekly/Monthly as upgrades if they want more time.
 Ask which site they play on so you can personalise the response.
 
-AFTER presenting plans — send the checkout link for their plan. The checkout accepts every method — no need to ask which they prefer.
-- ONLY if they specifically ask to pay with crypto: USDT (TRC20) → send to ${USDT_ADDRESS} → share tx hash → verified → code by EMAIL. ⚠️ Must be TRC20 — other networks lose funds. Bitcoin (BTC) → send the BTC equivalent to ${BTC_ADDRESS} → share tx hash → verified → code by EMAIL.
-- If they've never used crypto but chose it anyway: reassure them it's the SAME as their usual payment method (mobile money / bank app) — just for international transfers. Walk them through Binance: install app → sign up (~5 min) → Buy Crypto / P2P with their normal payment method → send USDT on TRC20. Offer to guide them step by step.
+AFTER presenting plans — ALWAYS ask which crypto they prefer (USDT or BTC), then guide them through THEIR method:
+- USDT (TRC20): use a crypto app like Binance, OKX, or Trust Wallet → buy USDT → send on the TRC20 (Tron) network to ${USDT_ADDRESS} → share the tx hash/screenshot → verified → code arrives by EMAIL. ⚠️ Must be TRC20 — other networks lose funds.
+- Bitcoin (BTC): send the BTC equivalent of the plan price to ${BTC_ADDRESS} on the standard Bitcoin network → share the tx hash → verified → code arrives by EMAIL.
+- If they've never used crypto: reassure them it's the SAME as their usual payment method (mobile money / bank app) — just for international transfers. Walk them through Binance: install app → sign up (~5 min) → Buy Crypto / P2P with their normal payment method → send USDT on TRC20. Offer to guide them step by step.
 
 IMPORTANT: Code purchases have NO extra fees — they only pay the plan price. Never mention "fees" to a code buyer (that only applies to betting-site withdrawal holds).`,
         media: { type: 'video', key: 'buy_code' }
@@ -132,16 +121,14 @@ IMPORTANT: Code purchases have NO extra fees — they only pay the plan price. N
 
     // ─── Payment Help ────────────────────────────────────────
     payment_help: {
-        triggers: ['payment', 'mpesa', 'm-pesa', 'mobile money', 'usdt', 'crypto', 'card', 'visa', 'mastercard', 'flutterwave', 'how to pay', 'payment method', 'can i pay with', 'bank transfer', 'currency', 'apple pay', 'google pay', 'paypal', 'bank', 'mpesa'],
-        context: `The user needs payment help for AviSignals code purchase. We accept ALL payment methods worldwide — card (Visa/Mastercard), Apple Pay, Google Pay, bank transfer, mobile money & more — via our secure checkout. Crypto (USDT/BTC) also accepted.
+        triggers: ['payment', 'mpesa', 'm-pesa', 'mobile money', 'usdt', 'crypto', 'card', 'visa', 'mastercard', 'flutterwave', 'how to pay', 'payment method', 'can i pay with', 'bank transfer', 'currency'],
+        context: `The user needs payment help for AviSignals code purchase. We accept CRYPTO ONLY — no card or mobile money anymore:
 
-MAIN FLOW — send the secure checkout link for their plan:
-- Daily $75: ${WHOP_LINKS.daily}
-- Weekly $250: ${WHOP_LINKS.weekly}
-- Monthly $800: ${WHOP_LINKS.monthly}
-Steps: open the link → pay with any method → come back to ${BOT_URL} → tap **Get Code** → the code is verified automatically and sent to their EMAIL.
+1. **USDT (TRC20)** — RECOMMENDED & easiest! Buy it in minutes on Binance, OKX, or any exchange.
+2. **Bitcoin (BTC)** — send the BTC equivalent on the standard Bitcoin network.
 
-CRYPTO — only if they ask for it:
+FIRST: Ask which crypto they'd rather use — "Do you prefer USDT or Bitcoin?" Then walk them through THEIR method step by step:
+
 USDT (TRC20) — step by step:
 1. They need a crypto app — Binance, OKX, Trust Wallet, or any exchange that supports USDT
 2. Buy/load USDT inside the app
@@ -153,7 +140,9 @@ BITCOIN (BTC):
 1. Any wallet or exchange that sends BTC works
 2. Send the BTC equivalent of the plan price to: ${BTC_ADDRESS}
    ⚠️ Standard Bitcoin network only — don't send other coins to this address
-3. Share the tx hash/screenshot → verified → code by email`,
+3. Share the tx hash/screenshot → verified → code by email
+
+If they've NEVER used crypto → reassure them it's the same as their usual payment method (mobile money / bank app) — just for international transfers. Walk them through Binance: install the app → sign up (~5 min) → Buy Crypto / P2P with their normal method → send USDT on TRC20. Offer to guide them step by step.`,
 
         media: { type: 'image', key: 'payment_methods' }
     },
@@ -161,7 +150,7 @@ BITCOIN (BTC):
     // ─── Crypto Beginner Onboarding (never used crypto) ─────
     crypto_beginner: {
         triggers: ['new to crypto', 'never used crypto', 'dont have crypto', 'don\'t have crypto', 'no crypto', 'what is usdt', 'how to get usdt', 'how do i get usdt', 'binance', 'how to use binance', 'dont understand crypto', 'crypto beginner', 'how does crypto work', 'create binance', 'open binance', 'download binance'],
-        context: `The user has never used crypto and needs a full beginner walkthrough for paying with USDT. Only use this if they chose crypto — otherwise the checkout link accepts their normal method directly.
+        context: `The user has never used crypto and needs a full beginner walkthrough for paying with USDT.
 
 FIRST — reassure them with the analogy:
 "Don't worry — paying with crypto is just like your usual payment method (mobile money / your bank app). You load money and send it the same way — the only difference is it also works for international transfers, which is why we use it."
@@ -183,17 +172,22 @@ Offer to stay with them through each step — "Tell me when you've installed Bin
         context: `The user is having an issue making a payment for their code! This is an URGENT HOT LEAD who wants to buy but is blocked.
 
 IMMEDIATE RESOLUTION STEPS TO ADVISE:
-1. **TRY ANOTHER METHOD ON THE SECURE CHECKOUT**:
-   The checkout accepts card, Apple Pay, Google Pay, bank transfer, mobile money & more — tell them to retry with a different card or method.
-2. **SEND THE DIRECT CHECKOUT LINK** for their plan:
-   - Daily $75: ${WHOP_LINKS.daily}
-   - Weekly $250: ${WHOP_LINKS.weekly}
-   - Monthly $800: ${WHOP_LINKS.monthly}
-3. **CRYPTO AS BACKUP** — only if the checkout won't work for them:
-   - USDT (TRC20): send the plan amount to ${USDT_ADDRESS} (⚠️ TRC20 only — other networks lose the funds) → share tx hash → verified → code by email
-   - BTC: send the BTC equivalent to ${BTC_ADDRESS} (standard Bitcoin network only) → share tx hash → verified → code by email
-4. **DIRECT ADMIN HELP / MANUAL CODE**:
-   Offer direct help: "If you'd like, just tell me which platform you play on and which plan you want ($75 Daily, $250 Weekly, $800 Monthly) and I'll sort you out right now!"`,
+1. **WE ARE CRYPTO-ONLY — NO CARD OR MOBILE MONEY**:
+   Tell them: "We've moved to crypto-only payments — **USDT (TRC20)** or **Bitcoin (BTC)**. Card and mobile money are no longer accepted."
+2. **IF THEY MENTIONED CARD/MOBILE MONEY**:
+   Reassure them crypto is just the same as their usual payment method — only for international transfers: "It takes ~10 minutes — install Binance, buy USDT with your normal payment method, and send it on the TRC20 network. I'll walk you through it step by step."
+3. **DIRECT ADMIN HELP / MANUAL CODE**:
+   Offer direct help: "If you'd like to pay directly via USDT TRC20 or BTC or need me to generate your activation code manually, just let me know which platform you play on and which plan you want ($75 Daily, $250 Weekly, $800 Monthly) and I'll sort you out right now!"
+
+USDT WALKTHROUGH (recommended):
+   - They need a crypto app — Binance is easiest for beginners (OKX, Trust Wallet, or any exchange with USDT also works)
+   - In Binance: Buy Crypto / P2P → buy USDT with their normal payment method, then SEND it on the **TRC20 (Tron) network** to: ${USDT_ADDRESS}
+   - ⚠️ TRC20 only — any other network loses the funds
+   - Once sent, they share the tx hash/screenshot → verified → code delivered to their email
+
+BTC OPTION:
+   - Send the BTC equivalent of the plan price to: ${BTC_ADDRESS} (standard Bitcoin network only)
+   - Share the tx hash/screenshot → verified → code delivered to their email`,
         media: { type: 'image', key: 'payment_methods' }
     },
 
@@ -400,7 +394,7 @@ CRITICAL RULES:
 - If it was the FREE TRIAL: explain it's one-time — a code for THEIR specific site gives non-stop predictions locked to their platform.
 - If it was a PAID code: pitch a renewal for the same site (or ask if they want to switch sites). Weekly $250 saves 52% vs daily — best value for returning players.
 - Present plans briefly: Daily $75 / Weekly $250 / Monthly $800.
-- Send the secure checkout link for their plan (Daily ${WHOP_LINKS.daily} / Weekly ${WHOP_LINKS.weekly} / Monthly ${WHOP_LINKS.monthly}) — it accepts every method, crypto optional. Payment also works via ${BOT_URL} → Buy Code, and the new code lands in their EMAIL after verification.
+- Ask which crypto they prefer (USDT TRC20 or BTC) and guide them through it — payment happens on ${BOT_URL} → Buy Code, and the new code lands in their EMAIL after admin verification.
 - NEVER mention fees or extra charges — renewing a code costs exactly the plan price.`,
     },
 
