@@ -119,7 +119,7 @@ Payment methods: Crypto only — USDT (TRC20) or Bitcoin (BTC). We no longer acc
   • Daily ($75) → $22.50 commission
   • Weekly ($250) → $75.00 commission
   • Monthly ($800) → $240.00 commission
-- Partner Dashboard: avisignals.com/agent.html (or click the floating "Earn Money" badge on avisignals.com/bot)
+- Partner Dashboard: avisignals.com/agent.html (or click the "Earn Money" badge on avisignals.com/bot)
 - 20+ viral ready-to-share promo videos provided in the agent toolkit
 - Payouts via Crypto (USDT TRC20)
 - 100% free to join — anyone can earn $500–$2,000+ monthly sharing in betting groups

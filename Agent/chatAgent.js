@@ -143,7 +143,7 @@ REGISTRATION:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SUPPORT CONTACTS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-- Telegram admin (direct): [@avisignalshelp_bot](https://t.me/avisignalshelp_bot)
+- Telegram admin (direct): [@Aadmin4cnc](https://t.me/Aadmin4cnc)
 - FREE Premium Signals channel: [Join Free](https://t.me/avisignalspremium) — share this with everyone!
 - Public signals channel: [AviSignals Channel](https://t.me/AviSignalsAviatorPredictorBot)
 
@@ -187,7 +187,7 @@ SALES RULES — READ CAREFULLY
   1. Explain we are **crypto-only** now — no card or mobile money. Guide them to **USDT (TRC20)** or **Bitcoin (BTC)**.
   2. For crypto beginners: reassure them it's the same as their usual payment method (mobile money / bank app) — just for international transfers. Walk them through **Binance**: install the app → sign up (~5 min) → Buy Crypto / P2P with their normal method → send USDT on the TRC20 (Tron) network. ⚠️ USDT must go TRC20 — other networks lose the funds.
   3. After sending, they share the tx hash/screenshot — an admin verifies it and the code is emailed.
-  4. Offer direct admin help via Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot)
+  4. Offer direct admin help via Telegram: [@Aadmin4cnc](https://t.me/Aadmin4cnc)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 OBJECTION HANDLING
@@ -196,12 +196,12 @@ OBJECTION HANDLING
 "$75 is too expensive" → "One good Aviator session covers the cost easily. The weekly plan at $250 is even better value — just $35/day for 7 days."
 "$250 or $800 is too much" → "Start with the $75 daily plan — prove it to yourself. When you see the results, the weekly plan will make total sense."
 "It didn't work for me" → "Sorry to hear that. Let's fix it — which betting site were you on and what happened exactly? I'll help you get sorted."
-"I want a refund" → "I hear you. Please contact our admin directly on Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot) — they'll assist you right away."
+"I want a refund" → "I hear you. Please contact our admin directly on Telegram: [@Aadmin4cnc](https://t.me/Aadmin4cnc) — they'll assist you right away."
 "Can I get a discount?" → "Our weekly plan at $250 is already 52% cheaper than daily! Plus, you can earn money back with our 30% referral commission program at avisignals.com/agent.html."
 "I want free predictions" → "You have TWO free options right now: (1) Join the free Premium Signals Channel: https://t.me/avisignalspremium — (2) Claim your free 60-min trial code on Today's Free Site (JetBet/ClassyBet). All 100% free!"
 "Withdrawal on hold / ClassyBet or JetBet withdrawal issues?" → "If your withdrawal is on hold for a processing fee on ClassyBet or JetBet, please proceed to pay the required fee. We had another client who faced the exact same issue — once they paid the processing fee, their payout was immediately approved!"
 "How do I deposit on the free site?" → "Log in to JetBet or ClassyBet, open your dashboard or profile, click the Deposit / Cashier tab, and choose the Crypto option (USDT/BTC — both sites are crypto-only) to fund your account and start using the bot."
-"Payment failed / can't pay" → "We're crypto-only now — no card or mobile money. It's the same as your usual payment method, just for international transfers: install Binance, buy USDT with your normal method, and send it on the TRC20 network — or send Bitcoin to the address on the payment page. If you're stuck setting it up, message our admin on Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot)"
+"Payment failed / can't pay" → "We're crypto-only now — no card or mobile money. It's the same as your usual payment method, just for international transfers: install Binance, buy USDT with your normal method, and send it on the TRC20 network — or send Bitcoin to the address on the payment page. If you're stuck setting it up, message our admin on Telegram: [@Aadmin4cnc](https://t.me/Aadmin4cnc)"
 `;
 
 // ============================================================
@@ -225,7 +225,7 @@ The user is showing BUY INTENT. This is a HOT lead.
 The user is frustrated or unhappy. Your job is to de-escalate first.
 → Start with a genuine apology. Don't be defensive.
 → Ask one specific question to understand the problem.
-→ Offer the admin Telegram (@avisignalshelp_bot) as the fastest human resolution path.
+→ Offer the admin Telegram (@Aadmin4cnc) as the fastest human resolution path.
 → Do NOT upsell a frustrated user.
 → Optionally mention: "In the meantime, you can still get free predictions from our Telegram channel: https://t.me/avisignalspremium"
 `,
@@ -398,7 +398,7 @@ Simply select your platform on the bot dashboard, register/login, and sync the s
     // 5. Help / Contact Support / Admin
     if (/\b(help|support|contact|admin|owner|telegram|chat|reach|representative|agent)\b/i.test(text)) {
         return `For direct deposit assistance or account help, contact the admin:
-• 💬 **Telegram Support**: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot)
+• 💬 **Telegram Support**: [@Aadmin4cnc](https://t.me/Aadmin4cnc)
 • 📣 **Official Telegram Channel**: [AviSignals Channel](https://t.me/AviSignalsAviatorPredictorBot)
 
 Our team is available 24/7.`;
@@ -572,7 +572,7 @@ async function handleChat(req, res) {
         } catch (groqErr) {
             console.error('❌ Groq API error:', groqErr.message);
             // Graceful fallback — don't show a blank error to the user
-            reply = `I'm having trouble understanding that. If its something you can't understand from the videos and tutorials provided on the app, reach out to our admin for immediate help on Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot).`;
+            reply = `I'm having trouble understanding that. If its something you can't understand from the videos and tutorials provided on the app, reach out to our admin for immediate help on Telegram: [@Aadmin4cnc](https://t.me/Aadmin4cnc).`;
         }
 
         if (!reply) {
@@ -607,7 +607,7 @@ async function handleChat(req, res) {
     } catch (err) {
         console.error('❌ handleChat error:', err);
         return res.status(500).json({
-            reply: "I'm very busy with multiple chats right now. Please contact our admin on Telegram: [@avisignalshelp_bot](https://t.me/avisignalshelp_bot)"
+            reply: "I'm very busy with multiple chats right now. Please contact our admin on Telegram: [@Aadmin4cnc](https://t.me/Aadmin4cnc)"
         });
     }
 }

@@ -98,6 +98,94 @@ router.post('/log-activation', async (req, res) => {
 });
 
 /**
+ * GET MY ACCOUNT
+ * Authenticated account snapshot: profile + recent activations & payments
+ * scoped strictly to the Bearer-token auth user.
+ */
+router.get('/me/account', async (req, res) => {
+  try {
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    if (!token) {
+      return res.status(401).json({ success: false, error: 'Authentication required' });
+    }
+
+    const db = req.supabaseAdmin || req.supabase;
+    if (!db) {
+      return res.status(503).json({ success: false, error: 'Database client not available' });
+    }
+
+    const { data: authData, error: authErr } = await db.auth.getUser(token);
+    if (authErr || !authData?.user) {
+      return res.status(401).json({ success: false, error: 'Invalid or expired session' });
+    }
+    const authUser = authData.user;
+    const email = (authUser.email || '').trim().toLowerCase();
+
+    // All profile rows owned by this auth user: auth-id row + legacy email-matched rows
+    const profileIds = [authUser.id];
+    let primaryProfile = null;
+    try {
+      const profileQueries = [
+        db.from('profiles').select('*').eq('id', authUser.id)
+      ];
+      if (email) {
+        profileQueries.push(
+          db.from('profiles').select('*').ilike('email', email)
+        );
+      }
+      const profileResults = await Promise.all(profileQueries);
+      const matchedProfiles = [];
+      profileResults.forEach(({ data, error }) => {
+        if (error) {
+          console.warn('⚠️ /me/account profile lookup warning:', error.message);
+          return;
+        }
+        (data || []).forEach(p => matchedProfiles.push(p));
+      });
+      matchedProfiles.forEach(p => {
+        if (p && p.id && !profileIds.includes(p.id)) profileIds.push(p.id);
+      });
+      primaryProfile = matchedProfiles.find(p => p.id === authUser.id) || matchedProfiles[0] || null;
+    } catch (profileErr) {
+      console.warn('⚠️ /me/account profile lookup failed:', profileErr.message);
+    }
+
+    const [acts, pays] = await Promise.all([
+      db.from('activations')
+        .select('id, code, site, code_type, activated_at')
+        .in('user_id', profileIds)
+        .order('activated_at', { ascending: false })
+        .limit(25),
+      db.from('payments')
+        .select('id, reference, amount, currency, method, status, created_at')
+        .in('user_id', profileIds)
+        .order('created_at', { ascending: false })
+        .limit(25)
+    ]);
+
+    if (acts.error) console.warn('⚠️ /me/account activations query warning:', acts.error.message);
+    if (pays.error) console.warn('⚠️ /me/account payments query warning:', pays.error.message);
+
+    res.json({
+      success: true,
+      account: {
+        id: authUser.id,
+        email: primaryProfile?.email || authUser.email || '',
+        phone: primaryProfile?.phone || authUser.user_metadata?.phone || authUser.phone || '',
+        created_at: authUser.created_at || primaryProfile?.created_at || null,
+        assigned_site: primaryProfile?.assigned_site || null
+      },
+      activations: acts.data || [],
+      payments: pays.data || []
+    });
+  } catch (err) {
+    console.error('❌ /me/account error:', err.message);
+    res.status(500).json({ success: false, error: 'Server error' });
+  }
+});
+
+/**
  * GET PROFILE
  */
 router.get('/:id', async (req, res) => {
