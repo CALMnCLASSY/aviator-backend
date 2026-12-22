@@ -97,9 +97,17 @@ router.post('/log-activation', async (req, res) => {
   }
 });
 
+// Masks a reusable activation code for display (first char + stars)
+function maskActivationCode(code) {
+  if (!code) return '';
+  const s = String(code).trim();
+  if (!s) return '';
+  return s[0] + '*'.repeat(Math.max(5, s.length - 1));
+}
+
 /**
  * GET MY ACCOUNT
- * Authenticated account snapshot: profile + recent activations & payments
+ * Authenticated account snapshot: profile + recent activations (codes masked)
  * scoped strictly to the Bearer-token auth user.
  */
 router.get('/me/account', async (req, res) => {
@@ -151,21 +159,13 @@ router.get('/me/account', async (req, res) => {
       console.warn('⚠️ /me/account profile lookup failed:', profileErr.message);
     }
 
-    const [acts, pays] = await Promise.all([
-      db.from('activations')
-        .select('id, code, site, code_type, activated_at')
-        .in('user_id', profileIds)
-        .order('activated_at', { ascending: false })
-        .limit(25),
-      db.from('payments')
-        .select('id, reference, amount, currency, method, status, created_at')
-        .in('user_id', profileIds)
-        .order('created_at', { ascending: false })
-        .limit(25)
-    ]);
+    const acts = await db.from('activations')
+      .select('id, code, site, code_type, activated_at')
+      .in('user_id', profileIds)
+      .order('activated_at', { ascending: false })
+      .limit(25);
 
     if (acts.error) console.warn('⚠️ /me/account activations query warning:', acts.error.message);
-    if (pays.error) console.warn('⚠️ /me/account payments query warning:', pays.error.message);
 
     res.json({
       success: true,
@@ -176,8 +176,8 @@ router.get('/me/account', async (req, res) => {
         created_at: authUser.created_at || primaryProfile?.created_at || null,
         assigned_site: primaryProfile?.assigned_site || null
       },
-      activations: acts.data || [],
-      payments: pays.data || []
+      activations: (acts.data || []).map(a => ({ ...a, code: maskActivationCode(a.code) })),
+      payments: []
     });
   } catch (err) {
     console.error('❌ /me/account error:', err.message);
