@@ -9,7 +9,7 @@ const TelegramMarketingBot = require('./telegramMarketing');
 // of linking back to this channel itself.
 const MAIN_CHANNEL_URL = 'https://t.me/AviSignalsAviatorPredictorBot';
 const BOT_URL = 'https://avisignals.com/bot';
-const SUPPORT_URL = 'https://t.me/Aadmin4cnc';
+const SUPPORT_URL = 'https://t.me/avisignalshelp_bot';
 const SIGNALS_SELF_LINK = /https:\/\/t\.me\/avisignalspremium/g;
 
 class TelegramSignalsMarketingBot extends TelegramMarketingBot {

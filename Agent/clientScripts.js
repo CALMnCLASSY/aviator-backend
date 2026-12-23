@@ -236,10 +236,10 @@ Pricing reminder: Daily $75 (most popular — what most users go for), Weekly $2
         context: `The user wants to understand how the bot works. Explain simply:
 
 1. Open ${BOT_URL} AND your Aviator game on your betting site at the same time
-2. The bot shows the predicted multiplier for the NEXT round
-3. When that round starts, place your bet
-4. Cash out just BEFORE the predicted multiplier
-5. Repeat every round for your entire session
+2. The smaller **Next Round** card on the left previews the upcoming round's predicted multiplier so you know what to expect before betting
+3. When that round starts, place your bet — the larger **Current Round** main card on the right locks the ongoing round's exact fly-away multiplier on screen with a live FLYING status badge so you never forget when to cash out while the plane is flying
+4. Cash out just BEFORE the multiplier shown on the Current Round card
+5. When the plane flies away (FLEW AWAY), the Next Round slides into the Current Round slot and a fresh Next Round appears on the left — repeat every round for your entire session
 
 The AI analyses real-time round patterns to predict the exact multiplier. It works on ALL betting sites globally.
 
@@ -261,9 +261,9 @@ After trying the free options, they can buy a code for their specific site.`,
 3. Click **Enter Code** or go to the activation section
 4. Paste your activation code exactly as received
 5. Click **Activate**
-6. The bot will start showing predictions for your site immediately
-7. Open your betting site's Aviator game in another tab/window
-8. Follow the bot's predictions — bet and cash out before the predicted multiplier
+6. The bot starts showing predictions for your site immediately — the small **Next Round** card on the left previews the upcoming multiplier, and the larger **Current Round** card on the right shows the ongoing round's exact fly-away target to cash out before
+7. Open your betting site's Aviator game in another tab/window and follow the bot's predictions — bet and cash out before the Current Round multiplier
+8. Tip: tap the top-right **Menu icon** anytime to view your active session timer or quickly rejoin if you close the window
 
 TROUBLESHOOTING:
 - Make sure you're logged in first
@@ -327,7 +327,7 @@ Let the PROOF do the talking, not claims.`,
   • Daily Plan ($75) → You earn $22.50 commission per sale
   • Weekly Plan ($250) → You earn $75.00 commission per sale!
   • Monthly Plan ($800) → You earn $240.00 commission per sale!
-- Access the Agent Partner Dashboard at: ${SITE_URL}/agent.html (or click the floating "Earn Money" badge on ${BOT_URL})
+- Access the Agent Partner Dashboard at: ${SITE_URL}/agent.html (or click the "Earn Money" badge on ${BOT_URL})
 - Real-time tracking of visits, link clicks, referred signups, conversions, and lifetime earnings
 - 20+ viral ready-to-share promo videos and marketing kits provided inside the dashboard to share on TikTok, WhatsApp, Telegram, Facebook, and Instagram
 - Fast payouts via Crypto (USDT TRC20)

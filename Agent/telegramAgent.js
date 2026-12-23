@@ -280,7 +280,7 @@ async function sendToChannel(text, targetChannelId = CHANNEL_ID, explicitParseMo
 const CHANNEL_KEYBOARD = {
  inline_keyboard: [
  [{ text: '🚀 Get Your Code', url: `${BOT_URL}?ref=telegram` }, { text: '🎁 Free Trial', url: `${BOT_URL}?ref=telegram` }],
- [{ text: '📡 Main Channel', url: 'https://t.me/AviSignalsAviatorPredictorBot' }, { text: '💬 Support', url: 'https://t.me/Aadmin4cnc' }],
+ [{ text: '📡 Main Channel', url: 'https://t.me/AviSignalsAviatorPredictorBot' }, { text: '💬 Support', url: 'https://t.me/avisignalshelp_bot' }],
  ]
 };
 
@@ -288,7 +288,7 @@ const CHANNEL_KEYBOARD = {
 const AGENT_KEYBOARD = {
  inline_keyboard: [
  [{ text: '💼 Become an Agent', url: `${SITE_URL}/agent.html` }],
- [{ text: '💬 Support', url: 'https://t.me/Aadmin4cnc' }],
+ [{ text: '💬 Support', url: 'https://t.me/avisignalshelp_bot' }],
  ]
 };
 

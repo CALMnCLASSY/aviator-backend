@@ -40,7 +40,7 @@ const PROMO_TYPES = new Set([
 // code drops and polls go. Signals channel pushes viewers here.
 const MAIN_CHANNEL_URL = 'https://t.me/AviSignalsAviatorPredictorBot';
 const SIGNALS_CHANNEL_URL = 'https://t.me/avisignalspremium';
-const SUPPORT_URL = 'https://t.me/Aadmin4cnc';
+const SUPPORT_URL = 'https://t.me/avisignalshelp_bot';
 
 // Rotating FOMO tail lines — appended under promo posts and video
 // captions so non-buyers always feel like they're missing out.
