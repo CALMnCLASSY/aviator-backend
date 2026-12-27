@@ -13,6 +13,42 @@ const COUNTRY_TAGS = [
     '#Botswana', '#Tanzania', '#Canada', '#Australia'
 ];
 
+// Regional campaigns — each maps a world region to its flagship
+// betting site, the proof videos that showcase it, and the exact
+// country hashtags appended to posts featuring those videos.
+const REGIONAL_CAMPAIGNS = {
+    europe: {
+        region: 'Europe',
+        site: 'Bet365',
+        videos: ['bet365works.mp4'],
+        tags: ['#UnitedKingdom', '#Germany', '#France', '#Spain', '#Italy', '#Netherlands', '#Portugal', '#Poland', '#Romania', '#Ireland', '#Europe']
+    },
+    west_africa: {
+        region: 'Nigeria & Ghana',
+        site: 'SportyBet',
+        videos: ['sportybetworks.mp4', 'sportybet80000profit.mp4'],
+        tags: ['#Nigeria', '#Ghana', '#Lagos', '#Accra', '#Abuja', '#Kumasi', '#SportyBetNigeria', '#SportyBetGhana']
+    },
+    asia_me: {
+        region: 'Asia & Middle East',
+        site: '1Win',
+        videos: ['1winworks.mp4'],
+        tags: ['#India', '#Pakistan', '#Bangladesh', '#UAE', '#Dubai', '#SaudiArabia', '#Philippines', '#Nepal', '#SriLanka', '#Malaysia', '#Qatar', '#Indonesia']
+    },
+    americas: {
+        region: 'Americas',
+        site: 'Stake',
+        videos: ['stakeworks.mp4'],
+        tags: ['#USA', '#Canada', '#Brazil', '#Mexico', '#Colombia', '#Argentina', '#Chile', '#Peru', '#Jamaica', '#StakeAviator']
+    },
+    southern_east_africa: {
+        region: 'South Africa, Zambia & Africa',
+        site: 'Betway',
+        videos: ['betwayworks.mp4'],
+        tags: ['#SouthAfrica', '#Zambia', '#Kenya', '#Tanzania', '#Uganda', '#Botswana', '#Zimbabwe', '#Namibia', '#Cameroon', '#Mozambique', '#Malawi', '#IvoryCoast']
+    }
+};
+
 // Rotating conversion CTAs for promotional posts — every promo
 // gets a clear next step with a trackable ?ref=telegram link.
 const BOT_URL = 'https://avisignals.com/bot';
@@ -115,6 +151,8 @@ class TelegramMarketingBot {
         this.upsellVideoQueue = [];
         this.totalMessagesSent = 0;
         this.countryTagIndex = 0;
+        this.regionalCampaignIndex = 0;
+        this.regionalTagIndexes = {};
         this.ctaIndex = 0;
         this.fomoIndex = 0;
         this.keyboardIndex = 0;
@@ -328,6 +366,14 @@ class TelegramMarketingBot {
             // new channel members
             introPost: [
                 { type: 'intro_video', weight: 1 }
+            ],
+
+            // Regional Promo Flow — cycles Europe / West Africa /
+            // Asia & Middle East / Americas / South-East Africa with
+            // region-matched site videos and country hashtags
+            regionalPromo: [
+                { type: 'regional_video', weight: 1 },
+                { type: 'fomo', weight: 0.5, delay: [1, 2] }
             ],
 
             // FOMO Flow — scarcity/missed-win hooks for non-buyers
@@ -894,10 +940,56 @@ class TelegramMarketingBot {
         return tags.join(' ');
     }
 
-    getPromoFooter() {
+    // ====== REGIONAL CAMPAIGNS ======
+    // Match a video file to its regional campaign (or null).
+    getRegionalCampaignForVideo(videoFile) {
+        if (!videoFile) return null;
+        for (const key of Object.keys(REGIONAL_CAMPAIGNS)) {
+            const campaign = REGIONAL_CAMPAIGNS[key];
+            if (campaign.videos.includes(videoFile)) {
+                return Object.assign({ key }, campaign);
+            }
+        }
+        return null;
+    }
+
+    // Rotating 4 hashtags scoped to the video's region — falls back
+    // to the global country tag rotation for non-regional videos.
+    getRegionalTagsForVideo(videoFile, count = 4) {
+        const campaign = this.getRegionalCampaignForVideo(videoFile);
+        if (!campaign) return this.getCountryTags();
+        const idx = this.regionalTagIndexes[campaign.key] || 0;
+        const tags = [];
+        for (let i = 0; i < count; i++) {
+            tags.push(campaign.tags[(idx + i) % campaign.tags.length]);
+        }
+        this.regionalTagIndexes[campaign.key] = idx + count;
+        return tags.join(' ');
+    }
+
+    // Cycles through all 5 regional campaigns in order and picks a
+    // video that actually exists on disk (bounded loop).
+    getNextRegionalCampaign() {
+        const keys = Object.keys(REGIONAL_CAMPAIGNS);
+        for (let tries = 0; tries < keys.length; tries++) {
+            const key = keys[this.regionalCampaignIndex % keys.length];
+            this.regionalCampaignIndex++;
+            const campaign = Object.assign({ key }, REGIONAL_CAMPAIGNS[key]);
+            for (const file of campaign.videos) {
+                if (fs.existsSync(path.join(__dirname, file))) {
+                    return Object.assign({ videoFile: file }, campaign);
+                }
+            }
+            console.warn(`⚠️ No video on disk for regional campaign ${key}, skipping...`);
+        }
+        return null;
+    }
+
+    getPromoFooter(videoFile = null) {
         const cta = PROMO_CTAS[this.ctaIndex % PROMO_CTAS.length];
         this.ctaIndex++;
-        return `${cta}\n\n${this.getCountryTags()}`;
+        const tags = videoFile ? this.getRegionalTagsForVideo(videoFile) : this.getCountryTags();
+        return `${cta}\n\n${tags}`;
     }
 
     // ====== FOMO TAIL LINE ======
@@ -945,7 +1037,7 @@ class TelegramMarketingBot {
             `🎥 *The bot in action* — this is what members see every session 🤖`,
         ];
         let caption = this.processMessage(this.randomFromArray(captionPool), 'profit_upsell_video');
-        if (caption.length < 700) caption += `\n\n${this.getPromoFooter()}`;
+        if (caption.length < 700) caption += `\n\n${this.getPromoFooter(videoEntry.file)}`;
         if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
         return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
     }
@@ -1096,38 +1188,40 @@ class TelegramMarketingBot {
         const random = Math.random();
         let selectedFlow;
 
-        // Flow selection weights — video-led flows lead: videoPost 0.18 +
-        // introPost 0.08 + profitUpsell 0.14 + siteDemo 0.08 = 48% of
-        // posts lead with video.
-        if (random < 0.18) {
+        // Flow selection weights — video-led flows lead: videoPost 0.14 +
+        // regionalPromo 0.12 + introPost 0.08 + profitUpsell 0.12 +
+        // siteDemo 0.06 = 52% of posts lead with video.
+        if (random < 0.14) {
             selectedFlow = 'videoPost';
         } else if (random < 0.26) {
+            selectedFlow = 'regionalPromo';
+        } else if (random < 0.34) {
             selectedFlow = 'introPost';
-        } else if (random < 0.40) {
+        } else if (random < 0.46) {
             selectedFlow = 'profitUpsell';
-        } else if (random < 0.48) {
+        } else if (random < 0.52) {
             selectedFlow = 'siteDemo';
-        } else if (random < 0.56) {
+        } else if (random < 0.594) {
             selectedFlow = 'immediateSignal';
-        } else if (random < 0.62) {
+        } else if (random < 0.649) {
             selectedFlow = 'immediateCancellation';
-        } else if (random < 0.68) {
+        } else if (random < 0.704) {
             selectedFlow = 'premiumSignal';
-        } else if (random < 0.73) {
+        } else if (random < 0.750) {
             selectedFlow = 'freeSignal';
-        } else if (random < 0.78) {
+        } else if (random < 0.796) {
             selectedFlow = 'educational';
-        } else if (random < 0.83) {
+        } else if (random < 0.842) {
             selectedFlow = 'celebration';
-        } else if (random < 0.88) {
+        } else if (random < 0.888) {
             selectedFlow = 'marketing';
-        } else if (random < 0.92) {
+        } else if (random < 0.925) {
             selectedFlow = 'freeTrialPromo';
-        } else if (random < 0.95) {
+        } else if (random < 0.953) {
             selectedFlow = 'paymentPromo';
-        } else if (random < 0.97) {
+        } else if (random < 0.971) {
             selectedFlow = 'plansPromo';
-        } else if (random < 0.99) {
+        } else if (random < 0.989) {
             selectedFlow = 'fomoPost';
         } else {
             selectedFlow = 'socialProof';
@@ -1214,8 +1308,8 @@ class TelegramMarketingBot {
                     "🎥 Watch and learn how to WIN BIG! 🚀\n\n💎 Premium signals — buttons below 👇\n🆓 FREE TRIAL available now!"
                 ];
                 let caption = this.processMessage(this.randomFromArray(captionPool), videoEntry.caption_type);
-                // Rotating CTA + country tags on video promos (1024-char caption limit)
-                if (caption.length < 700) caption += `\n\n${this.getPromoFooter()}`;
+                // Rotating CTA + region-matched country tags on video promos (1024-char caption limit)
+                if (caption.length < 700) caption += `\n\n${this.getPromoFooter(videoEntry.file)}`;
                 if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
 
                 console.log(`🎥 Sending video: ${videoEntry.file} (${videoEntry.category})`);
@@ -1235,7 +1329,7 @@ class TelegramMarketingBot {
                     "🎥 Watch the bot collect real profits! 🚀\n\n💎 Premium signals — buttons below 👇"
                 ];
                 let caption = this.processMessage(this.randomFromArray(captionPool), 'profit_upsell_video');
-                if (caption.length < 700) caption += `\n\n${this.getPromoFooter()}`;
+                if (caption.length < 700) caption += `\n\n${this.getPromoFooter(videoEntry.file)}`;
                 if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
 
                 console.log(`🎥 Sending profit upsell video: ${videoEntry.file}`);
@@ -1256,10 +1350,11 @@ class TelegramMarketingBot {
                 }
                 if (!videoEntry) return await this.sendMessageForType('classy_promos');
 
-                const caption = `🎥 *AviSignals working LIVE on ${rotation.site}!* 🏆\n\n` +
+                let caption = `🎥 *AviSignals working LIVE on ${rotation.site}!* 🏆\n\n` +
                     `Watch the bot call real rounds on ${rotation.site} — exact predictions, real cashouts. ` +
                     `A premium code locks the same signals to YOUR platform.\n\n` +
-                    `👉 Get your code or free trial — buttons below 👇\n\n${this.getFomoLine()}`;
+                    `${this.getPromoFooter(rotation.video)}`;
+                if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
 
                 console.log(`🎥 Sending site demo: ${videoEntry.file} (${rotation.site})`);
                 return await this.sendVideoToChannel(path.join(__dirname, videoEntry.file), caption, this.getPromoKeyboard());
@@ -1283,6 +1378,32 @@ class TelegramMarketingBot {
 
                 console.log(`🎥 Sending intro video: intro.mp4`);
                 return await this.sendVideoToChannel(introPath, caption, this.getPromoKeyboard());
+            }
+
+            // ====== REGIONAL VIDEO — region-matched site clip + tags ======
+            if (messageType === 'regional_video') {
+                const campaign = this.getNextRegionalCampaign();
+                if (!campaign) {
+                    console.warn('⚠️ No regional video available, sending text instead');
+                    return await this.sendMessageForType('classy_promos');
+                }
+
+                const videoPath = path.join(__dirname, campaign.videoFile);
+                const captionPool = this.messagePool['regional_video'] || this.messagePool['marketing_video'] || [
+                    "🌍 *AviSignals dominating {REGION}!* 🚀\n\nWatch the bot win on {SITE} — code holders get this daily.\n\n👉 Buttons below 👇"
+                ];
+                let caption = this.processMessage(
+                    this.randomFromArray(captionPool)
+                        .replace(/\{REGION\}/g, campaign.region)
+                        .replace(/\{SITE\}/g, campaign.site),
+                    'regional_video'
+                );
+                // Regional footer carries this exact region's country tags
+                if (caption.length < 700) caption += `\n\n${this.getPromoFooter(campaign.videoFile)}`;
+                if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
+
+                console.log(`🌍 Sending regional video: ${campaign.videoFile} (${campaign.region})`);
+                return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
             }
 
             // ====== STANDARD MESSAGE TYPES ======
@@ -1620,11 +1741,17 @@ class TelegramMarketingBot {
         ];
 
         if (fs.existsSync(videoPath)) {
+            let videoCaption = `🎥 *Watch this quick tutorial on how to use AviSignals on ${siteName}.* Follow the entry points exactly!`;
+            // Region-matched country tags for today's site video
+            const noonTags = this.getRegionalTagsForVideo(videoFile);
+            if (videoCaption.length + noonTags.length + 2 < 1000) {
+                videoCaption += `\n\n${noonTags}`;
+            }
             queue.push({
                 type: 'video',
                 delay: 5000,
                 path: videoPath,
-                caption: `🎥 *Watch this quick tutorial on how to use AviSignals on ${siteName}.* Follow the entry points exactly!`
+                caption: videoCaption
             });
         }
 

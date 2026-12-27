@@ -169,6 +169,16 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
             // Short CTA/FOMO hook — staying under the 1024-char caption limit
             if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
 
+            // Region-matched country hashtags when the clip maps to a
+            // regional campaign (Bet365→Europe, SportyBet→Nigeria/Ghana,
+            // 1Win→Asia & Middle East, Stake→Americas, Betway→SA/Zambia/Africa)
+            if (this.getRegionalCampaignForVideo(chosen.file)) {
+                const tags = this.getRegionalTagsForVideo(chosen.file);
+                if (caption.length + tags.length + 2 < 1000) {
+                    caption += `\n\n${tags}`;
+                }
+            }
+
             const videoPath = path.join(__dirname, chosen.file);
             console.log(`🎥 [Premium Signals] Sending signals video: ${chosen.file} (site: ${siteLabel})`);
             return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());

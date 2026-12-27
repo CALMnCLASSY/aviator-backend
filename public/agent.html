@@ -1140,6 +1140,220 @@
             border-color: rgba(245, 158, 11, 0.3);
         }
 
+        /* ── Dashboard Workspace Menu (sidebar on desktop, pill bar on mobile) ── */
+        .dash-workspace {
+            display: flex;
+            gap: 24px;
+            margin-top: 26px;
+            align-items: flex-start;
+        }
+
+        .dash-menu {
+            flex: 0 0 215px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: sticky;
+            top: 16px;
+        }
+
+        .dash-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-dim);
+            font-size: 0.88em;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .dash-menu-item i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .dash-menu-item:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .dash-menu-item.active {
+            color: var(--accent);
+            background: rgba(241, 196, 15, 0.1);
+            border-color: rgba(241, 196, 15, 0.3);
+        }
+
+        .dash-menu-badge {
+            margin-left: auto;
+            background: var(--accent);
+            color: #000;
+            font-size: 0.68em;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .dash-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dash-pane.hidden {
+            display: none;
+        }
+
+        /* Quick jump cards on the overview pane */
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .quick-action-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            color: var(--text);
+            font-size: 0.88em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .quick-action-card i {
+            color: var(--accent);
+            font-size: 1.35em;
+        }
+
+        .quick-action-card span {
+            font-size: 0.8em;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .quick-action-card:hover {
+            border-color: rgba(241, 196, 15, 0.4);
+            transform: translateY(-2px);
+            background: var(--bg-card-hover);
+        }
+
+        /* Payouts pane */
+        .payout-card {
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .payout-balance-label {
+            font-size: 0.78em;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+        }
+
+        .payout-balance-val {
+            font-size: 2.3em;
+            font-weight: 800;
+            color: var(--success);
+            margin: 6px 0 16px;
+            text-shadow: 0 0 18px var(--success-glow);
+        }
+
+        .payout-rules {
+            font-size: 0.86em;
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin: 0 0 20px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .payout-rules i {
+            color: var(--accent);
+            margin-right: 6px;
+        }
+
+        .btn-payout-request {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--success), #0d9e6e);
+            color: #fff;
+            border: none;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-payout-request:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--success-glow);
+        }
+
+        @media (max-width: 859px) {
+            .dash-workspace {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .dash-menu {
+                flex: none;
+                flex-direction: row;
+                position: sticky;
+                top: 0;
+                z-index: 60;
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding: 8px 4px;
+                gap: 8px;
+                background: rgba(11, 13, 23, 0.92);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                scrollbar-width: none;
+                width: 100%;
+            }
+
+            .dash-menu::-webkit-scrollbar {
+                display: none;
+            }
+
+            .dash-menu-item {
+                flex: 0 0 auto;
+                padding: 8px 14px;
+                border-radius: 999px;
+                border: 1px solid var(--border-subtle);
+                background: rgba(255, 255, 255, 0.03);
+                font-size: 0.8em;
+            }
+
+            .dash-menu-item.active {
+                border-color: var(--accent);
+            }
+        }
+
         /* ── Modal Overlay ── */
         .modal-overlay {
             position: fixed;
@@ -1321,6 +1535,30 @@
                 </div>
             </div>
 
+            <!-- Menu-driven workspace: sidebar on desktop, pills on mobile -->
+            <div class="dash-workspace">
+                <nav class="dash-menu">
+                    <button class="dash-menu-item active" onclick="switchDashSection('overview')">
+                        <i class="fas fa-gauge-high"></i> Overview
+                    </button>
+                    <button class="dash-menu-item" onclick="switchDashSection('toolkit')">
+                        <i class="fas fa-photo-film"></i> Marketing Toolkit
+                    </button>
+                    <button class="dash-menu-item" onclick="switchDashSection('conversions')">
+                        <i class="fas fa-list-check"></i> Conversions
+                        <span class="dash-menu-badge" id="conversionsBadge">0</span>
+                    </button>
+                    <button class="dash-menu-item" onclick="switchDashSection('calculator')">
+                        <i class="fas fa-calculator"></i> Earnings Calculator
+                    </button>
+                    <button class="dash-menu-item" onclick="switchDashSection('payouts')">
+                        <i class="fas fa-wallet"></i> Payouts
+                    </button>
+                </nav>
+
+                <div class="dash-content">
+                    <!-- ═══ OVERVIEW PANE ═══ -->
+                    <div class="dash-pane" id="dashPane-overview">
             <!-- Custom Referral Link Box -->
             <div class="referral-link-box">
                 <div class="link-info">
@@ -1374,6 +1612,33 @@
                 </div>
             </div>
 
+            <!-- Quick jump shortcuts into each tool -->
+            <div class="quick-actions-grid">
+                <button class="quick-action-card" onclick="switchDashSection('toolkit')">
+                    <i class="fas fa-photo-film"></i>
+                    Open Marketing Toolkit
+                    <span>Banners, videos & captions</span>
+                </button>
+                <button class="quick-action-card" onclick="switchDashSection('conversions')">
+                    <i class="fas fa-list-check"></i>
+                    View Conversion Feed
+                    <span>Live click & sale events</span>
+                </button>
+                <button class="quick-action-card" onclick="switchDashSection('calculator')">
+                    <i class="fas fa-calculator"></i>
+                    Estimate Earnings
+                    <span>Project your 30% payouts</span>
+                </button>
+                <button class="quick-action-card" onclick="switchDashSection('payouts')">
+                    <i class="fas fa-wallet"></i>
+                    Request Payout
+                    <span>USDT TRC-20 withdrawals</span>
+                </button>
+            </div>
+                    </div><!-- /dashPane-overview -->
+
+                    <!-- ═══ EARNINGS CALCULATOR PANE ═══ -->
+                    <div class="dash-pane hidden" id="dashPane-calculator">
             <!-- Commission Calculator Slider -->
             <div class="calculator-card">
                 <div class="calc-header-row">
@@ -1396,7 +1661,10 @@
                     </div>
                 </div>
             </div>
+                    </div><!-- /dashPane-calculator -->
 
+                    <!-- ═══ MARKETING TOOLKIT PANE ═══ -->
+                    <div class="dash-pane hidden" id="dashPane-toolkit">
             <!-- ── MARKETING TOOLS & ASSET DOWNLOAD HUB ── -->
             <div class="tools-section">
                 <div class="section-header-row">
@@ -1435,7 +1703,10 @@
                     <!-- Populated dynamically via JS -->
                 </div>
             </div>
+                    </div><!-- /dashPane-toolkit -->
 
+                    <!-- ═══ CONVERSIONS PANE ═══ -->
+                    <div class="dash-pane hidden" id="dashPane-conversions">
             <!-- Conversion Activity Ledger Feed -->
             <div class="ledger-box">
                 <h3><i class="fas fa-list-check" style="color: var(--accent);"></i> Recent Conversion Feed</h3>
@@ -1458,6 +1729,25 @@
                     </table>
                 </div>
             </div>
+                    </div><!-- /dashPane-conversions -->
+
+                    <!-- ═══ PAYOUTS PANE ═══ -->
+                    <div class="dash-pane hidden" id="dashPane-payouts">
+                        <div class="payout-card">
+                            <div class="payout-balance-label">Available 30% Commission Balance</div>
+                            <div class="payout-balance-val" id="payoutBalanceAmount">$0.00</div>
+                            <ul class="payout-rules">
+                                <li><i class="fas fa-check-circle"></i> Minimum payout: <strong style="color: var(--text);">$10 USDT</strong> (TRC-20)</li>
+                                <li><i class="fas fa-bolt"></i> Requests are reviewed instantly by the admin team</li>
+                                <li><i class="fas fa-shield-halved"></i> Payouts go straight to your own USDT wallet address</li>
+                            </ul>
+                            <button class="btn-payout-request" onclick="openWithdrawModal()">
+                                <i class="fas fa-wallet"></i> Request USDT Payout
+                            </button>
+                        </div>
+                    </div><!-- /dashPane-payouts -->
+                </div><!-- /dash-content -->
+            </div><!-- /dash-workspace -->
         </div>
 
     </div>
@@ -1661,6 +1951,8 @@
 
             currentAvailableBalance = stats.availableBalance !== undefined ? stats.availableBalance : (stats.revenue * 0.3);
             document.getElementById('modalAvailableBalance').innerText = `$${currentAvailableBalance.toFixed(2)}`;
+            const payoutBalEl = document.getElementById('payoutBalanceAmount');
+            if (payoutBalEl) payoutBalEl.textContent = `$${currentAvailableBalance.toFixed(2)}`;
 
             // Render Conversion Table
             renderActivities(activities);
@@ -1668,6 +1960,11 @@
 
         function renderActivities(activities) {
             const tbody = document.querySelector('#activityTable tbody');
+            const convBadge = document.getElementById('conversionsBadge');
+            if (convBadge) {
+                convBadge.textContent = activities.length;
+                convBadge.style.display = activities.length ? 'inline-block' : 'none';
+            }
             if (!tbody) return;
 
             if (activities.length === 0) {
@@ -1746,6 +2043,36 @@
             }
         }
 
+        // ── Dashboard workspace menu ──
+        // Switch between Overview / Toolkit / Conversions / Calculator /
+        // Payouts panes. Leaving the toolkit pauses any playing videos.
+        let currentDashSection = 'overview';
+        function switchDashSection(section) {
+            if (currentDashSection === 'toolkit' && section !== 'toolkit') {
+                document.querySelectorAll('#dashPane-toolkit video').forEach(v => v.pause());
+            }
+            currentDashSection = section;
+
+            document.querySelectorAll('.dash-pane').forEach(p => p.classList.add('hidden'));
+            const pane = document.getElementById('dashPane-' + section);
+            if (pane) pane.classList.remove('hidden');
+
+            document.querySelectorAll('.dash-menu-item').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('onclick') === `switchDashSection('${section}')`);
+            });
+
+            // Mirror the available withdrawable balance into the payouts pane
+            if (section === 'payouts') {
+                const target = document.getElementById('payoutBalanceAmount');
+                if (target) target.textContent = `$${(currentAvailableBalance || 0).toFixed(2)}`;
+            }
+
+            // Lazy-load toolkit videos the moment the pane becomes visible
+            if (section === 'toolkit') {
+                observeAssetVideos(document.getElementById('toolsVideosGrid'));
+            }
+        }
+
         function switchToolsTab(tab) {
             const btns = document.querySelectorAll('.tools-tab-btn');
             btns.forEach(b => b.classList.remove('active'));
@@ -1764,6 +2091,8 @@
             } else if (tab === 'videos') {
                 btns[1].classList.add('active');
                 vidGrid.classList.remove('hidden');
+                // Kick off lazy loading for newly visible video cards
+                observeAssetVideos(vidGrid);
             } else {
                 btns[2].classList.add('active');
                 scriptGrid.classList.remove('hidden');
