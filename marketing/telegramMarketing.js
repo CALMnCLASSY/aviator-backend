@@ -110,21 +110,49 @@ class TelegramMarketingBot {
         // Image and video queues for fair rotation (no repeats until all used)
         this.imageQueues = {}; // Per-category image queues
         this.videoQueue = [];
+        this.newVideoQueue = [];
+        this.legacyVideoQueue = [];
+        this.upsellVideoQueue = [];
         this.totalMessagesSent = 0;
         this.countryTagIndex = 0;
         this.ctaIndex = 0;
         this.fomoIndex = 0;
         this.keyboardIndex = 0;
 
-        // ====== ALL 18 VIDEOS with context-aware categories ======
-        this.videoLibrary = [
-            { file: '1winworks.mp4', category: 'tutorial', caption_type: 'tutorial_video' },
+        // ====== VIDEO LIBRARIES — "mostly new, keep some old" (~80/20) ======
+        // High-converting upsell/proof clips — bot working + big profits
+        this.upsellVideoLibrary = [
+            { file: 'botworking.mp4', category: 'demo', caption_type: 'profit_upsell_video' },
+            { file: 'botworking2.mp4', category: 'demo', caption_type: 'profit_upsell_video' },
+            { file: 'botrunning.mp4', category: 'demo', caption_type: 'profit_upsell_video' },
+            { file: '1000eurosin1round.mp4', category: 'profit', caption_type: 'profit_upsell_video' },
+            { file: '30000profit.mp4', category: 'profit', caption_type: 'profit_upsell_video' },
+            { file: 'easyprofit.mp4', category: 'profit', caption_type: 'profit_upsell_video' },
+            { file: 'morningprofit.mp4', category: 'profit', caption_type: 'profit_upsell_video' },
+            { file: 'sportybet80000profit.mp4', category: 'profit', caption_type: 'profit_upsell_video' },
+            { file: 'nightprofit.mp4', category: 'profit', caption_type: 'profit_upsell_video' }
+        ];
+
+        // Fresh content — upsell clips plus every site demo & tutorial
+        this.newVideoLibrary = [
+            ...this.upsellVideoLibrary,
+            { file: 'howtogetcode.mp4', category: 'tutorial', caption_type: 'how_to_get_code_video' },
+            { file: 'intro.mp4', category: 'tutorial', caption_type: 'intro_video' },
+            { file: 'howitworks.mp4', category: 'tutorial', caption_type: 'tutorial_video' },
+            { file: '1winworks.mp4', category: 'demo', caption_type: 'tutorial_video' },
+            { file: '1xbetworks.mp4', category: 'demo', caption_type: 'bot_demo_video' },
+            { file: 'bet365works.mp4', category: 'demo', caption_type: 'bot_demo_video' },
             { file: 'betwayworks.mp4', category: 'demo', caption_type: 'bot_demo_video' },
             { file: 'sportybetworks.mp4', category: 'demo', caption_type: 'bot_demo_video' },
             { file: 'stakeworks.mp4', category: 'demo', caption_type: 'bot_demo_video' },
-            { file: 'botworking2.mp4', category: 'demo', caption_type: 'bot_demo_video' },
             { file: 'hollywoodworks.mp4', category: 'demo', caption_type: 'bot_demo_video' },
+            { file: 'mozzartworks.mp4', category: 'demo', caption_type: 'bot_demo_video' },
             { file: 'getfreecode.mp4', category: 'demo', caption_type: 'bot_demo_video' },
+            { file: 'premiumchannel.mp4', category: 'tutorial', caption_type: 'tutorial_video' }
+        ];
+
+        // Legacy reels — kept in light rotation (~20% of video posts)
+        this.legacyVideoLibrary = [
             { file: 'marketingluckno.mp4', category: 'motivational', caption_type: 'motivational_video' },
             { file: 'marketingvid2.mp4', category: 'marketing', caption_type: 'marketing_video' },
             { file: 'marketingvid3.mp4', category: 'marketing', caption_type: 'marketing_video' },
@@ -144,9 +172,25 @@ class TelegramMarketingBot {
             { file: 'marketingvid17.mp4', category: 'marketing', caption_type: 'marketing_video' },
             { file: 'marketingvid18.mp4', category: 'marketing', caption_type: 'marketing_video' },
             { file: 'marketingvid19.mp4', category: 'marketing', caption_type: 'marketing_video' },
-            { file: 'marketingvid20.mp4', category: 'marketing', caption_type: 'marketing_video' },
-            { file: 'premiumchannel.mp4', category: 'tutorial', caption_type: 'tutorial_video' }
+            { file: 'marketingvid20.mp4', category: 'marketing', caption_type: 'marketing_video' }
         ];
+
+        // Combined library kept for compatibility (status counts, subclasses)
+        this.videoLibrary = [...this.newVideoLibrary, ...this.legacyVideoLibrary];
+
+        // Daily opener videos — 8 AM EAT post leads with today's clip
+        this.dailyStartVideos = {
+            0: { day: 'Sunday', file: 'sundayvid.mp4' },
+            1: { day: 'Monday', file: 'mondaybotvid.mp4' },
+            2: { day: 'Tuesday', file: 'tuesdayvid.mp4' },
+            3: { day: 'Wednesday', file: 'wednesdayvid.mp4' },
+            4: { day: 'Thursday', file: 'thursdayvid.mp4' },
+            5: { day: 'Friday', file: 'fridayvid.mp4' },
+            6: { day: 'Saturday', file: 'saturdayvid.mp4' }
+        };
+
+        // Night-close clips — 8 PM EAT post alternates strictly between these
+        this.nightCloseVideos = ['nightvid.mp4', 'nightprofit.mp4'];
 
         // ====== ALL 36 IMAGES mapped to context categories ======
         this.imageLibrary = {
@@ -266,11 +310,24 @@ class TelegramMarketingBot {
                 { type: 'classy_promos', weight: 0.8, delay: [3, 5] }
             ],
 
+            // Profit Upsell Flow — big win-proof/bot-working clip with a
+            // promo footer, then a FOMO follow-up
+            profitUpsell: [
+                { type: 'profit_upsell', weight: 1 },
+                { type: 'fomo', weight: 0.6, delay: [1, 2] }
+            ],
+
             // Site Demo Flow — sends the proof video matching today's
             // weekly site rotation ("watch it win on {site}")
             siteDemo: [
                 { type: 'site_demo', weight: 1 },
                 { type: 'fomo', weight: 0.7, delay: [2, 4] }
+            ],
+
+            // Intro Flow — the welcoming "meet the bot" clip for
+            // new channel members
+            introPost: [
+                { type: 'intro_video', weight: 1 }
             ],
 
             // FOMO Flow — scarcity/missed-win hooks for non-buyers
@@ -326,12 +383,12 @@ class TelegramMarketingBot {
 
         // Weekly Site & Video Rotation (EAT Timezone)
         this.weeklyRotation = {
-            1: { site: 'Betika', video: 'howitworks.mp4' },       // Monday
-            2: { site: '1Win', video: '1winworks.mp4' },           // Tuesday
-            3: { site: 'Betway', video: 'betwayworks.mp4' },         // Wednesday
-            4: { site: 'SportyBet', video: 'sportybetworks.mp4' },   // Thursday
-            5: { site: 'Stake', video: 'stakeworks.mp4' },           // Friday
-            6: { site: 'MozzartBet', video: 'mozzartworks.mp4' },   // Saturday
+            1: { site: '1xBet', video: '1xbetworks.mp4' },           // Monday
+            2: { site: '1Win', video: '1winworks.mp4' },            // Tuesday
+            3: { site: 'Betway', video: 'betwayworks.mp4' },        // Wednesday
+            4: { site: 'SportyBet', video: 'sportybetworks.mp4' },  // Thursday
+            5: { site: 'Stake', video: 'stakeworks.mp4' },          // Friday
+            6: { site: 'Bet365', video: 'bet365works.mp4' },        // Saturday
             0: { site: 'Hollywoodbets', video: 'hollywoodworks.mp4' } // Sunday
         };
     }
@@ -679,28 +736,90 @@ class TelegramMarketingBot {
         }
     }
 
-    // ====== VIDEO SELECTION (round-robin through all 18) ======
+    // ====== EAT DATE HELPERS (Africa/Nairobi = UTC+3, no DST) ======
+    getEATNow() {
+        return new Date(Date.now() + 3 * 60 * 60 * 1000);
+    }
+
+    getEATDayOfWeek() {
+        return this.getEATNow().getUTCDay(); // 0 = Sunday .. 6 = Saturday
+    }
+
+    getEATDayName() {
+        return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][this.getEATDayOfWeek()];
+    }
+
+    getEATDayOfYear() {
+        const now = this.getEATNow();
+        const startOfYear = Date.UTC(now.getUTCFullYear(), 0, 0);
+        return Math.floor((now.getTime() - startOfYear) / 86400000);
+    }
+
+    // ====== NIGHT-CLOSE VIDEO — strict alternation via persisted state ======
+    getNextNightCloseVideo() {
+        // Keyed per channel so the main bot and agent bot each alternate
+        // strictly night-after-night instead of sharing one counter.
+        const stateKey = 'nightVideoIndex_' + (this.channelId || 'main');
+        const state = this.loadMarketingState();
+        const idx = (typeof state[stateKey] === 'number')
+            ? state[stateKey]
+            : (this.getEATDayOfYear() % 2);
+        const file = this.nightCloseVideos[idx % 2];
+        this.saveMarketingState({ [stateKey]: (idx + 1) % 2 });
+        return file;
+    }
+
+    // ====== VIDEO SELECTION (~80% new library / ~20% legacy reels) ======
+    drawFromVideoQueue(queueName, library) {
+        if (!Array.isArray(this[queueName]) || this[queueName].length === 0) {
+            this[queueName] = [...library].sort(() => Math.random() - 0.5);
+            console.log(`🔄 ${queueName} refilled and shuffled`);
+        }
+        return this[queueName].shift();
+    }
+
     getNextVideo() {
         try {
-            // Refill queue when empty (shuffle for variety)
-            if (this.videoQueue.length === 0) {
-                this.videoQueue = [...this.videoLibrary].sort(() => Math.random() - 0.5);
-                console.log('🔄 Video queue refilled and shuffled');
-            }
+            const preferNew = Math.random() < 0.8;
+            const order = preferNew
+                ? [['newVideoQueue', this.newVideoLibrary], ['legacyVideoQueue', this.legacyVideoLibrary]]
+                : [['legacyVideoQueue', this.legacyVideoLibrary], ['newVideoQueue', this.newVideoLibrary]];
 
-            const videoEntry = this.videoQueue.shift();
-            const videoPath = path.join(__dirname, videoEntry.file);
-
-            if (fs.existsSync(videoPath)) {
-                console.log(`🎥 Selected video: ${videoEntry.file} (${videoEntry.category})`);
-                return videoEntry;
-            } else {
-                console.warn(`⚠️ Video file not found: ${videoEntry.file}, skipping...`);
-                // Try the next one
-                return this.videoQueue.length > 0 ? this.getNextVideo() : null;
+            for (const [queueName, library] of order) {
+                for (let tries = 0; tries < library.length; tries++) {
+                    const videoEntry = this.drawFromVideoQueue(queueName, library);
+                    if (!videoEntry) break;
+                    const videoPath = path.join(__dirname, videoEntry.file);
+                    if (fs.existsSync(videoPath)) {
+                        console.log(`🎥 Selected video: ${videoEntry.file} (${videoEntry.category})`);
+                        return videoEntry;
+                    }
+                    console.warn(`⚠️ Video file not found: ${videoEntry.file}, skipping...`);
+                }
             }
+            return null;
         } catch (error) {
             console.error('❌ Error getting next video:', error);
+            return null;
+        }
+    }
+
+    // ====== UPSELL VIDEO SELECTION (non-repeating shuffled queue) ======
+    getNextUpsellVideo() {
+        try {
+            for (let tries = 0; tries < this.upsellVideoLibrary.length; tries++) {
+                const videoEntry = this.drawFromVideoQueue('upsellVideoQueue', this.upsellVideoLibrary);
+                if (!videoEntry) return null;
+                const videoPath = path.join(__dirname, videoEntry.file);
+                if (fs.existsSync(videoPath)) {
+                    console.log(`🎥 Selected upsell video: ${videoEntry.file}`);
+                    return videoEntry;
+                }
+                console.warn(`⚠️ Upsell video file not found: ${videoEntry.file}, skipping...`);
+            }
+            return null;
+        } catch (error) {
+            console.error('❌ Error getting upsell video:', error);
             return null;
         }
     }
@@ -815,19 +934,19 @@ class TelegramMarketingBot {
     }
 
     // ====== RANDOM PROOF VIDEO ======
-    // Replaces the old "watch the bot win" link button — posts one random
-    // bot-working video with a short caption after promo/win posts.
+    // Replaces the old "watch the bot win" link button — posts one upsell
+    // video (bot working / big profit) with a promo caption after promo posts.
     async sendRandomProofVideo() {
-        const videoEntry = this.getNextVideo();
+        const videoEntry = this.getNextUpsellVideo();
         if (!videoEntry) return false;
         const videoPath = path.join(__dirname, videoEntry.file);
         if (!fs.existsSync(videoPath)) return false;
-        const captions = [
+        const captionPool = this.messagePool['profit_upsell_video'] || [
             `🎥 *The bot in action* — this is what members see every session 🤖`,
-            `🎥 *Proof, not promises* — the bot calling rounds live 💰`,
-            `🤖 *Watch it call the round* — entry, cashout, win. Every day. 🎯`,
         ];
-        const caption = captions[Math.floor(Math.random() * captions.length)];
+        let caption = this.processMessage(this.randomFromArray(captionPool), 'profit_upsell_video');
+        if (caption.length < 700) caption += `\n\n${this.getPromoFooter()}`;
+        if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
         return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
     }
 
@@ -977,33 +1096,38 @@ class TelegramMarketingBot {
         const random = Math.random();
         let selectedFlow;
 
-        // Flow selection weights — video-first: demo videos are the main
-        // marketing angle, win claims and FOMO get their own flows.
-        if (random < 0.28) {
+        // Flow selection weights — video-led flows lead: videoPost 0.18 +
+        // introPost 0.08 + profitUpsell 0.14 + siteDemo 0.08 = 48% of
+        // posts lead with video.
+        if (random < 0.18) {
             selectedFlow = 'videoPost';
-        } else if (random < 0.36) {
+        } else if (random < 0.26) {
+            selectedFlow = 'introPost';
+        } else if (random < 0.40) {
+            selectedFlow = 'profitUpsell';
+        } else if (random < 0.48) {
             selectedFlow = 'siteDemo';
-        } else if (random < 0.46) {
+        } else if (random < 0.56) {
             selectedFlow = 'immediateSignal';
-        } else if (random < 0.53) {
+        } else if (random < 0.62) {
             selectedFlow = 'immediateCancellation';
-        } else if (random < 0.60) {
+        } else if (random < 0.68) {
             selectedFlow = 'premiumSignal';
-        } else if (random < 0.66) {
+        } else if (random < 0.73) {
             selectedFlow = 'freeSignal';
-        } else if (random < 0.72) {
-            selectedFlow = 'educational';
         } else if (random < 0.78) {
+            selectedFlow = 'educational';
+        } else if (random < 0.83) {
             selectedFlow = 'celebration';
-        } else if (random < 0.84) {
+        } else if (random < 0.88) {
             selectedFlow = 'marketing';
-        } else if (random < 0.90) {
+        } else if (random < 0.92) {
             selectedFlow = 'freeTrialPromo';
-        } else if (random < 0.93) {
-            selectedFlow = 'paymentPromo';
         } else if (random < 0.95) {
-            selectedFlow = 'plansPromo';
+            selectedFlow = 'paymentPromo';
         } else if (random < 0.97) {
+            selectedFlow = 'plansPromo';
+        } else if (random < 0.99) {
             selectedFlow = 'fomoPost';
         } else {
             selectedFlow = 'socialProof';
@@ -1098,9 +1222,29 @@ class TelegramMarketingBot {
                 return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
             }
 
+            // ====== PROFIT UPSELL — bot-working/big-profit clip + promo ======
+            if (messageType === 'profit_upsell') {
+                const videoEntry = this.getNextUpsellVideo();
+                if (!videoEntry) {
+                    console.warn('⚠️ No upsell video available, sending text instead');
+                    return await this.sendMessageForType('classy_promos');
+                }
+
+                const videoPath = path.join(__dirname, videoEntry.file);
+                const captionPool = this.messagePool['profit_upsell_video'] || this.messagePool['marketing_video'] || [
+                    "🎥 Watch the bot collect real profits! 🚀\n\n💎 Premium signals — buttons below 👇"
+                ];
+                let caption = this.processMessage(this.randomFromArray(captionPool), 'profit_upsell_video');
+                if (caption.length < 700) caption += `\n\n${this.getPromoFooter()}`;
+                if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
+
+                console.log(`🎥 Sending profit upsell video: ${videoEntry.file}`);
+                return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
+            }
+
             // ====== SITE DEMO — proof video matching today's site ======
             if (messageType === 'site_demo') {
-                const today = new Date().getDay();
+                const today = this.getEATDayOfWeek();
                 const rotation = this.weeklyRotation[today] || this.weeklyRotation[1];
                 const demoPath = path.join(__dirname, rotation.video);
 
@@ -1119,6 +1263,26 @@ class TelegramMarketingBot {
 
                 console.log(`🎥 Sending site demo: ${videoEntry.file} (${rotation.site})`);
                 return await this.sendVideoToChannel(path.join(__dirname, videoEntry.file), caption, this.getPromoKeyboard());
+            }
+
+            // ====== INTRO VIDEO — welcoming "meet the bot" clip ======
+            if (messageType === 'intro_video') {
+                const introPath = path.join(__dirname, 'intro.mp4');
+                if (!fs.existsSync(introPath)) {
+                    console.warn('⚠️ intro.mp4 not found, sending text instead');
+                    return await this.sendMessageForType('classy_promos');
+                }
+
+                const captionPool = this.messagePool['intro_video'] || this.messagePool['how_to_get_code_video'] || [
+                    "🤖 *Meet the AviSignals Bot!* 🚀\n\n👉 Get your code — buttons below 👇"
+                ];
+                let caption = this.processMessage(this.randomFromArray(captionPool), 'intro_video');
+                // Rotating CTA + FOMO hook (1024-char caption limit)
+                if (caption.length < 700) caption += `\n\n${this.getPromoFooter()}`;
+                if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
+
+                console.log(`🎥 Sending intro video: intro.mp4`);
+                return await this.sendVideoToChannel(introPath, caption, this.getPromoKeyboard());
             }
 
             // ====== STANDARD MESSAGE TYPES ======
@@ -1396,27 +1560,37 @@ class TelegramMarketingBot {
 
     async runMorningSession() {
         console.log('🌅 Executing scheduled Morning Session...');
-        let imagePath = path.join(__dirname, 'images', 'gettheedge.jpeg');
-        if (!fs.existsSync(imagePath)) {
-            imagePath = path.join(__dirname, 'images', 'avisignalsmainhome.jpg');
-        }
 
-        const queue = [
-            {
-                type: 'text',
-                content: `🌅 *Good Morning Family!* Today is a fresh opportunity to dominate the Aviator charts.\n\n🎯 *Daily Target:* We are aiming for a consistent +200% growth on our stakes today. Discipline is key — do not get greedy!\n\n💡 *Basic Rule:* Split your bets, cash out the first at 1.5x to secure your stake, and let the second ride to our predicted multipliers.`
-            }
+        // Lead with today's daily start video — energetic opener assuring
+        // members the bot is LIVE and they should grab a code now.
+        const todayDaily = this.dailyStartVideos[this.getEATDayOfWeek()];
+        const dailyVideoPath = path.join(__dirname, todayDaily.file);
+        const captionPool = this.messagePool['daily_start_video'] || [
+            `🌅 *The bot is LIVE this ${'{DAY}'}!* Get your activation code — buttons below 👇`
         ];
+        const dailyCaption = this.randomFromArray(captionPool).replace(/\{DAY\}/g, todayDaily.day);
 
-        if (fs.existsSync(imagePath)) {
+        const queue = [];
+
+        if (fs.existsSync(dailyVideoPath)) {
             queue.push({
-                type: 'image',
-                delay: 5000,
-                path: imagePath,
-                caption: `🤖 *Make sure your bot dashboard is ready.* Get daily codes from the app and lock in your predictions.\n\n👉 Tap the buttons below 👇`,
+                type: 'video',
+                path: dailyVideoPath,
+                caption: dailyCaption,
                 buttons: true
             });
+        } else {
+            console.warn(`⚠️ Daily start video missing: ${todayDaily.file} — sending text opener`);
+            queue.push({ type: 'text', content: dailyCaption, buttons: true });
         }
+
+        // Morning target / discipline text
+        queue.push({
+            type: 'text',
+            delay: 5000,
+            content: `🎯 *Daily Target:* We are aiming for a consistent +200% growth on our stakes today. Discipline is key — do not get greedy!\n\n💡 *Basic Rule:* Split your bets, cash out the first at 1.5x to secure your stake, and let the second ride to our predicted multipliers.`,
+            buttons: true
+        });
 
         // Append channel template (supported countries/currencies/sites)
         queue.push({
@@ -1431,7 +1605,7 @@ class TelegramMarketingBot {
 
     async runNoonSession() {
         console.log('🎰 Executing scheduled Noon Session...');
-        const today = new Date().getDay(); // 0 is Sunday, 1 is Monday, etc.
+        const today = this.getEATDayOfWeek(); // 0 is Sunday, 1 is Monday, etc.
         const rotation = this.weeklyRotation[today] || this.weeklyRotation[1];
 
         const siteName = rotation.site;
@@ -1492,12 +1666,28 @@ class TelegramMarketingBot {
             testimonialPath = path.join(__dirname, 'images', 'stakewithdr1.jpg');
         }
 
-        const queue = [
-            {
-                type: 'text',
-                content: `💥 *WHAT A DAY!* Another highly profitable session in the books. Our members absolutely crushed it today! 💰`
-            }
+        // Close the day with the alternating night-close video — celebrates
+        // today's profits and pushes codes for late rounds / tomorrow.
+        const nightVideo = this.getNextNightCloseVideo();
+        const nightVideoPath = path.join(__dirname, nightVideo);
+        const nightCaptionPool = this.messagePool['night_close_video'] || [
+            `🌙 *Another profitable day closed!* Lock in your code — buttons below 👇`
         ];
+        const nightCaption = this.randomFromArray(nightCaptionPool).replace(/\{DAY\}/g, this.getEATDayName());
+
+        const queue = [];
+
+        if (fs.existsSync(nightVideoPath)) {
+            queue.push({
+                type: 'video',
+                path: nightVideoPath,
+                caption: nightCaption,
+                buttons: true
+            });
+        } else {
+            console.warn(`⚠️ Night close video missing: ${nightVideo} — sending text closer`);
+            queue.push({ type: 'text', content: nightCaption, buttons: true });
+        }
 
         if (fs.existsSync(winProofPath)) {
             queue.push({

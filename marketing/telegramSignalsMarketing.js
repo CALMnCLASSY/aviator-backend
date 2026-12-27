@@ -2,6 +2,8 @@
 'use strict';
 
 const fetch = require('node-fetch');
+const fs = require('fs');
+const path = require('path');
 const TelegramMarketingBot = require('./telegramMarketing');
 
 // The OFFICIAL main channel — where videos, win proofs, code drops
@@ -21,17 +23,40 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
             "22Bet", "Betway", "Melbet", "Hollywoodbets", "Parimatch", "Stake"
         ];
         this.siteIndex = 0;
+
+        // Dedicated video libraries for the signals channel — strict
+        // alternation keeps BOTH bot-working clips AND betting-site
+        // live-proof clips dropping regularly.
+        this.signalsBotVideos = [
+            'botworking.mp4', 'botworking2.mp4', 'botrunning.mp4', 'intro.mp4',
+            '1000eurosin1round.mp4', '30000profit.mp4', 'easyprofit.mp4',
+            'sportybet80000profit.mp4'
+        ];
+        this.signalsSiteVideos = [
+            { file: '1winworks.mp4', site: '1Win' },
+            { file: '1xbetworks.mp4', site: '1xBet' },
+            { file: 'bet365works.mp4', site: 'Bet365' },
+            { file: 'betwayworks.mp4', site: 'Betway' },
+            { file: 'sportybetworks.mp4', site: 'SportyBet' },
+            { file: 'stakeworks.mp4', site: 'Stake' },
+            { file: 'hollywoodworks.mp4', site: 'Hollywoodbets' },
+            { file: 'mozzartworks.mp4', site: 'MozzartBet' }
+        ];
+        this.signalsBotVideoQueue = [];
+        this.signalsSiteVideoQueue = [];
+        this.signalsVideoTurn = 0; // 0 = bot clip, 1 = site clip
+        this.lastSignalsVideoFile = null;
     }
 
     // Rotating footers pushed under result posts — each one names the
     // site the signal was for. Links live on the inline buttons now.
     getSignalsFooter(site) {
         const footers = [
-            `💎 Want live signals for *${site}*? Tap *Get Your Code* below 👇`,
-            `🔑 *${site}* predictions unlock with a premium code — buttons below 👇`,
-            `🆓 No code yet? Tap *Free Trial* below for a 60-min bot session 👇`,
-            `📡 Signals like this run 24/7 for premium members on *${site}* — buttons below 👇`,
-            `🎥 Watch the bot win LIVE + daily win proofs — tap *Main Channel* below 👇`,
+            `💎 Stop waiting for signals — run the Premium Bot on *${site}* 24/7! Tap *Get Your Code* below 👇`,
+            `🔑 The bot calls every round on *${site}* for premium members — buttons below 👇`,
+            `🆓 No code yet? Tap *Free Trial* below to test the bot free, then unlock *${site}* 👇`,
+            `📡 Don't wait for the next post — the Premium Bot predicts nonstop on *${site}* 24/7 👇`,
+            `🎥 Watch the bot win LIVE + grab your own for *${site}* — buttons below 👇`,
         ];
         this.signalsFooterIndex = (this.signalsFooterIndex || 0) + 1;
         return footers[this.signalsFooterIndex % footers.length];
@@ -84,6 +109,75 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
         return null;
     }
 
+    // Alternating bot-working / betting-site video for the signals
+    // channel. Turn 0 = bot-working/profit/intro clip, turn 1 = live
+    // proof of the bot running on a specific betting site.
+    async sendSignalsBotVideo(activeSite) {
+        try {
+            let chosen = null;
+
+            if (this.signalsVideoTurn === 0) {
+                // Bot-working / profit / intro clip — bounded non-repeating draw
+                for (let tries = 0; tries < this.signalsBotVideos.length; tries++) {
+                    const file = this.drawFromVideoQueue('signalsBotVideoQueue', this.signalsBotVideos);
+                    if (!file) break;
+                    if (fs.existsSync(path.join(__dirname, file))) {
+                        chosen = { file, site: null };
+                        break;
+                    }
+                    console.warn(`⚠️ [Premium Signals] Video file not found: ${file}, skipping...`);
+                }
+            } else {
+                // Betting-site live proof — prefer the clip matching the
+                // site this cycle is signalling, unless we literally just
+                // sent that exact file.
+                const match = this.signalsSiteVideos.find(v => v.site === activeSite);
+                if (match && match.file !== this.lastSignalsVideoFile
+                    && fs.existsSync(path.join(__dirname, match.file))) {
+                    chosen = match;
+                } else {
+                    for (let tries = 0; tries < this.signalsSiteVideos.length; tries++) {
+                        const entry = this.drawFromVideoQueue('signalsSiteVideoQueue', this.signalsSiteVideos);
+                        if (!entry) break;
+                        if (entry.file === this.lastSignalsVideoFile) continue;
+                        if (fs.existsSync(path.join(__dirname, entry.file))) {
+                            chosen = entry;
+                            break;
+                        }
+                        console.warn(`⚠️ [Premium Signals] Video file not found: ${entry.file}, skipping...`);
+                    }
+                }
+            }
+
+            if (!chosen) {
+                console.warn('⚠️ [Premium Signals] No signals video available this turn');
+                return false;
+            }
+
+            // Strict alternation + remember the last file sent
+            this.signalsVideoTurn = 1 - this.signalsVideoTurn;
+            this.lastSignalsVideoFile = chosen.file;
+
+            const siteLabel = chosen.site || activeSite || 'your betting site';
+            const captionPool = this.messagePool['signals_bot_upsell'] || [
+                "🤖 *Run the Premium Bot yourself 24/7!* 🚀\n\n👉 Get your code — buttons below 👇"
+            ];
+            let caption = this.processMessage(
+                this.randomFromArray(captionPool).replace(/\{SITE\}/g, siteLabel),
+                'signals_bot_upsell'
+            );
+            // Short CTA/FOMO hook — staying under the 1024-char caption limit
+            if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
+
+            const videoPath = path.join(__dirname, chosen.file);
+            console.log(`🎥 [Premium Signals] Sending signals video: ${chosen.file} (site: ${siteLabel})`);
+            return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
+        } catch (err) {
+            console.error('❌ [Premium Signals] sendSignalsBotVideo error:', err.message);
+            return false;
+        }
+    }
+
     async runPremiumSignalsLoop() {
         console.log('📡 [Premium Signals] Starting loop...');
         while (this.isRunning) {
@@ -109,13 +203,22 @@ class TelegramSignalsMarketingBot extends TelegramMarketingBot {
                 // Increment site pointer so next cycle uses a different betting site
                 this.siteIndex++;
 
-                // Every ~6th cycle (~13 min), keep the channel engaged with
-                // rotating promo/educational/video content — pushes members
-                // toward getting a code for their own site.
-                if (this.siteIndex % 6 === 0 && this.isRunning) {
+                // Every ~4th cycle (~9 min), ALWAYS drop a bot-working or
+                // betting-site proof video so members constantly see the
+                // Premium Bot running live on real sites.
+                if (this.siteIndex % 4 === 0 && this.isRunning) {
                     await new Promise(resolve => setTimeout(resolve, 30 * 1000));
                     if (!this.isRunning) break;
-                    const engaging = ['tips', 'free_trial', 'classy_promos', 'plans_promo', 'video', 'fomo'];
+                    await this.sendSignalsBotVideo(activeSite);
+                }
+
+                // Every ~6th cycle (~13 min), keep the channel engaged with
+                // rotating promo/educational content — skipped when a video
+                // already just dropped on the %4 slot so we don't double-post.
+                if (this.siteIndex % 6 === 0 && this.siteIndex % 4 !== 0 && this.isRunning) {
+                    await new Promise(resolve => setTimeout(resolve, 30 * 1000));
+                    if (!this.isRunning) break;
+                    const engaging = ['tips', 'free_trial', 'classy_promos', 'plans_promo', 'fomo'];
                     const pick = engaging[(Math.floor(this.siteIndex / 6)) % engaging.length];
                     await this.sendMessageForType(pick);
                 }

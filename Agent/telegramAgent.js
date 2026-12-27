@@ -606,9 +606,12 @@ BUSINESS OVERVIEW:
 - Main marketing angle: VIDEO PROOFS of the bot working on specific sites + win claims — demo videos dominate the rotation
 
 VIDEO PROOF ASSETS (in marketing/ — demo videos per site):
-- Site demos: 1winworks.mp4 (1Win), betwayworks.mp4 (Betway), sportybetworks.mp4 (SportyBet), stakeworks.mp4 (Stake), hollywoodworks.mp4 (Hollywoodbets), mozzartworks.mp4 (MozzartBet)
-- General proof: botworking.mp4, botworking2.mp4, botrunning.mp4, howitworks.mp4, fulltutorial.mp4, freetrialvid.mp4, getfreecode.mp4, buycode.mp4, premiumchannel.mp4
+- Site demos: 1winworks.mp4 (1Win), 1xbetworks.mp4 (1xBet), bet365works.mp4 (Bet365), betwayworks.mp4 (Betway), sportybetworks.mp4 (SportyBet), stakeworks.mp4 (Stake), hollywoodworks.mp4 (Hollywoodbets), mozzartworks.mp4 (MozzartBet)
+- Bot/profit proof: botworking.mp4, botworking2.mp4, botrunning.mp4, 1000eurosin1round.mp4, 30000profit.mp4, easyprofit.mp4, morningprofit.mp4, nightprofit.mp4, nightvid.mp4, sportybet80000profit.mp4
+- Tutorials: intro.mp4, howtogetcode.mp4, howitworks.mp4, fulltutorial.mp4, freetrialvid.mp4, getfreecode.mp4, buycode.mp4, premiumchannel.mp4
+- Daily session clips: mondaybotvid.mp4, tuesdayvid.mp4, wednesdayvid.mp4, thursdayvid.mp4, fridayvid.mp4, saturdayvid.mp4, sundayvid.mp4
 - Win screenshots: marketing/images/ (win proof shots for Stake, Hollywoodbets, SportyBet, Betika, 1xBet + withdrawals)
+- /videos lists every sendable video key; /sendvideo pushes one to a client or the channel
 
 MARKETING EVENTS (scheduled daily):
 - 1:00 PM EAT — Animated Code Drop in channel (countdown → code reveal → how-to video + poll + dice)
@@ -641,6 +644,8 @@ AVAILABLE ADMIN COMMANDS (remind user if relevant):
 /lookup [email|ref] — check a payment status
 /resendcode [email|ref] — resend activation code email
 /sendcode [chat_id] — DM activation code to a client
+/videos — list all sendable proof video keys (+ file size)
+/sendvideo [chat_id|channel] [video_key] — push a proof video to a client chat or the channel
 /poll [q] | [opt1] | [opt2] — custom channel poll
 /polloff /pollon — toggle the daily channel poll
 /pollresults — close pending polls and post results
@@ -971,6 +976,78 @@ async function handleAdminMessage(message) {
  return;
  }
 
+ // ── /videos — list the full proof-video catalogue ──────────
+ if (text.startsWith('/videos')) {
+ const { listAvailableVideos } = require('./clientMediaAssets');
+ const vids = listAvailableVideos();
+ const byKey = Object.fromEntries(vids.map(v => [v.key, v]));
+ const groups = [
+ ['🎯 Site Demos', ['sportybet', 'betway', '1win', '1xbet', 'bet365', 'hollywood', 'stake', 'mozzart']],
+ ['🤖 Bot Working', ['bot_working', 'bot_working2', 'bot_running']],
+ ['💰 Profit Proof', ['profit_1000_eur', 'profit_30000', 'profit_easy', 'profit_sportybet_80k', 'profit_morning', 'profit_night', 'night_vid']],
+ ['📚 Tutorials', ['intro', 'welcome', 'how_to_get_code', 'tutorial', 'free_trial', 'get_free_code', 'buy_code', 'buy_code_1w', 'premium_channel']],
+ ['📅 Daily Clips', ['daily_mon', 'daily_tue', 'daily_wed', 'daily_thu', 'daily_fri', 'daily_sat', 'daily_sun']],
+ ];
+ let msg = `🎥 *Video Catalogue* (${vids.filter(v => v.exists).length}/${vids.length} on disk)\n`;
+ const grouped = new Set();
+ for (const [label, keys] of groups) {
+ msg += `\n*${label}*\n`;
+ for (const k of keys) {
+ const v = byKey[k];
+ if (!v) continue;
+ grouped.add(k);
+ const tooBig = v.sizeMB > 50 ? ' ⚠️>50MB' : '';
+ msg += `• \`${k}\` — ${v.file} (${v.exists ? v.sizeMB + 'MB' : 'MISSING'}${tooBig})\n`;
+ }
+ }
+ const rest = vids.filter(v => !grouped.has(v.key));
+ if (rest.length) {
+ msg += `\n*Other*\n`;
+ for (const v of rest) {
+ msg += `• \`${v.key}\` — ${v.file} (${v.exists ? v.sizeMB + 'MB' : 'MISSING'})\n`;
+ }
+ }
+ msg += `\n💡 /sendvideo [chat\\_id|channel] [key] — push one now`;
+ await telegramRequest('sendMessage', { chat_id: chatId, text: msg, parse_mode: 'Markdown' });
+ return;
+ }
+
+ // ── /sendvideo <chat_id|channel> <video_key> ───────────────
+ if (text.startsWith('/sendvideo')) {
+ const parts = text.split(/\s+/);
+ const target = parts[1];
+ const videoKey = parts[2];
+ if (!target || !videoKey) {
+ await telegramRequest('sendMessage', { chat_id: chatId, text: '⚠️ Usage: /sendvideo [chat\\_id|channel] [video\\_key]\n\nUse /videos to list available keys.', parse_mode: 'Markdown' });
+ return;
+ }
+ const { VIDEOS, listAvailableVideos } = require('./clientMediaAssets');
+ const { sendClientVideo } = require('./clientSupportBot');
+ if (!VIDEOS[videoKey]) {
+ await telegramRequest('sendMessage', { chat_id: chatId, text: `❌ Unknown video key: \`${videoKey}\` — use /videos to list keys.`, parse_mode: 'Markdown' });
+ return;
+ }
+ const meta = listAvailableVideos().find(v => v.key === videoKey);
+ if (!meta || !meta.exists) {
+ await telegramRequest('sendMessage', { chat_id: chatId, text: `❌ File for \`${videoKey}\` (${VIDEOS[videoKey].file}) missing on disk.`, parse_mode: 'Markdown' });
+ return;
+ }
+ if (meta.sizeMB > 50) {
+ await telegramRequest('sendMessage', { chat_id: chatId, text: `❌ \`${videoKey}\` is ${meta.sizeMB}MB — over Telegram's 50MB bot upload limit.`, parse_mode: 'Markdown' });
+ return;
+ }
+ const targetChatId = target.toLowerCase() === 'channel' ? CHANNEL_ID : target;
+ const res = await sendClientVideo(targetChatId, videoKey);
+ await telegramRequest('sendMessage', {
+ chat_id: chatId,
+ text: res && res.ok
+ ? `✅ Sent \`${videoKey}\` (${meta.file}) to \`${target}\`.`
+ : `❌ Failed to send \`${videoKey}\` to \`${target}\`.`,
+ parse_mode: 'Markdown'
+ });
+ return;
+ }
+
  // ── /pollresults — close pending polls & post results NOW ──
  if (text.startsWith('/pollresults')) {
  await finalizePendingPoll('pendingDaily');
@@ -1024,6 +1101,8 @@ async function handleAdminMessage(message) {
  `• /countdown — start live session countdown NOW\n` +
  `• /post — random channel broadcast NOW\n` +
  `• /broadcast [msg] — post custom message to channel\n` +
+ `• /videos — list all proof video keys\n` +
+ `• /sendvideo [id|channel] [key] — send a proof video\n` +
  `• /poll [q] | [opt1] | [opt2] — custom channel poll\n` +
  `• /polloff /pollon — toggle the daily channel poll\n` +
  `• /pollresults — close pending polls & post results\n\n` +

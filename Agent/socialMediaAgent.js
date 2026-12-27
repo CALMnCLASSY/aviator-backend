@@ -156,7 +156,8 @@ Return ONLY the post text + hashtags. No labels, no explanations.`;
 const fs = require('fs');
 const path = require('path');
 const ASSETS_DIR = path.join(__dirname, '..', 'marketing');
-const ASSETS_BASE_URL = (process.env.BASE_URL || 'https://back.avisignals.com').replace(/\/+$/, '') + '/marketing-assets';
+// BASE_URL points at the marketing site, not this API — use BACKEND_URL.
+const ASSETS_BASE_URL = (process.env.BACKEND_URL || 'https://back.avisignals.com').replace(/\/+$/, '') + '/marketing-assets';
 
 function pickAssetSuggestion() {
     try {

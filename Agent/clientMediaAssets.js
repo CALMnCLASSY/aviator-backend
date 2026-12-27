@@ -67,6 +67,14 @@ const VIDEOS = {
         file: 'botworking2.mp4',
         caption: '🎯 Another live session — the bot nailing predictions. This is what you get with your code.'
     },
+    intro: {
+        file: 'intro.mp4',
+        caption: '👋 Quick intro to AviSignals — what the bot does and how members win daily.'
+    },
+    how_to_get_code: {
+        file: 'howtogetcode.mp4',
+        caption: '🔑 How to get your activation code — pick your site, choose a plan, activate. 2 minutes!'
+    },
     premium_channel: {
         file: 'premiumchannel.mp4',
         caption: '📡 Our FREE Premium Telegram Channel sends live signals 24/7. Join: https://t.me/avisignalspremium'
@@ -97,6 +105,53 @@ const VIDEOS = {
         file: 'mozzartworks.mp4',
         caption: '🏆 AviSignals working LIVE on MozzartBet — real results, real proof.'
     },
+    '1xbet': {
+        file: '1xbetworks.mp4',
+        caption: '🏆 AviSignals working LIVE on 1xBet — predictions landing round after round.'
+    },
+    bet365: {
+        file: 'bet365works.mp4',
+        caption: '🏆 AviSignals working LIVE on Bet365 — watch the bot call every cashout.'
+    },
+
+    // ── Big profit proof clips ──────────────────────────────
+    profit_1000_eur: {
+        file: '1000eurosin1round.mp4',
+        caption: '💶 €1,000 won in a SINGLE round — this is what the bot delivers.'
+    },
+    profit_30000: {
+        file: '30000profit.mp4',
+        caption: '🤑 $30,000 total profit proof — members are cashing out BIG.'
+    },
+    profit_easy: {
+        file: 'easyprofit.mp4',
+        caption: '💰 Easy profit session — the bot does the work, you collect.'
+    },
+    profit_morning: {
+        file: 'morningprofit.mp4',
+        caption: '🌅 Morning profit session — early signals paying out already.'
+    },
+    profit_night: {
+        file: 'nightprofit.mp4',
+        caption: '🌙 Late-night profit run — the bot never sleeps.'
+    },
+    profit_sportybet_80k: {
+        file: 'sportybet80000profit.mp4',
+        caption: '🏆 80,000 won on SportyBet with AviSignals — real member proof.'
+    },
+    night_vid: {
+        file: 'nightvid.mp4',
+        caption: '🌃 Night session highlights — high multipliers called live.'
+    },
+
+    // ── Daily session clips (one per weekday, EAT) ──────────
+    daily_mon: { file: 'mondaybotvid.mp4', caption: '📅 The bot LIVE on Monday — signals flowing.' },
+    daily_tue: { file: 'tuesdayvid.mp4', caption: '📅 The bot LIVE on Tuesday — signals flowing.' },
+    daily_wed: { file: 'wednesdayvid.mp4', caption: '📅 The bot LIVE on Wednesday — signals flowing.' },
+    daily_thu: { file: 'thursdayvid.mp4', caption: '📅 The bot LIVE on Thursday — signals flowing.' },
+    daily_fri: { file: 'fridayvid.mp4', caption: '📅 The bot LIVE on Friday — signals flowing.' },
+    daily_sat: { file: 'saturdayvid.mp4', caption: '📅 The bot LIVE on Saturday — signals flowing.' },
+    daily_sun: { file: 'sundayvid.mp4', caption: '📅 The bot LIVE on Sunday — signals flowing.' },
 
     // ── Marketing clips ─────────────────────────────────────
     marketing_luck: {
@@ -147,10 +202,55 @@ const SITE_VIDEO_MAP = {
     sportybet: 'sportybet', sportybe: 'sportybet', sporty: 'sportybet',
     betway: 'betway',
     '1win': '1win', onewin: '1win',
+    '1xbet': '1xbet', onexbet: '1xbet',
+    bet365: 'bet365', 'bet 365': 'bet365',
     hollywoodbets: 'hollywood', hollywood: 'hollywood', hollywoodbet: 'hollywood',
     stake: 'stake', 'stake.com': 'stake',
     mozzart: 'mozzart', mozzartbet: 'mozzart',
 };
+
+// ─── Video pools for upsell/proof sequences ─────────────────
+const PROFIT_VIDEO_KEYS = [
+    'profit_1000_eur', 'profit_30000', 'profit_easy',
+    'profit_sportybet_80k', 'profit_morning', 'profit_night'
+];
+const BOT_WORKING_VIDEO_KEYS = ['bot_working', 'bot_working2', 'bot_running'];
+const UPSELL_VIDEO_KEYS = [...BOT_WORKING_VIDEO_KEYS, ...PROFIT_VIDEO_KEYS];
+
+// Day-of-week keys indexed by EAT day (0 = Sunday)
+const DAILY_VIDEO_KEYS = ['daily_sun', 'daily_mon', 'daily_tue', 'daily_wed', 'daily_thu', 'daily_fri', 'daily_sat'];
+
+/**
+ * Picks a random video key from `keys` that exists on disk and is
+ * NOT in `sentSet`. Returns null when everything usable was sent.
+ */
+function pickUnsentVideo(keys, sentSet) {
+    const available = (keys || []).filter(k =>
+        VIDEOS[k] && getVideoPath(k) && !(sentSet && sentSet.has(k))
+    );
+    if (!available.length) return null;
+    return available[Math.floor(Math.random() * available.length)];
+}
+
+/**
+ * Today's daily-session video key in EAT (Africa/Nairobi = UTC+3).
+ */
+function getTodayDailyVideoKey() {
+    const eatDay = new Date(Date.now() + 3 * 60 * 60 * 1000).getUTCDay();
+    return DAILY_VIDEO_KEYS[eatDay];
+}
+
+/**
+ * Full catalogue listing for the /videos admin command.
+ */
+function listAvailableVideos() {
+    return Object.entries(VIDEOS).map(([key, v]) => {
+        const fullPath = path.join(MARKETING_DIR, v.file);
+        const exists = fs.existsSync(fullPath);
+        const sizeMB = exists ? +(fs.statSync(fullPath).size / (1024 * 1024)).toFixed(1) : 0;
+        return { key, file: v.file, exists, sizeMB, caption: v.caption };
+    });
+}
 
 /**
  * Resolves a video key to its full file path.
@@ -205,9 +305,15 @@ module.exports = {
     VIDEOS,
     IMAGES,
     SITE_VIDEO_MAP,
+    PROFIT_VIDEO_KEYS,
+    BOT_WORKING_VIDEO_KEYS,
+    UPSELL_VIDEO_KEYS,
     getVideoPath,
     getImagePath,
     matchSiteVideo,
+    pickUnsentVideo,
+    getTodayDailyVideoKey,
+    listAvailableVideos,
     getCachedFileId,
     setCachedFileId,
 };

@@ -861,6 +861,35 @@
             object-fit: cover;
         }
 
+        .video-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            background: #000;
+            text-align: center;
+        }
+
+        .video-fallback-msg {
+            font-size: 0.75em;
+            color: var(--text-dim);
+        }
+
+        .video-fallback-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .video-fallback-actions .btn-asset-dl {
+            width: auto;
+            padding: 6px 10px;
+            font-size: 0.72em;
+        }
+
         .asset-tag {
             position: absolute;
             top: 8px;
@@ -1616,7 +1645,7 @@
             };
 
             // Setup Social Shares
-            const waShareText = encodeURIComponent(`Stop losing on Aviator! ✈️ This AI Bot accurately predicts the crash multiplier. Try the FREE TRIAL on any site here: ${promoLink}`);
+            const waShareText = encodeURIComponent(`Stop losing on Aviator! ✈️ This AI Bot accurately predicts the crash multiplier. Try the FREE 60-min trial here: ${promoLink}`);
             document.getElementById('shareWhatsAppBtn').href = `https://api.whatsapp.com/send?text=${waShareText}`;
 
             const tgShareText = encodeURIComponent(`Join thousands winning daily with AviSignals AI Predictor! 🚀 Free Trial available: ${promoLink}`);
@@ -1767,6 +1796,88 @@
             });
         }
 
+        // The API's own origin (API_BASE ends in /api/referrals). Any stray
+        // marketing-site URL (avisignals.com/marketing-assets/...) is
+        // rewritten back here — that host serves HTML, not media bytes.
+        const ASSET_ORIGIN = API_BASE.replace(/\/api\/.*$/, '');
+        function normalizeAssetUrl(url) {
+            if (!url) return url;
+            return String(url).replace(/^https?:\/\/(www\.)?avisignals\.com/i, ASSET_ORIGIN);
+        }
+
+        // Video srcs attach lazily as cards scroll into view — with 50+
+        // clips, eager loading fired dozens of parallel range requests.
+        let assetVideoObserver = null;
+        function loadLazyAssetVideo(video) {
+            if (!video || video.dataset.loaded) return;
+            video.dataset.loaded = '1';
+            video.preload = 'metadata';
+            video.src = video.dataset.src + '#t=0.5';
+        }
+
+        function observeAssetVideos(container) {
+            const videos = container.querySelectorAll('video[data-src]');
+            if (!('IntersectionObserver' in window)) {
+                videos.forEach(loadLazyAssetVideo);
+                return;
+            }
+            if (!assetVideoObserver) {
+                assetVideoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            loadLazyAssetVideo(entry.target);
+                            assetVideoObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '200px 0px' });
+            }
+            videos.forEach(v => assetVideoObserver.observe(v));
+        }
+
+        // Fallback when the observer hasn't fired yet but the user
+        // already tapped play on the card.
+        function handleAssetVideoClick(video) {
+            if (video.dataset.loaded) return;
+            loadLazyAssetVideo(video);
+            video.play().catch(() => {});
+        }
+
+        function handleAssetVideoPlay(video) {
+            document.querySelectorAll('video').forEach(v => {
+                if (v !== video && !v.paused) v.pause();
+            });
+        }
+
+        function handleAssetVideoError(video) {
+            if (!video.dataset.loaded) return;
+            const holder = video.closest('.asset-preview');
+            if (!holder || holder.querySelector('.video-fallback')) return;
+            const dl = video.dataset.download || video.dataset.src || '';
+            const fb = document.createElement('div');
+            fb.className = 'video-fallback';
+            fb.innerHTML = `
+                <div class="video-fallback-msg"><i class="fas fa-circle-exclamation"></i> Clip couldn't load</div>
+                <div class="video-fallback-actions">
+                    <button type="button" class="btn-asset-dl secondary" onclick="retryAssetVideo(this)"><i class="fas fa-rotate-right"></i> Retry</button>
+                    <a href="${dl}" class="btn-asset-dl" download><i class="fas fa-download"></i> Download</a>
+                </div>`;
+            video.style.display = 'none';
+            holder.appendChild(fb);
+        }
+
+        function retryAssetVideo(btn) {
+            const holder = btn.closest('.asset-preview');
+            const video = holder && holder.querySelector('video');
+            if (!video || !video.dataset.src) return;
+            const fb = holder.querySelector('.video-fallback');
+            if (fb) fb.remove();
+            video.style.display = '';
+            video.preload = 'auto';
+            video.src = video.dataset.src + '#t=0.5';
+            video.load();
+            video.play().catch(() => {});
+        }
+
         function renderAssetGrids() {
             if (!marketingToolsData) return;
             const match = (a) => assetFilter === 'all' || a.category === assetFilter;
@@ -1775,21 +1886,23 @@
             const imgContainer = document.getElementById('toolsImagesGrid');
             imgContainer.innerHTML = '';
             (marketingToolsData.images || []).filter(match).forEach(img => {
+                const safeUrl = normalizeAssetUrl(img.url);
+                const safeDownload = normalizeAssetUrl(img.downloadUrl || img.url);
                 const card = document.createElement('div');
                 card.className = 'asset-card';
                 card.innerHTML = `
                     <div class="asset-preview">
                         <span class="asset-tag">${img.category}</span>
-                        <img src="${img.url}" alt="${img.name}" loading="lazy">
+                        <img src="${safeUrl}" alt="${img.name}" loading="lazy">
                     </div>
                     <div class="asset-body">
                         <div class="asset-title">${img.name}</div>
                         <div class="asset-desc">High resolution promotion banner</div>
                         <div class="asset-actions">
-                            <a href="${img.downloadUrl || img.url}" class="btn-asset-dl" download>
+                            <a href="${safeDownload}" class="btn-asset-dl" download>
                                 <i class="fas fa-download"></i> Download
                             </a>
-                            <button class="btn-asset-dl secondary" onclick="copyAssetLink(this, '${img.url}')">
+                            <button class="btn-asset-dl secondary" onclick="copyAssetLink(this, '${safeUrl}')">
                                 <i class="fas fa-link"></i> Link
                             </button>
                         </div>
@@ -1798,25 +1911,29 @@
                 imgContainer.appendChild(card);
             });
 
-            // 2. Render Videos — preload="none" so 30+ files don't all start downloading
+            // 2. Render Videos — srcs attach lazily via IntersectionObserver
+            // so 50+ files don't all fire range requests on page load.
             const vidContainer = document.getElementById('toolsVideosGrid');
             vidContainer.innerHTML = '';
             (marketingToolsData.videos || []).filter(match).forEach(vid => {
+                const safeUrl = normalizeAssetUrl(vid.url);
+                const safeDownload = normalizeAssetUrl(vid.downloadUrl || vid.url);
                 const card = document.createElement('div');
                 card.className = 'asset-card';
                 card.innerHTML = `
                     <div class="asset-preview">
                         <span class="asset-tag">${vid.category}</span>
-                        <video src="${vid.url}#t=0.5" controls preload="metadata"></video>
+                        <video controls playsinline preload="none" data-src="${safeUrl}" data-download="${safeDownload}"
+                            onclick="handleAssetVideoClick(this)" onplay="handleAssetVideoPlay(this)" onerror="handleAssetVideoError(this)"></video>
                     </div>
                     <div class="asset-body">
                         <div class="asset-title">${vid.title}</div>
                         <div class="asset-desc">${vid.desc}</div>
                         <div class="asset-actions">
-                            <a href="${vid.downloadUrl || vid.url}" class="btn-asset-dl" download>
+                            <a href="${safeDownload}" class="btn-asset-dl" download>
                                 <i class="fas fa-download"></i> MP4
                             </a>
-                            <button class="btn-asset-dl secondary" onclick="copyAssetLink(this, '${vid.url}')">
+                            <button class="btn-asset-dl secondary" onclick="copyAssetLink(this, '${safeUrl}')">
                                 <i class="fas fa-link"></i> Link
                             </button>
                         </div>
@@ -1824,6 +1941,7 @@
                 `;
                 vidContainer.appendChild(card);
             });
+            observeAssetVideos(vidContainer);
         }
 
         function renderMarketingTools() {

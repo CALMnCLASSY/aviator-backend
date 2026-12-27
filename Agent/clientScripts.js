@@ -39,7 +39,7 @@ Your opening message should:
    - "You can grab your platform code directly on ${BOT_URL}"
    - "And make sure to join our main Telegram channel for 24/7 live signals and regular FREE code drops: ${FREE_CHANNEL}"
 5. Keep it punchy (3-4 lines max). Immediately nudge them to name their platform so you can guide them to get their code!`,
-        media: { type: 'video', key: 'welcome' }
+        media: { type: 'video', key: 'intro' }
     },
 
     // ─── Free Trial Guidance ─────────────────────────────────
@@ -116,7 +116,7 @@ AFTER presenting plans — ALWAYS ask which crypto they prefer (USDT or BTC), th
 - If they've never used crypto: reassure them it's the SAME as their usual payment method (mobile money / bank app) — just for international transfers. Walk them through Binance: install app → sign up (~5 min) → Buy Crypto / P2P with their normal payment method → send USDT on TRC20. Offer to guide them step by step.
 
 IMPORTANT: Code purchases have NO extra fees — they only pay the plan price. Never mention "fees" to a code buyer (that only applies to betting-site withdrawal holds).`,
-        media: { type: 'video', key: 'buy_code' }
+        media: { type: 'video', key: 'how_to_get_code' }
     },
 
     // ─── Payment Help ────────────────────────────────────────
@@ -213,7 +213,7 @@ YOUR RESPONSE SHOULD:
 5. Say: "Try it yourself — that's the best proof. Claim a free 60-min live trial on today's site, completely free."
 
 NEVER be defensive. Be confident. The product works.`,
-        media: { type: 'image', key: 'win_proofs' }
+        media: { type: 'video_pool', pool: 'upsell_proof' }
     },
 
     // ─── Site-Specific Questions ─────────────────────────────
@@ -313,7 +313,7 @@ IMPORTANT: Don't make specific numerical accuracy claims (like "99%"). Instead:
 - Offer to send a win proof screenshot
 
 Let the PROOF do the talking, not claims.`,
-        media: { type: 'image', key: 'win_proofs' }
+        media: { type: 'video_pool', pool: 'upsell_proof' }
     },
 
     // ─── Agent / Referral Program (30% Commission) ───────────
@@ -396,6 +396,7 @@ CRITICAL RULES:
 - Present plans briefly: Daily $75 / Weekly $250 / Monthly $800.
 - Ask which crypto they prefer (USDT TRC20 or BTC) and guide them through it — payment happens on ${BOT_URL} → Buy Code, and the new code lands in their EMAIL after admin verification.
 - NEVER mention fees or extra charges — renewing a code costs exactly the plan price.`,
+        media: { type: 'video_pool', pool: 'upsell_proof' }
     },
 
     // ─── Withdrawal Follow-Up (already paid the fee) ─────────
@@ -410,6 +411,23 @@ HANDLING:
 4. If it's been a long time or the platform asks for ANOTHER fee: tell them you'll check on it personally — "Send me your account name on the site and the exact time you paid the fee — I'll check the status for you right now."
 5. Keep them calm and confident. Do NOT push buying a code here — resolve the withdrawal first.`,
         media: { type: 'image', key: 'win_proofs' }
+    },
+
+    // ─── Explicit Video / Proof Request ─────────────────────
+    // Matches direct "send me a video/proof" requests. Triggers are
+    // deliberately phrased so they don't collide with paid_no_code
+    // ("no code", "where is my code") or withdrawal_help ("cashout",
+    // "withdrawal") triggers.
+    video_proof_request: {
+        triggers: ['send video', 'send a video', 'send me video', 'send me a video', 'show me a video', 'show video', 'video proof', 'proof video', 'profit video', 'demo video', 'another video', 'more videos', 'send proof', 'show me proof', 'send me proof', 'more proof', 'watch the bot', 'how does it run', 'see it working', 'see the bot working', 'working video'],
+        context: `The user explicitly asked for a video / live proof. A proof video is being attached to your reply automatically.
+
+Your reply should:
+1. Be SHORT and friendly — 1-2 sentences max ("Here's the bot working live 👇")
+2. Point at the attached video: real rounds, real predictions, real cashouts
+3. End with a soft nudge: "Want this on YOUR site? Grab a code on ${BOT_URL} or try the free 60-min trial first."
+4. If they've already seen several videos, vary the wording — never repeat yourself.`,
+        media: { type: 'video_pool', pool: 'upsell_proof' }
     },
 
     // ─── Follow-up Nudge (proactive) ─────────────────────────

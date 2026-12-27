@@ -140,11 +140,15 @@ const IMAGE_META = {
 };
 
 const VIDEO_META = {
+    'intro.mp4':              { title: 'Welcome & Quick Intro', category: 'Tutorial', desc: 'Short intro showing how to start winning with the AI Predictor' },
+    'howtogetcode.mp4':       { title: 'How to Get Your Activation Code', category: 'Tutorial', desc: 'Fast walkthrough on buying and activating your code' },
     'howitworks.mp4':      { title: 'Full System Walkthrough', category: 'Tutorial', desc: 'Step-by-step guide on how the AI Predictor works' },
     'botrunning.mp4':      { title: 'Live Bot Prediction Engine', category: 'Live Demo', desc: 'Live demonstration of high odds prediction in real time' },
     'premiumchannel.mp4':  { title: 'VIP Premium Channel Signals', category: 'Live Demo', desc: 'Live video showing continuous VIP signal delivery' },
     'getfreecode.mp4':     { title: 'How to Get Free Trial Code', category: 'Tutorial', desc: 'Walkthrough on claiming free trial access' },
     '1winworks.mp4':       { title: '1Win Platform Walkthrough', category: 'Platform Tutorial', desc: 'Live test and cashout tutorial for 1Win Aviator' },
+    '1xbetworks.mp4':      { title: '1xBet Platform Walkthrough', category: 'Platform Tutorial', desc: 'Live signals tested on 1xBet Aviator' },
+    'bet365works.mp4':     { title: 'Bet365 Platform Walkthrough', category: 'Platform Tutorial', desc: 'Live signals tested on Bet365 Aviator' },
     'stakeworks.mp4':      { title: 'Stake Platform Walkthrough', category: 'Platform Tutorial', desc: 'Connecting to Stake Aviator with live predictions' },
     'sportybetworks.mp4':  { title: 'SportyBet Walkthrough', category: 'Platform Tutorial', desc: 'Live signal delivery on SportyBet Aviator' },
     'fulltutorial.mp4':    { title: 'Full Setup Tutorial', category: 'Tutorial', desc: 'Complete setup guide from signup to first prediction' },
@@ -155,8 +159,42 @@ const VIDEO_META = {
     'buycode1w.mp4':       { title: 'Buy Code — 1Win', category: 'Tutorial', desc: 'Purchase walkthrough on 1Win' },
     'mozzartworks.mp4':    { title: 'MozzartBet Walkthrough', category: 'Platform Tutorial', desc: 'Live predictions on MozzartBet' },
     'hollywoodworks.mp4':  { title: 'Hollywoodbets Walkthrough', category: 'Platform Tutorial', desc: 'Live predictions on Hollywoodbets' },
+    '1000eurosin1round.mp4':    { title: '€1,000 in One Round', category: 'Profit Proof', desc: 'Single round lands a €1,000 cashout' },
+    '30000profit.mp4':          { title: '$30,000 Total Profit Proof', category: 'Profit Proof', desc: 'Huge cumulative profit screenshots and live round' },
+    'easyprofit.mp4':           { title: 'Easy Profit Session', category: 'Profit Proof', desc: 'Relaxed session stacking wins on autopilot' },
+    'morningprofit.mp4':        { title: 'Morning Profit Session', category: 'Profit Proof', desc: 'Early morning signals paying out' },
+    'nightprofit.mp4':          { title: 'Late Night Profit Run', category: 'Profit Proof', desc: 'Night session closing with big wins' },
+    'nightvid.mp4':             { title: 'Night Session Highlights', category: 'Profit Proof', desc: 'Evening clip of the bot calling high multipliers' },
+    'sportybet80000profit.mp4': { title: 'SportyBet 80,000 Profit', category: 'Profit Proof', desc: '80K win proof on SportyBet Aviator' },
+    'mondaybotvid.mp4':    { title: 'Monday Live Signals', category: 'Daily Session', desc: 'Bot working live — Monday session' },
+    'tuesdayvid.mp4':      { title: 'Tuesday Live Signals', category: 'Daily Session', desc: 'Bot working live — Tuesday session' },
+    'wednesdayvid.mp4':    { title: 'Wednesday Live Signals', category: 'Daily Session', desc: 'Bot working live — Wednesday session' },
+    'thursdayvid.mp4':     { title: 'Thursday Live Signals', category: 'Daily Session', desc: 'Bot working live — Thursday session' },
+    'fridayvid.mp4':       { title: 'Friday Live Signals', category: 'Daily Session', desc: 'Bot working live — Friday session' },
+    'saturdayvid.mp4':     { title: 'Saturday Live Signals', category: 'Daily Session', desc: 'Bot working live — Saturday session' },
+    'sundayvid.mp4':       { title: 'Sunday Live Signals', category: 'Daily Session', desc: 'Bot working live — Sunday session' },
     'marketingluckno.mp4': { title: 'Lucky Numbers Promo', category: 'Social Media Reel', desc: 'High energy TikTok / Reels format' },
 };
+
+// Featured/new videos lead the grid; everything else follows alphabetically.
+const FEATURED_VIDEO_ORDER = [
+    'intro.mp4', 'howitworks.mp4', 'howtogetcode.mp4', 'botworking.mp4',
+    '1000eurosin1round.mp4', '30000profit.mp4', 'easyprofit.mp4',
+    'sportybet80000profit.mp4', 'morningprofit.mp4', 'nightprofit.mp4', 'nightvid.mp4',
+    '1xbetworks.mp4', 'bet365works.mp4',
+    'mondaybotvid.mp4', 'tuesdayvid.mp4', 'wednesdayvid.mp4', 'thursdayvid.mp4',
+    'fridayvid.mp4', 'saturdayvid.mp4', 'sundayvid.mp4'
+];
+
+function sortVideoFiles(files) {
+    const rank = new Map(FEATURED_VIDEO_ORDER.map((f, i) => [f, i]));
+    return [...files].sort((a, b) => {
+        const ra = rank.has(a) ? rank.get(a) : FEATURED_VIDEO_ORDER.length;
+        const rb = rank.has(b) ? rank.get(b) : FEATURED_VIDEO_ORDER.length;
+        if (ra !== rb) return ra - rb;
+        return a.localeCompare(b);
+    });
+}
 
 function autoTitle(file, kind) {
     const base = file.replace(/\.[^.]+$/, '');
@@ -182,25 +220,49 @@ function autoImageCategory(file) {
     return 'General';
 }
 
-// 5-minute cache — the folder rarely changes
-let marketingAssetsCache = { at: 0, images: null, videos: null };
-
-function getMarketingAssets() {
-    const now = Date.now();
-    if (marketingAssetsCache.images && now - marketingAssetsCache.at < 5 * 60 * 1000) {
-        return { images: marketingAssetsCache.images, videos: marketingAssetsCache.videos };
+// The backend's own public origin. BASE_URL points at the marketing
+// site (avisignals.com), NOT this API, so it must never be used to
+// build asset URLs — Netlify returns HTML for those paths instead of
+// the actual MP4/JPG bytes.
+function resolveBackendOrigin(req) {
+    const envUrl = (process.env.BACKEND_URL || '').trim().replace(/\/+$/, '');
+    if (envUrl) return envUrl;
+    if (req) {
+        try {
+            const host = req.get('host');
+            if (host) return `${req.protocol}://${host}`;
+        } catch (_) {}
     }
+    return 'https://back.avisignals.com';
+}
 
-    const baseUrl = (process.env.BASE_URL || 'https://back.avisignals.com').replace(/\/$/, '');
-    const assetsUrl = `${baseUrl}/marketing-assets`;
+// 5-minute cache of raw file names — the folder rarely changes.
+// URLs are baked per request in getMarketingAssets() so a stale or
+// wrong host can never be cached into responses.
+let marketingAssetsCache = { at: 0, imageFiles: null, videoFiles: null };
+
+function getMarketingAssetFiles() {
+    const now = Date.now();
+    if (marketingAssetsCache.videoFiles && now - marketingAssetsCache.at < 5 * 60 * 1000) {
+        return { imageFiles: marketingAssetsCache.imageFiles, videoFiles: marketingAssetsCache.videoFiles };
+    }
 
     let videoFiles = [], imageFiles = [];
     try {
-        videoFiles = fs.readdirSync(MARKETING_DIR).filter(f => VIDEO_EXT.test(f)).sort();
+        videoFiles = fs.readdirSync(MARKETING_DIR).filter(f => VIDEO_EXT.test(f));
     } catch (_) {}
     try {
         imageFiles = fs.readdirSync(path.join(MARKETING_DIR, 'images')).filter(f => IMAGE_EXT.test(f)).sort();
     } catch (_) {}
+
+    videoFiles = sortVideoFiles(videoFiles);
+    marketingAssetsCache = { at: now, imageFiles, videoFiles };
+    return { imageFiles, videoFiles };
+}
+
+function getMarketingAssets(baseUrl) {
+    const { imageFiles, videoFiles } = getMarketingAssetFiles();
+    const assetsUrl = `${baseUrl}/marketing-assets`;
 
     const videos = videoFiles.map((file, i) => {
         const meta = VIDEO_META[file] || {};
@@ -229,7 +291,6 @@ function getMarketingAssets() {
         };
     });
 
-    marketingAssetsCache = { at: now, images, videos };
     return { images, videos };
 }
 
@@ -237,7 +298,7 @@ function getMarketingAssets() {
  * GET MARKETING TOOLS & ASSETS
  */
 router.get('/marketing-tools', (req, res) => {
-    const { images, videos } = getMarketingAssets();
+    const { images, videos } = getMarketingAssets(resolveBackendOrigin(req));
 
     const copywritingTemplates = [
         {

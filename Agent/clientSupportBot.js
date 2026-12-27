@@ -29,6 +29,7 @@ const trialSite = require('../services/trialSite');
 const {
     VIDEOS, IMAGES, getVideoPath, getImagePath,
     matchSiteVideo, getCachedFileId, setCachedFileId,
+    pickUnsentVideo, UPSELL_VIDEO_KEYS, PROFIT_VIDEO_KEYS, BOT_WORKING_VIDEO_KEYS,
 } = require('./clientMediaAssets');
 
 let discordAgent = null;
@@ -835,35 +836,90 @@ async function notifyAdminWithdrawalIssue(session, messageText) {
 // ============================================================
 // MEDIA SENDING LOGIC
 // ============================================================
-async function sendContextualMedia(chatId, session, script, intent, messageText) {
+// First-message welcome video is skipped for urgent recovery intents —
+// an existing customer reporting a payment/withdrawal/deposit issue
+// should never be greeted like a brand-new visitor.
+const SKIP_INTRO_INTENTS = new Set(['paid_no_code', 'deposit_not_updated', 'withdrawal_help', 'payment_issue']);
+
+async function sendContextualMedia(chatId, session, script, intent, messageText, opts = {}) {
+    // Cap at 2 media items per turn — rich without spamming
+    let sentCount = 0;
+
+    // Very first message from a new user: lead with the intro video so
+    // every newcomer sees what the bot does. If their message also
+    // triggers script media or a site video, those still stack below
+    // up to the 2-item cap.
+    if (opts.isFirstMessage && !SKIP_INTRO_INTENTS.has(intent) && !session.mediasSent.has('intro')) {
+        session.mediasSent.add('intro');
+        await sendClientVideo(chatId, 'intro');
+        sentCount++;
+    }
+
     // Send script-attached media if not already sent
-    if (script && script.media && !session.mediasSent.has(script.media.key)) {
-        session.mediasSent.add(script.media.key);
-
-        if (script.media.type === 'video') {
-            await sendClientVideo(chatId, script.media.key);
-        } else if (script.media.type === 'image') {
-            await sendClientImage(chatId, script.media.key);
+    if (script && script.media && sentCount < 2) {
+        const media = script.media;
+        if (media.type === 'video_pool') {
+            // Named pools map to key lists; media.keys overrides explicitly
+            const poolKeys = media.keys
+                || (media.pool === 'upsell_proof' ? UPSELL_VIDEO_KEYS
+                    : media.pool === 'profit' ? PROFIT_VIDEO_KEYS
+                    : media.pool === 'bot_working' ? BOT_WORKING_VIDEO_KEYS
+                    : null);
+            const pick = poolKeys ? pickUnsentVideo(poolKeys, session.mediasSent) : null;
+            if (pick) {
+                session.mediasSent.add(pick);
+                await sendClientVideo(chatId, pick);
+                sentCount++;
+            }
+        } else if (media.type === 'video' && !session.mediasSent.has(media.key)) {
+            session.mediasSent.add(media.key);
+            await sendClientVideo(chatId, media.key);
+            sentCount++;
+        } else if (media.type === 'image' && !session.mediasSent.has(media.key)) {
+            session.mediasSent.add(media.key);
+            await sendClientImage(chatId, media.key);
+            sentCount++;
         }
-        return true;
     }
 
-    // Send site-specific video if user mentions a betting site
-    const siteVideoKey = matchSiteVideo(messageText);
-    if (siteVideoKey && !session.mediasSent.has(siteVideoKey)) {
-        session.mediasSent.add(siteVideoKey);
-        await sendClientVideo(chatId, siteVideoKey);
-        return true;
+    // Send site-specific proof video if user mentions a betting site
+    // (can stack with script media up to the 2-item cap)
+    if (sentCount < 2) {
+        const siteVideoKey = matchSiteVideo(messageText);
+        if (siteVideoKey && !session.mediasSent.has(siteVideoKey)) {
+            session.mediasSent.add(siteVideoKey);
+            await sendClientVideo(chatId, siteVideoKey);
+            sentCount++;
+        } else if (siteVideoKey === 'sportybet' && !session.mediasSent.has('profit_sportybet_80k')) {
+            // SportyBet follow-up: big-profit clip once the site demo was seen
+            session.mediasSent.add('profit_sportybet_80k');
+            await sendClientVideo(chatId, 'profit_sportybet_80k');
+            sentCount++;
+        }
     }
 
-    // Send win proof for skeptical users (first time only)
-    if (intent === 'skeptical' && !session.mediasSent.has('win_proof')) {
+    // Explicit video/proof request, or skeptical/hesitant users with no
+    // other media this turn — drop an upsell video.
+    if (sentCount === 0) {
+        const wantsVideo = /\b(video|vid|demo|clip|watch|show me|proof|profit)\b/i.test(messageText || '');
+        if (wantsVideo || intent === 'skeptical' || intent === 'hesitant') {
+            const pick = pickUnsentVideo(UPSELL_VIDEO_KEYS, session.mediasSent);
+            if (pick) {
+                session.mediasSent.add(pick);
+                await sendClientVideo(chatId, pick);
+                sentCount++;
+            }
+        }
+    }
+
+    // Send win proof image for skeptical users (first time only)
+    if (intent === 'skeptical' && !session.mediasSent.has('win_proof') && sentCount < 2) {
         session.mediasSent.add('win_proof');
         await sendClientImage(chatId, 'win_proofs');
-        return true;
+        sentCount++;
     }
 
-    return false;
+    return sentCount > 0;
 }
 
 // ============================================================
@@ -947,6 +1003,9 @@ async function handleClientMessage(message) {
 
     // Get or create session
     const session = getOrCreateSession(chatId, message);
+
+    // True only for the client's very first message (before we record it)
+    const isFirstMessage = session.history.length === 0;
 
     // Add user message to history
     addToSessionHistory(session, 'user', text);
@@ -1093,7 +1152,7 @@ async function handleClientMessage(message) {
         addToSessionHistory(session, 'assistant', reply);
 
         // Send contextual media (if appropriate)
-        await sendContextualMedia(chatId, session, script, intent, text);
+        await sendContextualMedia(chatId, session, script, intent, text, { isFirstMessage });
 
         // Schedule follow-up
         scheduleFollowUp(session);
@@ -1107,6 +1166,9 @@ async function handleClientMessage(message) {
         const fallback = getFallbackResponse(text, session);
         await sendClientMessage(chatId, fallback);
         addToSessionHistory(session, 'assistant', fallback);
+
+        // New users still get the intro video even when the AI call fails
+        await sendContextualMedia(chatId, session, script, intent, text, { isFirstMessage });
     }
 }
 
@@ -1697,6 +1759,7 @@ module.exports = {
     handleClientMessage,
     handleAdminCallback,
     sendClientMessage,
+    sendClientVideo,
     getActiveClients,
     getClientHistory,
     isClientTakenOver,
