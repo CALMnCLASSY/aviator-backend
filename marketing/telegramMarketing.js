@@ -153,6 +153,7 @@ class TelegramMarketingBot {
         this.countryTagIndex = 0;
         this.regionalCampaignIndex = 0;
         this.regionalTagIndexes = {};
+        this.freeTrialVideoIndex = 0;
         this.ctaIndex = 0;
         this.fomoIndex = 0;
         this.keyboardIndex = 0;
@@ -1191,6 +1192,9 @@ class TelegramMarketingBot {
         // Flow selection weights — video-led flows lead: videoPost 0.14 +
         // regionalPromo 0.12 + introPost 0.08 + profitUpsell 0.12 +
         // siteDemo 0.06 = 52% of posts lead with video.
+        // freeTrialPromo boosted to 8% — the budget-friendly
+        // "start free, build profits, upgrade later" funnel converts
+        // hesitant members into code buyers.
         if (random < 0.14) {
             selectedFlow = 'videoPost';
         } else if (random < 0.26) {
@@ -1215,13 +1219,13 @@ class TelegramMarketingBot {
             selectedFlow = 'celebration';
         } else if (random < 0.888) {
             selectedFlow = 'marketing';
-        } else if (random < 0.925) {
+        } else if (random < 0.968) {
             selectedFlow = 'freeTrialPromo';
-        } else if (random < 0.953) {
+        } else if (random < 0.980) {
             selectedFlow = 'paymentPromo';
-        } else if (random < 0.971) {
+        } else if (random < 0.990) {
             selectedFlow = 'plansPromo';
-        } else if (random < 0.989) {
+        } else if (random < 0.997) {
             selectedFlow = 'fomoPost';
         } else {
             selectedFlow = 'socialProof';
@@ -1404,6 +1408,37 @@ class TelegramMarketingBot {
 
                 console.log(`🌍 Sending regional video: ${campaign.videoFile} (${campaign.region})`);
                 return await this.sendVideoToChannel(videoPath, caption, this.getPromoKeyboard());
+            }
+
+            // ====== FREE TRIAL — alternates freetrialvid/getfreecode clips ======
+            if (messageType === 'free_trial') {
+                const trialVideos = ['freetrialvid.mp4', 'getfreecode.mp4'];
+                let chosenFile = null;
+                for (let tries = 0; tries < trialVideos.length; tries++) {
+                    const file = trialVideos[(this.freeTrialVideoIndex + tries) % trialVideos.length];
+                    if (fs.existsSync(path.join(__dirname, file))) {
+                        chosenFile = file;
+                        break;
+                    }
+                }
+                if (chosenFile) {
+                    // Advance the alternation so the next send uses the other clip
+                    this.freeTrialVideoIndex = (trialVideos.indexOf(chosenFile) + 1) % trialVideos.length;
+
+                    const captionPool = this.messagePool['free_trial'] || this.messagePool['promos'] || [
+                        "🎁 *FREE 60-Min Trial on Today's Free Site!* 🚀\n\n👉 Tap the buttons below 👇"
+                    ];
+                    let caption = this.processMessage(this.randomFromArray(captionPool), 'free_trial');
+                    // Rotating CTA + FOMO hook (1024-char caption limit)
+                    if (caption.length < 700) caption += `\n\n${this.getPromoFooter()}`;
+                    if (caption.length < 850) caption += `\n${this.getFomoLine()}`;
+
+                    console.log(`🎁 Sending free-trial video: ${chosenFile}`);
+                    return await this.sendVideoToChannel(path.join(__dirname, chosenFile), caption, this.getPromoKeyboard());
+                }
+                // No trial clips on disk — fall through to the standard
+                // text/image path below instead of failing.
+                console.warn('⚠️ No free-trial video found — falling back to text/image');
             }
 
             // ====== STANDARD MESSAGE TYPES ======

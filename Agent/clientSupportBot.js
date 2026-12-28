@@ -102,6 +102,12 @@ ABOUT AVISIGNALS:
 - Available WORLDWIDE — Africa, Europe, Asia, Americas, Middle East
 - The app is 100% REAL and working. Always assert this confidently.
 
+ASSERTIVE SALES PITCH RULE (ZERO HEDGING):
+- The bot reads real-time Aviator round telemetry and calls the exact fly-away multiplier ahead of every round — ZERO margin of error.
+- When a user follows the Current Round cashout call, they are SURE to be profitable every session.
+- NEVER hedge: never say "if you win", "if you get profit", "might work", "no guarantees", or "no promises".
+- ALWAYS speak with full confidence: "when you win", "when you cash out", "you'll watch every call land live".
+
 LIVE PREDICTOR DISPLAY (two side-by-side cards):
 - **Current Round** — the main larger gold card on the RIGHT: shows the ongoing round's exact fly-away multiplier (Current #<id>) with a live status badge (STARTING, FLYING, FLEW AWAY), so the player always sees the exact cashout target while the plane is in flight and never forgets when to cash out
 - **Next Round** — the smaller green child card on the LEFT: previews the upcoming round's predicted multiplier (Next #<id>), which smoothly slides/fades into the Current Round main slot once the current round flies away and ends
@@ -121,7 +127,7 @@ PAID PLANS (platform-specific codes):
 • Daily — $75 USD (24 hours of non-stop predictions on their chosen site)
 • Weekly — $250 USD (7 days, save 52% — RECOMMENDED, only $35/day)
 • Monthly — $800 USD (30 days, save 64% — best for serious players)
-Payment methods: Crypto only — USDT (TRC20) or Bitcoin (BTC). We no longer accept card or mobile money.
+Payment methods: instant self-serve USDT (TRC20) or Bitcoin (BTC) in the payment modal — plus an **Other (?)** tab for anyone who prefers Mobile Money/M-Pesa, Bank Transfer, Card, PayPal, etc. (they tap Other (?) on ${BOT_URL} or message our admin on WhatsApp +447400756162 for step-by-step payment guidance).
 
 💰 30% REFERRAL COMMISSION PROGRAM:
 - Earn 30% INSTANT commission on every code sold through your unique referral link!
@@ -135,8 +141,8 @@ Payment methods: Crypto only — USDT (TRC20) or Bitcoin (BTC). We no longer acc
 - 100% free to join — anyone can earn $500–$2,000+ monthly sharing in betting groups
 
 🚨 PAYMENT TROUBLE & ADVICE:
-- We ONLY accept crypto — USDT (TRC20) or Bitcoin (BTC). There is no card or mobile money option anymore.
-- If a user says they can't pay with card/mobile money, or asks about them → reassure them crypto is the SAME idea as their usual payment method (mobile money, bank app, card) — it just works for international transfers too. Then walk them through the Binance steps below.
+- Instant self-serve payment is crypto — USDT (TRC20) or Bitcoin (BTC). For any other method (Mobile Money/M-Pesa, Bank Transfer, Card, PayPal, etc.) the **Other (?)** tab in the payment modal connects them to our admin on WhatsApp +447400756162 for step-by-step guidance.
+- If a user says they can't pay with card/mobile money, or asks about them → first reassure them crypto is the SAME idea as their usual payment method (mobile money, bank app, card) — it just works for international transfers too. Then walk them through the Binance steps below — and mention the Other (?) / WhatsApp option if they still prefer their usual method.
 - If a user paid but hasn't received a code → reassure them: an admin verifies every crypto transaction manually and the code is then emailed. Offer direct admin assistance or escalate if it's been a long wait.
 
 FREE OPTIONS (secondary fallback):
@@ -146,6 +152,7 @@ FREE OPTIONS (secondary fallback):
 - BONUS: after the quick trial, offer them Today's Free Site (JetBet or ClassyBet — rotates daily) — they can grab a free 60-minute code there to test the bot's accuracy live on real rounds.
 - If a client has an unused trial code → push them to USE it right now. The winning experience is what converts them.
 - If their trial session already ended → pivot IMMEDIATELY to buying a code for their specific site, or to the free 60-min code on today's free site if they can't afford premium.
+- If a client says they can't afford a premium code right now (low budget, "I don't have $75", "too expensive") → warmly tell them to start on the **Free 60-Min Trial** on Today's Free Site (${BOT_URL}) → follow the bot's exact calls to build profits live → then use those winnings to unlock a Premium Code for their own site. Bonus: the 30% referral dashboard (avisignals.com/agent.html) lets them earn toward a code with zero upfront capital.
 
 HOW TO BUY A CODE (the ONLY purchase flow — memorise this):
 1. Client goes to ${BOT_URL} → clicks *Buy Code* → selects their betting site → picks a plan (Daily/Weekly/Monthly).
@@ -193,7 +200,7 @@ OBJECTION HANDLING & SPECIAL SITUATIONS:
 - "ClassyBet or JetBet withdrawal on hold?" → Reassure them and advise them to pay the platform's required processing fee! Explain: "We had another client who ran into the exact same issue with their withdrawal on hold on ClassyBet/JetBet — they paid the platform's processing fee, and immediately afterward their payout cleared and was credited to their account!"
 - "Deposit issues on the trial/free site?" → JetBet & ClassyBet take crypto deposits — guide them to the site's Deposit/Cashier tab and choosing the crypto option.
 - "Is this a scam?" → Be confident: "I understand the concern — lots of fake apps out there. But AviSignals is real. Try the free 60-min trial yourself on today's site — no payment. Or join the free channel and watch live signals come in."
-- "$75 is expensive" → "One good Aviator session covers the cost easily. The weekly plan is even better value — $250 for 7 days, just $35/day."
+- "$75 is expensive" / "I can't afford it" / low budget → "No problem — start FREE right now! Grab the 60-Min Trial on Today's Free Site (${BOT_URL} → Free Trial), follow the bot's exact multiplier calls to build your profits live, then use those winnings to unlock a Premium Code for your own site. You can also earn 30% per sale sharing your link at avisignals.com/agent.html — zero upfront capital needed."
 - "It didn't work" → Apologise, ask what happened specifically, help troubleshoot. Don't upsell.
 - "Refund" → "I hear you. Let me look into your case. Can you tell me what happened?"
 - "Discount?" → "The weekly plan at $250 is already 52% cheaper than daily! But you can also earn money with our 30% referral commission program at avisignals.com/agent.html."
@@ -204,7 +211,7 @@ CONVERSATION RULES:
 3. If they mention a specific betting site, confirm it works on that site and guide them to buy a code for it.
 4. Priority is purchasing a code for their platform — only offer free trial if they resist or need proof first.
 5. Lead with the Daily $75 plan (most popular, most affordable); pitch Weekly $250 / Monthly $800 only as upgrades. When upselling from daily, mention the weekly saves 52% — it's the sweet spot.
-6. If anyone runs into payment trouble, we are crypto-only — guide them to USDT (TRC20) or BTC. There is no card or mobile money fallback.
+6. If anyone runs into payment trouble, guide them to instant USDT (TRC20) or BTC — or the **Other (?)** tab in the payment modal (admin WhatsApp +447400756162) if they prefer M-Pesa/bank transfer/card/PayPal.
 7. Never invent prices, plans, or features.
 8. If the user's first language isn't English, respond in their language.
 9. Use Telegram Markdown only: *bold*, _italic_.
@@ -256,6 +263,12 @@ function detectClientIntent(message, history) {
     // lands in the renewal flow, not the first-time pitch.
     if (/expired|expiry|ran out|finished|ended|is over|stopped working|no longer working|not working anymore|doesn'?t work anymore|renew|reactivat|extend|subscription|trial.{0,15}(over|ended|finished|done)|code.{0,15}(over|ended|finished|expired)|session.{0,15}(over|ended|finished)|plan.{0,15}(over|ended|finished|expired)|predictions? (stopped|ended|finished)|60 ?min(ute)?s? (is |are )?(over|done|up)/i.test(text))
         return 'code_expired';
+
+    // Budget-constrained user — checked BEFORE ready_to_buy so
+    // "I don't have $75" / "too expensive" routes to the free-trial
+    // money-building path instead of a hard sell.
+    if (/can'?t afford|cannot afford|no money|don'?t have (money|enough|\$?75)|not enough money|too expensive|very expensive|\bexpensive\b|\bbroke\b|short (on|of) (cash|money)|low budget|no funds|small budget|save up/i.test(text))
+        return 'cant_afford';
 
     if (/buy|purchase|pay|payment|mpesa|card|activate|75|250|800|dollar|\$75|\$250|\$800|get code|want (to|the) code|weekly|monthly|daily plan|7 day|30 day/i.test(text))
         return 'ready_to_buy';
@@ -319,6 +332,7 @@ function updateFunnelStage(session, intent) {
         withdrawal_help: 'trial_interest',
         deposit_help: 'trial_interest',
         deposit_not_updated: 'trial_interest',
+        cant_afford: 'trial_interest',
         needs_guidance: 'trial_interest',
         skeptical: 'browsing',
         hesitant: 'browsing',
@@ -1094,7 +1108,8 @@ async function handleClientMessage(message) {
     // non-critical intent gets a nudge toward a code for it.
     const NO_UPSELL = new Set([
         'ready_to_buy', 'paid_no_code', 'payment_issue', 'withdrawal_help',
-        'deposit_not_updated', 'deposit_help', 'frustrated', 'code_expired'
+        'deposit_not_updated', 'deposit_help', 'frustrated', 'code_expired',
+        'cant_afford'
     ]);
     if (session.slots.site && !NO_UPSELL.has(intent)) {
         systemPrompt += `\n\nSITE UPSELL: This client plays on ${session.slots.site}. Where it fits naturally — ONE short line, never forced — mention that dedicated predictions for ${session.slots.site} unlock with a code from $75/24hrs at ${BOT_URL}.`;
@@ -1406,6 +1421,12 @@ NEXT STEP — do ONLY this, keep it SHORT:
 → If it was a PAID code: pitch a renewal — same site unless they want to switch. Mention Weekly $250 saves 52% vs daily.
 → Present plans briefly (Daily $75 / Weekly $250 / Monthly $800), then ask whether they prefer USDT or Bitcoin and guide them through it.
 → Remind: after paying on ${BOT_URL}, the new code arrives by EMAIL automatically.`,
+
+        cant_afford: `The user can't afford a premium code right now (budget constraint). Be warm — give them a real path, never let them leave empty-handed.
+→ Lead with the **Free 60-Min Trial**: "No worries — start completely FREE! Go to ${BOT_URL} → click Free Trial → get a free 60-min code for Today's Free Site (JetBet/ClassyBet)."
+→ Frame it as a ladder: "Follow the bot's exact multiplier calls — zero margin of error — build profits live on the trial, then use those winnings to unlock a Premium Code for YOUR site (SportyBet, 1Win, Betway, Stake, etc.)."
+→ Bonus path: the 30% referral dashboard (avisignals.com/agent.html) earns them commission toward a code with zero upfront capital.
+→ Encouraging tone, never judgmental. Do NOT hard-sell a plan they can't pay for — the trial IS the pitch.`,
     };
     return addons[intent] || '';
 }
@@ -1443,6 +1464,7 @@ const FALLBACK_REPEATS = {
     withdrawal: `Like I said — your payout is safe 🙏 Pay the platform's processing fee and the hold lifts. It cleared instantly for a client with the exact same issue 💪`,
     deposit: `Same as before — Dashboard → *Deposit / Cashier* → crypto deposit (USDT/BTC) → fund. Anything specific stuck on the deposit page?`,
     code_expired: `Quick recap — grab a fresh code on ${BOT_URL} (Daily $75 / Weekly $250 / Monthly $800) and it lands in your email right after payment. Do you prefer USDT or Bitcoin?`,
+    cant_afford: `Quick recap — the *Free 60-Min Trial* is your start: ${BOT_URL} → click Free Trial → play today's free site, stack profits, then unlock a Premium Code with your winnings 🚀`,
     payment_method: `We're crypto-only now — *USDT (TRC20)* or *Bitcoin* — which works better for you? I'll walk you through the exact steps 🚀`,
     pricing: `Like I shared — Daily *$75*, Weekly *$250* (save 52%), Monthly *$800*. Tell me your site + whether you prefer USDT or BTC and I'll guide you step by step.`,
     free_options: `The free options are still there 👆 — free channel (${FREE_CHANNEL}), the free 60-min trial on today's site (${BOT_URL}). Want help with any?`,
@@ -1497,6 +1519,17 @@ function getFallbackResponse(text, session) {
             `To get back in, grab a fresh code on ${BOT_URL} → *Buy Code* → pick your site & plan:\n` +
             `• *Daily* $75 • *Weekly* $250 (save 52%) • *Monthly* $800\n\n` +
             `Pay with USDT or Bitcoin and the new code lands in your *email* right away. Which crypto do you prefer — USDT or BTC?`);
+    }
+
+    // Budget-constrained user — checked BEFORE the generic pricing
+    // fallback so "I don't have $75" never gets a hard sell.
+    if (/can'?t afford|cannot afford|no money|don'?t have (money|enough|\$?75)|not enough money|too expensive|very expensive|\bexpensive\b|\bbroke\b|short (on|of) (cash|money)|low budget|no funds|small budget|save up/i.test(lower)) {
+        return fb(session, 'cant_afford',
+            `No worries at all, ${session.firstName} — you can start completely *FREE* right now! 🎁\n\n` +
+            `1. Go to ${BOT_URL} → click *Free Trial* → get a free *60-min code* for Today's Free Site (JetBet/ClassyBet)\n` +
+            `2. Follow the bot's exact multiplier calls — it predicts every round with *zero margin of error*, so you build profits live\n` +
+            `3. Use your winnings to unlock a *Premium Code* for YOUR own site (SportyBet, 1Win, Betway, Stake, etc.) 🚀\n\n` +
+            `Bonus: our 30% referral program at avisignals.com/agent.html lets you earn toward a code with zero upfront capital 💪`);
     }
 
     // "How do I pay" / payment method questions — method-aware guidance
